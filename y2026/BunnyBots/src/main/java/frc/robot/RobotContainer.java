@@ -4,21 +4,20 @@
 
 package frc.robot;
 
-import edu.wpi.first.hal.AllianceStationID;
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.RobotBase;
-import edu.wpi.first.wpilibj.simulation.DriverStationSim;
-import edu.wpi.first.wpilibj2.command.Commands;
+import com.gos.lib.pathing.ChoreoFileVersionPatch;
 import frc.robot.autos.AutoFactory;
-import frc.robot.commands.CombinedCommand;
+import frc.robot.subsystems.LEDSubsystem;
+import org.wpilib.hardware.hal.AllianceStationID;
+import org.wpilib.framework.RobotBase;
+import org.wpilib.simulation.DriverStationSim;
 import frc.robot.commands.JoystickFieldRelativeDriveCommand;
 import frc.robot.commands.MoveElevatorWithJoystickCommand;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.ChassisSubsystem;
 import frc.robot.subsystems.ElevatorSubsystem;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.Trigger;
 import frc.robot.subsystems.OuttakeSubsystem;
 import frc.robot.subsystems.SuperStructureViz;
 
@@ -34,24 +33,32 @@ public class RobotContainer {
     private final ElevatorSubsystem m_elevatorSubsystem;
     private final OuttakeSubsystem m_outtakeSubsystem;
     private final ChassisSubsystem m_chassisSubsystem;
+    private final AutoFactory m_autoFactory;
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
+    private final LEDSubsystem m_leds;  // NOPMD(UnusedPrivateField)
     private final AutoFactory m_autoFactory; // NOPMD(UnusedPrivateField)
     private final CombinedCommand m_combinedCommand;
 
-    // Replace with CommandPS4Controller or CommandJoystick if needed
-    private final CommandXboxController m_driverController =
-        new CommandXboxController(Constants.DRIVER_CONTROLLER_PORT);
-    private final CommandXboxController m_joystickController =
-        new CommandXboxController(Constants.JOYSTICK_CONTROLLER_PORT);
+    private final CommandNiDsXboxController m_driverController =
+        new CommandNiDsXboxController(Constants.DRIVER_CONTROLLER_PORT);
+    private final CommandNiDsXboxController m_joystickController =
+        new CommandNiDsXboxController(Constants.JOYSTICK_CONTROLLER_PORT);
 
     /**
      * The container for the robot. Contains subsystems, OI devices, and commands.
      */
     public RobotContainer() {
+        // TODO(2027) Remove once PathPlannerLib can load Choreo 2026 trajectories
+        ChoreoFileVersionPatch.apply();
+
         // Configure the trigger bindings
         m_chassisSubsystem = TunerConstants.createDrivetrain();
         m_outtakeSubsystem = new OuttakeSubsystem();
         m_elevatorSubsystem = new ElevatorSubsystem();
+
+        m_autoFactory = new AutoFactory();
+        m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassis, m_outtakeSubsystem);
+        m_leds = new LEDSubsystem(m_chassis, m_elevatorSubsystem);
         m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassisSubsystem);
 
         m_chassisSubsystem.addChassisDebugCommands();
@@ -63,10 +70,9 @@ public class RobotContainer {
 
         configureBindings();
         if (RobotBase.isSimulation()) {
-            DriverStationSim.setAllianceStationId(AllianceStationID.Blue1);
+            DriverStationSim.setAllianceStationId(AllianceStationID.BLUE_1);
             DriverStationSim.setDsAttached(true);
             DriverStationSim.setEnabled(true);
-            DriverStation.silenceJoystickConnectionWarning(true);
 
         }
     }
@@ -75,9 +81,9 @@ public class RobotContainer {
      * Use this method to define your trigger->command mappings. Triggers can be created via the
      * {@link Trigger#Trigger(java.util.function.BooleanSupplier)} constructor with an arbitrary
      * predicate, or via the named factories in {@link
-     * edu.wpi.first.wpilibj2.command.button.CommandGenericHID}'s subclasses for {@link
-     * CommandXboxController Xbox}/{@link edu.wpi.first.wpilibj2.command.button.CommandPS4Controller
-     * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
+     * org.wpilib.command2.button.CommandGenericHID}'s subclasses for {@link
+     * CommandNiDsXboxController Xbox}/{@link org.wpilib.command2.button.CommandNiDsPS4Controller
+     * PS4} controllers or {@link org.wpilib.command2.button.CommandJoystick Flight
      * joysticks}.
      */
     private void configureBindings() {
@@ -92,8 +98,7 @@ public class RobotContainer {
      * @return the command to run in autonomous
      */
     public Command getAutonomousCommand() {
-        // An example command will be run in autonomous
-        return Commands.none();
+        return m_autoFactory.getSelectedAuto();
     }
 
 }
