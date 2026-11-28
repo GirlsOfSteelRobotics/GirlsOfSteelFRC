@@ -12,6 +12,7 @@ import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
+import com.gos.lib.logging.LoggingUtil;
 import com.gos.lib.pathing.MaybeFlippedPose2d;
 import com.gos.lib.pathing.TunablePathConstraints;
 import com.gos.lib.properties.GosDoubleProperty;
@@ -30,6 +31,7 @@ import org.wpilib.driverstation.MatchState;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.driverstation.Alliance;
+import org.wpilib.math.util.Units;
 import org.wpilib.system.Notifier;
 import org.wpilib.system.RobotController;
 import com.gos.lib.tunables.CommandTab;
@@ -87,6 +89,10 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
     private final GosField m_gosField = new GosField();
 
+    private final LoggingUtil m_loggingUtil;
+
+    private final GosDoubleProperty m_distanceGoalForWall = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Distance Goal for Wall", Units.inchesToMeters(6));
+    private final GosDoubleProperty m_lineUpSpeed = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Speed for Lining Up Depot (m/s)", -0.1);
 
     /**
      * Constructs a CTRE SwerveDrivetrain using the specified constants.
@@ -110,6 +116,10 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         PathPlannerLogging.setLogActivePathCallback(m_gosField::setTrajectory);
         PathPlannerLogging.setLogTargetPoseCallback(m_gosField::setTrajectorySetpoint);
 
+        Telemetry.log("field", m_gosField.getField2d());
+
+        m_loggingUtil = new LoggingUtil("ChassisLogs");
+        m_loggingUtil.addDouble("DistanceToWall", this::getDistanceToWall);
     }
 
     @SuppressWarnings("PMD")
@@ -151,8 +161,8 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         // The rotation component of the pose should be the direction of travel. Do not use holonomic rotation.
 
         List<Waypoint> waypoints = PathPlannerPath.waypointsFromPoses(
-                getState().Pose, //current position
-                goal.getPose()
+            getState().Pose, //current position
+            goal.getPose()
         );
 
 
@@ -160,10 +170,10 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
         // Create the path using the waypoints created above
         PathPlannerPath path = new PathPlannerPath(
-                waypoints,
-                constraints,
-                null, // The ideal starting state, this is only relevant for pre-planned paths, so can be null for on-the-fly paths.
-                new GoalEndState(0.0, goal.getPose().getRotation()) // Goal end state. You can set a holonomic rotation here. If using a differential drivetrain, the rotation will have no effect.
+            waypoints,
+            constraints,
+            null, // The ideal starting state, this is only relevant for pre-planned paths, so can be null for on-the-fly paths.
+            new GoalEndState(0.0, goal.getPose().getRotation()) // Goal end state. You can set a holonomic rotation here. If using a differential drivetrain, the rotation will have no effect.
         );
 
         // Prevent the path from being flipped if the coordinates are already correct
@@ -188,11 +198,15 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         );
     }
 
+    public void stop() {
+        driveRobotCentric(0, 0, 0);
+    }
+
     public double getDistanceToWall() {
         return m_canRange.getDistance().getValueAsDouble();
     }
 
-    public boolean isWallThere() {
+    public boolean canSeeWall() {
         return getDistanceToWall() <= m_distanceToWall.getValue();
     }
 
@@ -217,6 +231,8 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
             });
         }
         m_gosField.setPoseEstimate(getState().Pose);
+
+        m_loggingUtil.updateLogs();
     }
 
     private void startSimThread() {
@@ -257,5 +273,10 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         return run(this::createSeedFieldCentricCommand)
             .ignoringDisable(true)
             .withName("Reset gyro");
+    }
+
+
+    public Command createLineUpToWall() {
+        return runEnd(() -> driveRobotCentric(m_lineUpSpeed.getValue(), 0, 0), this::stop).until(() -> getDistanceToWall() < m_distanceGoalForWall.getValue());
     }
 }

@@ -5,10 +5,11 @@
 package frc.robot;
 
 import com.gos.lib.pathing.ChoreoFileVersionPatch;
+import frc.robot.autos.AutoFactory;
+import frc.robot.subsystems.LEDSubsystem;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.command2.Commands;
 import frc.robot.commands.JoystickFieldRelativeDriveCommand;
 import frc.robot.commands.MoveElevatorWithJoystickCommand;
 import frc.robot.generated.TunerConstants;
@@ -32,10 +33,11 @@ public class RobotContainer {
     private final ElevatorSubsystem m_elevatorSubsystem;
     private final OuttakeSubsystem m_outtakeSubsystem;
     private final ChassisSubsystem m_chassis;
+    private final AutoFactory m_autoFactory;
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
+    private final LEDSubsystem m_leds;  // NOPMD(UnusedPrivateField)
 
 
-    // Replace with CommandPS4Controller or CommandJoystick if needed
     private final CommandNiDsXboxController m_driverController =
         new CommandNiDsXboxController(Constants.DRIVER_CONTROLLER_PORT);
     private final CommandNiDsXboxController m_joystickController =
@@ -52,7 +54,10 @@ public class RobotContainer {
         m_chassis = TunerConstants.createDrivetrain();
         m_outtakeSubsystem = new OuttakeSubsystem();
         m_elevatorSubsystem = new ElevatorSubsystem();
+
+        m_autoFactory = new AutoFactory();
         m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassis, m_outtakeSubsystem);
+        m_leds = new LEDSubsystem(m_chassis, m_elevatorSubsystem);
 
         m_chassis.addChassisDebugCommands();
         m_outtakeSubsystem.addOuttakeDebugCommands();
@@ -88,8 +93,7 @@ public class RobotContainer {
      * @return the command to run in autonomous
      */
     public Command getAutonomousCommand() {
-        // An example command will be run in autonomous
-        return Commands.none();
+        return m_autoFactory.getSelectedAuto();
     }
 
 }
