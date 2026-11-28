@@ -60,8 +60,8 @@ public class ElevatorSubsystem extends SubsystemBase {
 
 
     public ElevatorSubsystem() {
-        m_leader = new SparkFlex(CANPort.CAN_S0, Constants.ELEVATOR_MOTOR_ID, MotorType.kBrushless);
-        m_follower = new SparkFlex(CANPort.CAN_S0, Constants.ELEVATOR_FOLLOW_MOTOR_ID, MotorType.kBrushless);
+        m_leader = new SparkFlex(CANPort.CAN_S2, Constants.ELEVATOR_MOTOR_ID, MotorType.kBrushless);
+        m_follower = new SparkFlex(CANPort.CAN_S2, Constants.ELEVATOR_FOLLOW_MOTOR_ID, MotorType.kBrushless);
         m_encoder = m_leader.getEncoder();
 
         SparkMaxConfig elevatorConfig = new SparkMaxConfig();

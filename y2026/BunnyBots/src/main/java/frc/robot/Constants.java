@@ -28,8 +28,8 @@ public final class Constants {
     public static final int CAN_RANGE_ID = 2;
 
     // SmartIO
-    public static final int BEAM_BREAK1 = 0;
-    public static final int BEAM_BREAK2 = 1;
-    public static final int BEAM_BREAK3 = 2;
-    public static final int LED_PORT = 3;
+    public static final int BEAM_BREAK1 = 3;
+    public static final int BEAM_BREAK2 = 4;
+    public static final int BEAM_BREAK3 = 5;
+    public static final int LED_PORT = 2;
 }
