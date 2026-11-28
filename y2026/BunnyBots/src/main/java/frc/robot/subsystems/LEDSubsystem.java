@@ -1,10 +1,8 @@
 package frc.robot.subsystems;
 
 import frc.robot.Constants;
-import frc.robot.autos.AutoFactory;
 import frc.robot.led_patterns.EnabledPatterns;
 import org.wpilib.command2.SubsystemBase;
-import org.wpilib.driverstation.DriverStation;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.hardware.led.AddressableLED;
 import org.wpilib.hardware.led.AddressableLEDBuffer;
@@ -20,19 +18,14 @@ public class LEDSubsystem extends SubsystemBase {
 
     private final EnabledPatterns m_enabledPatterns;
 
-    private final ChassisSubsystem m_chassis;
-    private final ElevatorSubsystem m_elevator;
-
-    public LEDSubsystem(ChassisSubsystem chassis, ElevatorSubsystem elevator, AutoFactory factory) {
-        m_chassis = chassis;
-        m_elevator = elevator;
+    public LEDSubsystem(ChassisSubsystem chassis, ElevatorSubsystem elevator) {
         m_addressMe = new AddressableLEDBuffer(MAX_INDEX_LED);
         m_led = new AddressableLED(Constants.LED_PORT);
 
         m_led.setLength(m_addressMe.getLength());
         m_led.setData((m_addressMe));
 
-        m_enabledPatterns = new EnabledPatterns(m_addressMe, m_chassis, m_elevator);
+        m_enabledPatterns = new EnabledPatterns(m_addressMe, chassis, elevator);
     }
 
     @Override
@@ -40,13 +33,9 @@ public class LEDSubsystem extends SubsystemBase {
         clearLEDs();
         if (DriverStationBackend.isEnabled()) {
             m_enabledPatterns.writeLED();
-        } /*else {
-            m_disabledPatterns.update();
-
-        }*/
+        }
 
         m_led.setData(m_addressMe);
-        // m_driverStationPatterns.writeLeds();
     }
 
 
