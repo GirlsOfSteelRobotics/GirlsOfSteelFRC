@@ -275,7 +275,7 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
             .withName("Reset gyro");
     }
 
-    public Command createStop() {
+    public Command createStopCommand() {
         return runOnce(this::stop);
     }
 

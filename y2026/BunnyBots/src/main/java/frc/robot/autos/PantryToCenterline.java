@@ -1,7 +1,7 @@
 package frc.robot.autos;
 
 import com.gos.lib.pathing.ChoreoUtils;
-import edu.wpi.first.wpilibj2.command.Commands;
+import org.wpilib.command2.Commands;
 import frc.robot.enums.StartingPositions;
 import frc.robot.subsystems.ChassisSubsystem;
 
@@ -13,6 +13,6 @@ public class PantryToCenterline extends GosAuto {
 
         addCommands(Commands.runOnce(() -> chassisSubsystem.resetPose(ChoreoUtils.getPathStartingPose("startPantryCenterLine").getPose())));
         addCommands(followChoreoPath("PantryToCenterLine"));
-        addCommands(chassisSubsystem.createStop());
+        addCommands(chassisSubsystem.createStopCommand());
     }
 }

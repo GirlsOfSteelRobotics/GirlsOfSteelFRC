@@ -1,4 +1,4 @@
-
+// spotless:off
 package frc.robot.choreo_gen;
 
 import org.wpilib.math.geometry.Pose2d;
@@ -6,8 +6,6 @@ import org.wpilib.math.geometry.Rotation2d;
 import java.util.Map;
 import java.util.OptionalInt;
 
-// If these imports cause errors because you're not using ChoreoLib,
-// turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
 import choreo.auto.AutoRoutine;
 import choreo.auto.AutoTrajectory;
 // If the 2 imports above cause errors because you're not using ChoreoLib,
@@ -106,3 +104,4 @@ public record ChoreoTraj(
         return routine.trajectory(this.name);
     }
 }
+// spotless:on
