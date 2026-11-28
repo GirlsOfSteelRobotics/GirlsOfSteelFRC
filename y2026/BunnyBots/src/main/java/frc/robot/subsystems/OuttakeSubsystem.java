@@ -26,7 +26,7 @@ public class OuttakeSubsystem {
     private final DigitalInput m_beamBreak3;
 
     public OuttakeSubsystem() {
-        m_motor = new SparkFlex(CANPort.CAN_S0, Constants.OUTTAKE_MOTOR, MotorType.kBrushless);
+        m_motor = new SparkFlex(CANPort.CAN_S1, Constants.OUTTAKE_MOTOR, MotorType.kBrushless);
         SparkMaxConfig followMotorConfig = new SparkMaxConfig();
         followMotorConfig.idleMode(IdleMode.kCoast);
         followMotorConfig.smartCurrentLimit(60);
@@ -54,13 +54,13 @@ public class OuttakeSubsystem {
 
     public int getCarrotNumbers() {
         int countCarrots = 0;
-        if (m_beamBreak1.get()) {
+        if (!m_beamBreak1.get()) {
             countCarrots++;
         }
-        if (m_beamBreak2.get()) {
+        if (!m_beamBreak2.get()) {
             countCarrots++;
         }
-        if (m_beamBreak3.get()) {
+        if (!m_beamBreak3.get()) {
             countCarrots++;
         }
         return countCarrots;
