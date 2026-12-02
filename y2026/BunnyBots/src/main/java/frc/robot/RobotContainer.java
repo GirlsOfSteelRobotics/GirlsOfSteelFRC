@@ -6,6 +6,7 @@ package frc.robot;
 
 import com.gos.lib.pathing.ChoreoFileVersionPatch;
 import frc.robot.autos.AutoFactory;
+import frc.robot.commands.CombinedCommands;
 import frc.robot.subsystems.LEDSubsystem;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.framework.RobotBase;
@@ -34,6 +35,7 @@ public class RobotContainer {
     private final OuttakeSubsystem m_outtakeSubsystem;
     private final ChassisSubsystem m_chassisSubsystem;
     private final AutoFactory m_autoFactory;
+    private final CombinedCommands m_combinedCommands;
 
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
     private final LEDSubsystem m_leds;  // NOPMD(UnusedPrivateField)
@@ -54,8 +56,9 @@ public class RobotContainer {
         m_chassisSubsystem = TunerConstants.createDrivetrain();
         m_outtakeSubsystem = new OuttakeSubsystem();
         m_elevatorSubsystem = new ElevatorSubsystem();
+        m_combinedCommands = new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
 
-        m_autoFactory = new AutoFactory(m_chassisSubsystem);
+        m_autoFactory = new AutoFactory(m_chassisSubsystem, m_elevatorSubsystem, m_combinedCommands);
         m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassisSubsystem, m_outtakeSubsystem);
         m_leds = new LEDSubsystem(m_chassisSubsystem, m_elevatorSubsystem);
 
