@@ -7,17 +7,18 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.telemetry.Telemetry;
 
-public class OperatorPantryCommand extends SubsystemBase {
+public class PantryCommand extends SubsystemBase {
     private ElevatorHeights m_pantryHeight = ElevatorHeights.SHELF1;
-    private StartingPositions m_pantryPosition = StartingPositions.PANTRYBASE;
+    private StartingPositions m_pantryPosition = StartingPositions.PANTRY1;
 
     public Command createChangePantryHeightCommand(ElevatorHeights height) {
         return runOnce(() -> m_pantryHeight = height).ignoringDisable(true);
     }
 
     public Command createChangePantryPositionCommand(StartingPositions position) {
-        return runOnce(() -> m_pantryPosition = position);
+        return runOnce(() -> m_pantryPosition = position).ignoringDisable(true);
     }
+
 
     public ElevatorHeights getPantryHeight() {
         return m_pantryHeight;
@@ -42,10 +43,10 @@ public class OperatorPantryCommand extends SubsystemBase {
 
     public void selectPantryPosition() {
         CommandTab tab = new CommandTab("Pantry Position");
-        tab.add("P1", createChangePantryPositionCommand(StartingPositions.PANTRYBASE));
-        tab.add("P2", createChangePantryPositionCommand(StartingPositions.PANTRY1));
-        tab.add("P3", createChangePantryPositionCommand(StartingPositions.PANTRY2));
-        tab.add("P4", createChangePantryPositionCommand(StartingPositions.PANTRY3));
-        tab.add("P5", createChangePantryPositionCommand(StartingPositions.PANTRY4));
+        tab.add("P1", createChangePantryPositionCommand(StartingPositions.PANTRY1));
+        tab.add("P2", createChangePantryPositionCommand(StartingPositions.PANTRY2));
+        tab.add("P3", createChangePantryPositionCommand(StartingPositions.PANTRY3));
+        tab.add("P4", createChangePantryPositionCommand(StartingPositions.PANTRY4));
+        tab.add("P5", createChangePantryPositionCommand(StartingPositions.PANTRY5));
     }
 }

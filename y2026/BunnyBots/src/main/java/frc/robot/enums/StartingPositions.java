@@ -10,7 +10,7 @@ public enum StartingPositions {
     PANTRY2(ChoreoVars.Poses.pantry2),
     PANTRY3(ChoreoVars.Poses.pantry3),
     PANTRY4(ChoreoVars.Poses.pantry4),
-    PANTRYBASE(ChoreoVars.Poses.pantryBase),
+    PANTRY5(ChoreoVars.Poses.pantry5),
     STARTKITCHENCENTERLINE(ChoreoVars.Poses.startKitchenCenterLine),
     STARTKITCHENOVEN(ChoreoVars.Poses.startKitchenOven),
     STARTKITCHENPANTRY(ChoreoVars.Poses.startKitchenPantry);

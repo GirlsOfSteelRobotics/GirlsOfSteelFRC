@@ -6,8 +6,9 @@ package frc.robot;
 
 import com.gos.lib.pathing.ChoreoFileVersionPatch;
 import frc.robot.autos.AutoFactory;
+import frc.robot.enums.ElevatorHeights;
 import frc.robot.subsystems.LEDSubsystem;
-import frc.robot.subsystems.OperatorPantryCommand;
+import frc.robot.subsystems.PantryCommand;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.simulation.DriverStationSim;
@@ -37,7 +38,7 @@ public class RobotContainer {
     private final AutoFactory m_autoFactory;
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
     private final LEDSubsystem m_leds;  // NOPMD(UnusedPrivateField)
-    private final OperatorPantryCommand m_operatorPantryCommand;
+    private final PantryCommand m_pantryCommand;
 
 
     private final CommandNiDsXboxController m_driverController =
@@ -65,7 +66,7 @@ public class RobotContainer {
         m_outtakeSubsystem.addOuttakeDebugCommands();
         m_elevatorSubsystem.addElevatorDebugCommands(Constants.IS_COMPETITION_ROBOT);
 
-        m_operatorPantryCommand = new OperatorPantryCommand();
+        m_pantryCommand = new PantryCommand();
 
         configureBindings();
         if (RobotBase.isSimulation()) {
@@ -75,8 +76,8 @@ public class RobotContainer {
 
         }
 
-        m_operatorPantryCommand.selectPantryHeight();
-        m_operatorPantryCommand.selectPantryPosition();
+        m_pantryCommand.selectPantryHeight();
+        m_pantryCommand.selectPantryPosition();
 
     }
 
@@ -93,6 +94,10 @@ public class RobotContainer {
         m_chassis.setDefaultCommand(new JoystickFieldRelativeDriveCommand(m_chassis, m_driverController));
         m_elevatorSubsystem.setDefaultCommand(new MoveElevatorWithJoystickCommand(m_elevatorSubsystem, m_joystickController));
         m_driverController.start().and(m_driverController.back()).whileTrue(m_chassis.createSeedFieldCentricCommand());
+
+        m_driverController.y().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF1));
+        m_driverController.b().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF2));
+        m_driverController.a().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF3));
     }
 
     /**
