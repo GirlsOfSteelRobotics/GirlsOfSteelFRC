@@ -178,5 +178,11 @@
     "type": "double",
     "value": -0.1,
     "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/OuttakeRunTimeToScore",
+    "type": "double",
+    "value": 1,
+    "properties": {"persistent": true}
   }
 ]

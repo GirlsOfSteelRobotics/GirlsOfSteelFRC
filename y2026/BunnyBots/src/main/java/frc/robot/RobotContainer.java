@@ -6,6 +6,7 @@ package frc.robot;
 
 import com.gos.lib.pathing.ChoreoFileVersionPatch;
 import frc.robot.autos.AutoFactory;
+import frc.robot.commands.CombinedCommands;
 import frc.robot.subsystems.LEDSubsystem;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.framework.RobotBase;
@@ -32,11 +33,12 @@ public class RobotContainer {
     // The robot's subsystems and commands are defined here...
     private final ElevatorSubsystem m_elevatorSubsystem;
     private final OuttakeSubsystem m_outtakeSubsystem;
-    private final ChassisSubsystem m_chassis;
+    private final ChassisSubsystem m_chassisSubsystem;
     private final AutoFactory m_autoFactory;
+    private final CombinedCommands m_combinedCommands;
+
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
     private final LEDSubsystem m_leds;  // NOPMD(UnusedPrivateField)
-
 
     private final CommandNiDsXboxController m_driverController =
         new CommandNiDsXboxController(Constants.DRIVER_CONTROLLER_PORT);
@@ -51,15 +53,16 @@ public class RobotContainer {
         ChoreoFileVersionPatch.apply();
 
         // Configure the trigger bindings
-        m_chassis = TunerConstants.createDrivetrain();
+        m_chassisSubsystem = TunerConstants.createDrivetrain();
         m_outtakeSubsystem = new OuttakeSubsystem();
         m_elevatorSubsystem = new ElevatorSubsystem();
+        m_combinedCommands = new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
 
-        m_autoFactory = new AutoFactory();
-        m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassis, m_outtakeSubsystem);
-        m_leds = new LEDSubsystem(m_chassis, m_elevatorSubsystem);
+        m_autoFactory = new AutoFactory(m_chassisSubsystem, m_elevatorSubsystem, m_combinedCommands);
+        m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassisSubsystem, m_outtakeSubsystem);
+        m_leds = new LEDSubsystem(m_chassisSubsystem, m_elevatorSubsystem);
 
-        m_chassis.addChassisDebugCommands();
+        m_chassisSubsystem.addChassisDebugCommands();
         m_outtakeSubsystem.addOuttakeDebugCommands();
         m_elevatorSubsystem.addElevatorDebugCommands(Constants.IS_COMPETITION_ROBOT);
 
@@ -82,9 +85,9 @@ public class RobotContainer {
      * joysticks}.
      */
     private void configureBindings() {
-        m_chassis.setDefaultCommand(new JoystickFieldRelativeDriveCommand(m_chassis, m_driverController));
+        m_chassisSubsystem.setDefaultCommand(new JoystickFieldRelativeDriveCommand(m_chassisSubsystem, m_driverController));
         m_elevatorSubsystem.setDefaultCommand(new MoveElevatorWithJoystickCommand(m_elevatorSubsystem, m_joystickController));
-        m_driverController.start().and(m_driverController.back()).whileTrue(m_chassis.createSeedFieldCentricCommand());
+        m_driverController.start().and(m_driverController.back()).whileTrue(m_chassisSubsystem.createSeedFieldCentricCommand());
     }
 
     /**
