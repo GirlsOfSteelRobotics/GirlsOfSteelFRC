@@ -38,13 +38,6 @@ public record ChoreoTraj(
         new Pose2d(0.39654, 5.45961, Rotation2d.fromRadians(-1.5708)),
         new Pose2d(0.50854, 3.09811, Rotation2d.fromRadians(-1.5708))
     );
-    public static final ChoreoTraj KitchenToPantry = new ChoreoTraj(
-        "KitchenToPantry",
-        OptionalInt.empty(),
-        0.99858,
-        new Pose2d(0.39654, 5.45961, Rotation2d.fromRadians(1.5708)),
-        new Pose2d(0.96098, 7.63424, Rotation2d.fromRadians(1.5708))
-    );
     public static final ChoreoTraj KitchenToRamp = new ChoreoTraj(
         "KitchenToRamp",
         OptionalInt.empty(),
@@ -52,18 +45,25 @@ public record ChoreoTraj(
         new Pose2d(0.39654, 5.45961, Rotation2d.fromRadians(-1.5708)),
         new Pose2d(2.75879, 2.34562, Rotation2d.fromRadians(0))
     );
-    public static final ChoreoTraj OvenToCenterline = new ChoreoTraj(
-        "OvenToCenterline",
+    public static final ChoreoTraj KitchenToPantry = new ChoreoTraj(
+        "KitchenToPantry",
         OptionalInt.empty(),
-        2.09746,
-        new Pose2d(0.50854, 3.09811, Rotation2d.fromRadians(-1.5708)),
-        new Pose2d(7.82769, 1.94214, Rotation2d.fromRadians(0))
+        0.99858,
+        new Pose2d(0.39654, 5.45961, Rotation2d.fromRadians(1.5708)),
+        new Pose2d(0.96098, 7.63424, Rotation2d.fromRadians(1.5708))
     );
     public static final ChoreoTraj PantryToCenterLine = new ChoreoTraj(
         "PantryToCenterLine",
         OptionalInt.empty(),
         2.37808,
         new Pose2d(0.96098, 7.63424, Rotation2d.fromRadians(1.5708)),
+        new Pose2d(7.82769, 1.94214, Rotation2d.fromRadians(0))
+    );
+    public static final ChoreoTraj OvenToCenterline = new ChoreoTraj(
+        "OvenToCenterline",
+        OptionalInt.empty(),
+        2.09746,
+        new Pose2d(0.50854, 3.09811, Rotation2d.fromRadians(-1.5708)),
         new Pose2d(7.82769, 1.94214, Rotation2d.fromRadians(0))
     );
 
@@ -74,10 +74,10 @@ public record ChoreoTraj(
     public static final Map<String, ChoreoTraj> ALL_TRAJECTORIES = Map.ofEntries(
         Map.entry("KitchenToCenterLine", KitchenToCenterLine),
         Map.entry("KitchenToOven", KitchenToOven),
-        Map.entry("KitchenToPantry", KitchenToPantry),
         Map.entry("KitchenToRamp", KitchenToRamp),
-        Map.entry("OvenToCenterline", OvenToCenterline),
-        Map.entry("PantryToCenterLine", PantryToCenterLine)
+        Map.entry("KitchenToPantry", KitchenToPantry),
+        Map.entry("PantryToCenterLine", PantryToCenterLine),
+        Map.entry("OvenToCenterline", OvenToCenterline)
     );
 
     /**

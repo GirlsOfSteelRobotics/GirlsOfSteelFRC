@@ -14,7 +14,7 @@ public class OvenToCenterline extends GosAuto {
         addCommands(Commands.runOnce(() -> chassisSubsystem.resetPose(ChoreoUtils.getPathStartingPose("startOvenCenterLine").getPose())));
         addCommands(followChoreoPath("OvenToCenterLine"));
         addCommands(chassisSubsystem.createStopCommand());
-
+        addCommands(commands.scorePantry());
 
     }
 

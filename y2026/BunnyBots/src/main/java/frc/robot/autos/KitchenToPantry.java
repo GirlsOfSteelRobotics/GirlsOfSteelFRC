@@ -17,5 +17,6 @@ public class KitchenToPantry extends GosAuto {
         addCommands(followChoreoPath("KitchenToPantry"));
         addCommands(chassisSubsystem.createStopCommand());
         addCommands(commands.scorePantry(height));
+        addCommands(commands.goDown());
     }
 }
