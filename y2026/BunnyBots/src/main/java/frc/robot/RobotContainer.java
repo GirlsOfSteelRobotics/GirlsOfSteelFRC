@@ -115,6 +115,12 @@ public class RobotContainer {
 
         m_driverController.leftBumper().whileTrue(m_chassis.createPathOnTheFly(StartingPositions.OVEN.m_pose)
             .andThen(m_combinedCommands.scoreOven()));
+
+        m_driverController.rightTrigger().whileTrue(
+            new DeferredCommand(() -> m_combinedCommands.scorePantry(m_pantryCommand.getPantryHeight()), Set.of(m_elevatorSubsystem))
+        );
+
+        m_driverController.leftTrigger().whileTrue(m_combinedCommands.scoreOven());
     }
 
     /**
