@@ -6,9 +6,12 @@ package frc.robot;
 
 import com.gos.lib.pathing.ChoreoFileVersionPatch;
 import frc.robot.autos.AutoFactory;
+import frc.robot.commands.CombinedCommands;
 import frc.robot.enums.ElevatorHeights;
+import frc.robot.enums.StartingPositions;
 import frc.robot.subsystems.LEDSubsystem;
 import frc.robot.subsystems.PantryCommand;
+import org.wpilib.command2.DeferredCommand;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.simulation.DriverStationSim;
@@ -22,6 +25,8 @@ import org.wpilib.command2.button.CommandNiDsXboxController;
 import org.wpilib.command2.button.Trigger;
 import frc.robot.subsystems.OuttakeSubsystem;
 import frc.robot.subsystems.SuperStructureViz;
+
+import java.util.Set;
 
 
 /**
@@ -39,6 +44,7 @@ public class RobotContainer {
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
     private final LEDSubsystem m_leds;  // NOPMD(UnusedPrivateField)
     private final PantryCommand m_pantryCommand;
+    private final CombinedCommands m_combinedCommands;
 
 
     private final CommandNiDsXboxController m_driverController =
@@ -67,6 +73,7 @@ public class RobotContainer {
         m_elevatorSubsystem.addElevatorDebugCommands(Constants.IS_COMPETITION_ROBOT);
 
         m_pantryCommand = new PantryCommand();
+        m_combinedCommands =  new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
 
         configureBindings();
         if (RobotBase.isSimulation()) {
@@ -99,7 +106,15 @@ public class RobotContainer {
         m_driverController.b().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF2));
         m_driverController.a().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF1));
 
-        m_driverController.getHID().povRight().onTrue(m_pantryCommand.increasePantryPosition());
+        m_driverController.getHID().povRight().onTrue(m_pantryCommand.createIncreasePantryPosition());
+        m_driverController.getHID().povLeft().onTrue(m_pantryCommand.createDecreasePantryPosition());
+
+        m_driverController.rightBumper().whileTrue(
+            new DeferredCommand(() -> m_chassis.createPathOnTheFly(m_pantryCommand.getPantryPosition().m_pose), Set.of(m_chassis))
+            .andThen(new DeferredCommand(() -> m_combinedCommands.scorePantry(m_pantryCommand.getPantryHeight()), Set.of(m_elevatorSubsystem))));
+
+        m_driverController.leftBumper().whileTrue(m_chassis.createPathOnTheFly(StartingPositions.OVEN.m_pose)
+            .andThen(m_combinedCommands.scoreOven()));
     }
 
     /**

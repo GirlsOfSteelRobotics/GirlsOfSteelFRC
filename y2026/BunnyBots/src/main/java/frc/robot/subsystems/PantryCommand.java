@@ -14,15 +14,14 @@ public class PantryCommand extends SubsystemBase {
     public void increasePantryPosition() {
         int currentOrdinal = m_pantryPosition.ordinal();
         if (currentOrdinal < 5) {
-            createChangePantryPositionCommand(StartingPositions.values()[currentOrdinal + 1]);
+            m_pantryPosition = StartingPositions.values()[currentOrdinal + 1];
         }
     }
 
     public void decreasePantryPosition() {
         int currentOrdinal = m_pantryPosition.ordinal();
         if (currentOrdinal > 1) {
-            createChangePantryPositionCommand(StartingPositions.values()[currentOrdinal - 1]);
-        }
+            m_pantryPosition = StartingPositions.values()[currentOrdinal - 1];        }
     }
 
     public Command createIncreasePantryPosition() {
