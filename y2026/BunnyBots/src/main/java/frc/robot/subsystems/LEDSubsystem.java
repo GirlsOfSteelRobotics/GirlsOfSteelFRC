@@ -18,14 +18,14 @@ public class LEDSubsystem extends SubsystemBase {
 
     private final EnabledPatterns m_enabledPatterns;
 
-    public LEDSubsystem(ChassisSubsystem chassis, ElevatorSubsystem elevator) {
+    public LEDSubsystem(ChassisSubsystem chassis, ElevatorSubsystem elevator, PantryCommand pantryCommand) {
         m_addressMe = new AddressableLEDBuffer(MAX_INDEX_LED);
         m_led = new AddressableLED(Constants.LED_PORT);
 
         m_led.setLength(m_addressMe.getLength());
         m_led.setData((m_addressMe));
 
-        m_enabledPatterns = new EnabledPatterns(m_addressMe, chassis, elevator);
+        m_enabledPatterns = new EnabledPatterns(m_addressMe, chassis, elevator, pantryCommand);
     }
 
     @Override
