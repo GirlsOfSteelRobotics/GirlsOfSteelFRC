@@ -1,12 +1,13 @@
 {
+  "Keyboard 0 Settings": {"window": {"visible": true}},
   "keyboardJoysticks": [{
-    "axisConfig": [{}, {}, {
+    "axisConfig": [{"incKey": 656}, {}, {
       "decayRate": 0,
       "keyRate": 0.01
     }],
     "axisCount": 6,
-    "buttonCount": 4,
-    "buttonKeys": [-1, -1, -1, -1],
+    "buttonCount": 6,
+    "buttonKeys": [-1, -1, -1, -1, 562, 550],
     "povConfig": [{
       "key0": 328,
       "key135": 323,
@@ -15,7 +16,9 @@
       "key270": 324,
       "key315": 327,
       "key45": 329,
-      "key90": 326
+      "key90": 326,
+      "keyLeft": 513,
+      "keyRight": 514
     }],
     "povCount": 1
   }, {
@@ -34,7 +37,7 @@
     "povCount": 0
   }],
   "robotJoysticks": [{
-    "guid": "78696e70757401000000000000000000",
+    "guid": "Keyboard0",
     "useGamepad": true
   }]
 }
