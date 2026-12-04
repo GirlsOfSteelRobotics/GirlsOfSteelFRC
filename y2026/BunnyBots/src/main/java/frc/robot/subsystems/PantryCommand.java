@@ -11,6 +11,28 @@ public class PantryCommand extends SubsystemBase {
     private ElevatorHeights m_pantryHeight = ElevatorHeights.SHELF1;
     private StartingPositions m_pantryPosition = StartingPositions.PANTRY1;
 
+    public void increasePantryPosition() {
+        int currentOrdinal = m_pantryPosition.ordinal();
+        if (currentOrdinal < 5) {
+            createChangePantryPositionCommand(StartingPositions.values()[currentOrdinal + 1]);
+        }
+    }
+
+    public void decreasePantryPosition() {
+        int currentOrdinal = m_pantryPosition.ordinal();
+        if (currentOrdinal > 1) {
+            createChangePantryPositionCommand(StartingPositions.values()[currentOrdinal - 1]);
+        }
+    }
+
+    public Command createIncreasePantryPosition() {
+        return runOnce(this::increasePantryPosition);
+    }
+
+    public Command createDecreasePantryPosition() {
+        return runOnce(this::decreasePantryPosition);
+    }
+
     public Command createChangePantryHeightCommand(ElevatorHeights height) {
         return runOnce(() -> m_pantryHeight = height).ignoringDisable(true);
     }
