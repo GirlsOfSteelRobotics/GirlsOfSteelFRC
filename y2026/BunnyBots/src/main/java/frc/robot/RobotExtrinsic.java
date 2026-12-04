@@ -10,19 +10,49 @@ import org.wpilib.math.util.Units;
 
 public class RobotExtrinsic {
 
-    public static final double ROBOT_WIDTH = Units.inchesToMeters(28);
-    public static final double ROBOT_LENGTH = Units.inchesToMeters(28);
+    public static final double ROBOT_WIDTH = Units.inchesToMeters(23);
+    public static final double ROBOT_LENGTH = Units.inchesToMeters(31);
 
 
-    public static final TunableTransform3d FRONT_RIGHT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/ShooterCamera", new Transform3d(
+    public static final TunableTransform3d BACK_RIGHT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/BackRightCamera", new Transform3d(
         new Translation3d(
-            Units.inchesToMeters(-9.75),
-            Units.inchesToMeters(-10),
-            Units.inchesToMeters(8)),
+            Units.inchesToMeters(-6.5),
+            Units.inchesToMeters(-12),
+            Units.inchesToMeters(7.5)),
         new Rotation3d(
             Math.toRadians(0),
-            Math.toRadians(-30),
-            Math.toRadians(-157))
+            Math.toRadians(-10),
+            Math.toRadians(-157)) //tbd
         ));
+    public static final TunableTransform3d FRONT_RIGHT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/FrontRightCamera", new Transform3d(
+        new Translation3d(
+            Units.inchesToMeters(6.5),
+            Units.inchesToMeters(-12),
+            Units.inchesToMeters(7.5)),
+        new Rotation3d(
+            Math.toRadians(0),
+            Math.toRadians(-10),
+            Math.toRadians(-157)) //tbd
+    ));
+    public static final TunableTransform3d BACK_LEFT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/BackLeftCamera", new Transform3d(
+        new Translation3d(
+            Units.inchesToMeters(-6.5),
+            Units.inchesToMeters(12),
+            Units.inchesToMeters(7.5)),
+        new Rotation3d(
+            Math.toRadians(0),
+            Math.toRadians(-10),
+            Math.toRadians(-157)) //tbd
+    ));
+    public static final TunableTransform3d FRONT_LEFT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/FrontLeftCamera", new Transform3d(
+        new Translation3d(
+            Units.inchesToMeters(6.5),
+            Units.inchesToMeters(12),
+            Units.inchesToMeters(7.5)),
+        new Rotation3d(
+            Math.toRadians(0),
+            Math.toRadians(-10),
+            Math.toRadians(-157)) //tbd
+    ));
 
 }
