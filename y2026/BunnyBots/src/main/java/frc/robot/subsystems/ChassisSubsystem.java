@@ -11,10 +11,12 @@ import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-
+import com.gos.lib.field.AprilTagCameraObject.DebugConfig;
 import com.gos.lib.logging.LoggingUtil;
 import com.gos.lib.pathing.MaybeFlippedPose2d;
 import com.gos.lib.pathing.TunablePathConstraints;
+import com.gos.lib.photonvision.AprilTagCameraBuilder;
+import com.gos.lib.photonvision.AprilTagCameraManager;
 import com.gos.lib.properties.GosDoubleProperty;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.PIDConstants;
@@ -25,12 +27,20 @@ import com.pathplanner.lib.path.PathConstraints;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.path.Waypoint;
 import com.pathplanner.lib.util.PathPlannerLogging;
+import frc.robot.RobotExtrinsic;
+import org.photonvision.EstimatedRobotPose;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.driverstation.MatchState;
+import org.wpilib.fields.Field;
+import org.wpilib.fields.Fields;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.driverstation.Alliance;
+import org.wpilib.math.linalg.Matrix;
+import org.wpilib.math.linalg.VecBuilder;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N3;
 import org.wpilib.math.util.Units;
 import org.wpilib.system.Notifier;
 import org.wpilib.system.RobotController;
@@ -44,7 +54,7 @@ import frc.robot.enums.StartingPositions;
 import frc.robot.generated.TunerConstants;
 import frc.robot.generated.TunerConstants.TunerSwerveDrivetrain;
 import org.json.simple.parser.ParseException;
-
+import org.wpilib.util.Pair;
 
 import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.RadiansPerSecond;
@@ -90,6 +100,9 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
     private final GosField m_gosField = new GosField();
 
     private final LoggingUtil m_loggingUtil;
+    private final AprilTagCameraManager m_aprilTagCameras;
+    private final GosField m_field;
+
 
     private final GosDoubleProperty m_distanceGoalForWall = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Distance Goal for Wall", Units.inchesToMeters(6));
     private final GosDoubleProperty m_lineUpSpeed = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Speed for Lining Up Depot (m/s)", -0.1);
@@ -120,6 +133,41 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
         m_loggingUtil = new LoggingUtil("ChassisLogs");
         m_loggingUtil.addDouble("DistanceToWall", this::getDistanceToWall);
+
+        m_field = new GosField();
+
+        Matrix<N3, N1> singleTagStddev = VecBuilder.fill(1.5, 1.5, Units.degreesToRadians(180));
+        Matrix<N3, N1> multiTagStddev = VecBuilder.fill(.5, 0.5, Units.degreesToRadians(30));
+
+        boolean enableFancyCameraSim = false;
+
+        AprilTagCameraBuilder cameraBuilder = new AprilTagCameraBuilder()
+            .withLayout(Field.loadField(Fields.FRC_2026_REBUILT_WELDED))
+            .withField(m_field)
+            .withSingleTagStddev(singleTagStddev)
+            .withMultiTagStddev(multiTagStddev)
+            .withFieldDebugConfig(new DebugConfig(true, true, true))
+            .withSingleTagMaxDistanceMeters(2)
+            .withSingleTagMaxAmbiguity(.5)
+            .withSimEnableRawStream(enableFancyCameraSim)
+            .withSimEnableProcessedStream(enableFancyCameraSim)
+            .withSimEnableDrawWireframe(enableFancyCameraSim);
+
+
+        m_aprilTagCameras = new AprilTagCameraManager(Field.loadField(Fields.FRC_2026_REBUILT_WELDED), List.of(
+            cameraBuilder
+                .withCamera("Front left camera")
+                .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
+            cameraBuilder
+                .withCamera("Front right camera")
+                .withTransform(RobotExtrinsic.FRONT_RIGHT_CAMERA).build(),
+            cameraBuilder
+                .withCamera("Back right camera")
+                .withTransform(RobotExtrinsic.BACK_RIGHT_CAMERA).build(),
+            cameraBuilder
+                .withCamera("Back left camera")
+                .withTransform(RobotExtrinsic.BACK_LEFT_CAMERA).build()
+        ));
     }
 
     @SuppressWarnings("PMD")
@@ -211,6 +259,11 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
     }
 
     @Override
+    public void simulationPeriodic() {
+        m_aprilTagCameras.updateSimulator(getState().Pose);
+    }
+
+    @Override
     public void periodic() {
         Telemetry.log("Field", m_gosField.getField2d());
         /*
@@ -230,6 +283,16 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
                 m_hasAppliedOperatorPerspective = true;
             });
         }
+
+        SwerveDriveState state = getState();
+        List<Pair<EstimatedRobotPose, Matrix<N3, N1>>> estimates = m_aprilTagCameras.update(state.Pose);
+        for (Pair<EstimatedRobotPose, Matrix<N3, N1>> estimatePair : estimates) {
+
+            EstimatedRobotPose camPose = estimatePair.getFirst();
+            Pose2d camEstPose = camPose.estimatedPose.toPose2d();
+            addVisionMeasurement(camEstPose, camPose.timestampSeconds, estimatePair.getSecond());
+        }
+
         m_gosField.setPoseEstimate(getState().Pose);
 
         m_loggingUtil.updateLogs();
