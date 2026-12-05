@@ -2,6 +2,13 @@
   "name": "2026 Blair Bunnybots Harvest Havoc",
   "season": "2026",
   "game": "Harvest Havoc",
+  "field-image": {
+    "path": "bunnybots-2026.png",
+    "top": 40,
+    "left": 46,
+    "bottom": 373,
+    "right": 716
+  },
   "field-dimensions": {
     "length": 16.4592,
     "width": 8.2296
