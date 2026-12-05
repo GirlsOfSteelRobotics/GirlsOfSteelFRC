@@ -39,18 +39,18 @@ public class RobotContainer {
     // The robot's subsystems and commands are defined here...
     private final ElevatorSubsystem m_elevatorSubsystem;
     private final OuttakeSubsystem m_outtakeSubsystem;
-    private final ChassisSubsystem m_chassis;
+    private final ChassisSubsystem m_chassisSubsystem;
     private final AutoFactory m_autoFactory;
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
-    private final LEDSubsystem m_leds;  // NOPMD(UnusedPrivateField)
+    private final LEDSubsystem m_ledSubsystem;  // NOPMD(UnusedPrivateField)
     private final PantryCommand m_pantryCommand;
     private final CombinedCommands m_combinedCommands;
 
 
     private final CommandNiDsXboxController m_driverController =
         new CommandNiDsXboxController(Constants.DRIVER_CONTROLLER_PORT);
-    private final CommandNiDsXboxController m_joystickController =
-        new CommandNiDsXboxController(Constants.JOYSTICK_CONTROLLER_PORT);
+    private final CommandNiDsXboxController m_operatorController =
+        new CommandNiDsXboxController(Constants.OPERATOR_CONTROLLER_PORT);
 
     /**
      * The container for the robot. Contains subsystems, OI devices, and commands.
@@ -60,20 +60,20 @@ public class RobotContainer {
         ChoreoFileVersionPatch.apply();
 
         // Configure the trigger bindings
-        m_chassis = TunerConstants.createDrivetrain();
+        m_chassisSubsystem = TunerConstants.createDrivetrain();
         m_outtakeSubsystem = new OuttakeSubsystem();
         m_elevatorSubsystem = new ElevatorSubsystem();
 
         m_autoFactory = new AutoFactory();
-        m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassis, m_outtakeSubsystem);
-        m_leds = new LEDSubsystem(m_chassis, m_elevatorSubsystem);
+        m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassisSubsystem, m_outtakeSubsystem);
 
-        m_chassis.addChassisDebugCommands();
+        m_chassisSubsystem.addChassisDebugCommands();
         m_outtakeSubsystem.addOuttakeDebugCommands();
         m_elevatorSubsystem.addElevatorDebugCommands(Constants.IS_COMPETITION_ROBOT);
 
         m_pantryCommand = new PantryCommand();
         m_combinedCommands =  new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
+        m_ledSubsystem = new LEDSubsystem(m_chassisSubsystem, m_elevatorSubsystem, m_pantryCommand, m_outtakeSubsystem);
 
         configureBindings();
         if (RobotBase.isSimulation()) {
@@ -98,9 +98,9 @@ public class RobotContainer {
      * joysticks}.
      */
     private void configureBindings() {
-        m_chassis.setDefaultCommand(new JoystickFieldRelativeDriveCommand(m_chassis, m_driverController));
-        m_elevatorSubsystem.setDefaultCommand(new MoveElevatorWithJoystickCommand(m_elevatorSubsystem, m_joystickController));
-        m_driverController.start().and(m_driverController.back()).whileTrue(m_chassis.createSeedFieldCentricCommand());
+        m_chassisSubsystem.setDefaultCommand(new JoystickFieldRelativeDriveCommand(m_chassisSubsystem, m_driverController));
+        m_elevatorSubsystem.setDefaultCommand(new MoveElevatorWithJoystickCommand(m_elevatorSubsystem, m_operatorController));
+        m_driverController.start().and(m_driverController.back()).whileTrue(m_chassisSubsystem.createSeedFieldCentricCommand());
 
         m_driverController.y().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF3));
         m_driverController.b().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF2));
@@ -110,10 +110,10 @@ public class RobotContainer {
         m_driverController.getHID().povLeft().onTrue(m_pantryCommand.createDecreasePantryPosition());
 
         m_driverController.rightBumper().whileTrue(
-            new DeferredCommand(() -> m_chassis.createPathOnTheFly(m_pantryCommand.getPantryPosition().m_pose), Set.of(m_chassis))
+            new DeferredCommand(() -> m_chassisSubsystem.createPathOnTheFly(m_pantryCommand.getPantryPosition().m_pose), Set.of(m_chassisSubsystem))
             .andThen(new DeferredCommand(() -> m_combinedCommands.scorePantry(m_pantryCommand.getPantryHeight()), Set.of(m_elevatorSubsystem))));
 
-        m_driverController.leftBumper().whileTrue(m_chassis.createPathOnTheFly(StartingPositions.OVEN.m_pose)
+        m_driverController.leftBumper().whileTrue(m_chassisSubsystem.createPathOnTheFly(StartingPositions.OVEN.m_pose)
             .andThen(m_combinedCommands.scoreOven()));
     }
 
