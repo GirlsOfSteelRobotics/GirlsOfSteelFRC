@@ -15,9 +15,6 @@ import frc.robot.Constants;
 import org.wpilib.hardware.discrete.DigitalInput;
 import org.wpilib.telemetry.Telemetry;
 
-import static org.wpilib.command2.Commands.runEnd;
-
-
 public class OuttakeSubsystem extends SubsystemBase {
     private final SparkFlex m_motor;
     private final GosDoubleProperty m_scoreOvenSpeed = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Outtake: Score Oven Speed", 0.67);
