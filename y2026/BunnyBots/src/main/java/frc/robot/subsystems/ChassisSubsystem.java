@@ -50,6 +50,7 @@ import org.wpilib.telemetry.Telemetry;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Subsystem;
 import frc.robot.Constants;
+import frc.robot.FieldConstants;
 import frc.robot.GosField;
 import frc.robot.enums.StartingPositions;
 import frc.robot.generated.TunerConstants;
@@ -102,7 +103,6 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
     private final LoggingUtil m_loggingUtil;
     private final AprilTagCameraManager m_aprilTagCameras;
-    private final GosField m_field;
 
 
     private final GosDoubleProperty m_distanceGoalForWall = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Distance Goal for Wall", Units.inchesToMeters(6));
@@ -130,12 +130,8 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         PathPlannerLogging.setLogActivePathCallback(m_gosField::setTrajectory);
         PathPlannerLogging.setLogTargetPoseCallback(m_gosField::setTrajectorySetpoint);
 
-        Telemetry.log("field", m_gosField.getField2d());
-
         m_loggingUtil = new LoggingUtil("ChassisLogs");
         m_loggingUtil.addDouble("DistanceToWall", this::getDistanceToWall);
-
-        m_field = new GosField();
 
         Matrix<N3, N1> singleTagStddev = VecBuilder.fill(1.5, 1.5, Units.degreesToRadians(180));
         Matrix<N3, N1> multiTagStddev = VecBuilder.fill(.5, 0.5, Units.degreesToRadians(30));
@@ -143,8 +139,8 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         boolean enableFancyCameraSim = false;
 
         AprilTagCameraBuilder cameraBuilder = new AprilTagCameraBuilder()
-            .withLayout(Field.loadField(Fields.FRC_2026_REBUILT_WELDED))
-            .withField(m_field)
+            .withLayout(FieldConstants.FIELD)
+            .withField(m_gosField)
             .withSingleTagStddev(singleTagStddev)
             .withMultiTagStddev(multiTagStddev)
             .withFieldDebugConfig(new DebugConfig(true, true, true))
@@ -155,7 +151,7 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
             .withSimEnableDrawWireframe(enableFancyCameraSim);
 
 
-        m_aprilTagCameras = new AprilTagCameraManager(Field.loadField(Fields.FRC_2026_REBUILT_WELDED), List.of(
+        m_aprilTagCameras = new AprilTagCameraManager(FieldConstants.FIELD, List.of(
             cameraBuilder
                 .withCamera("Front left camera")
                 .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
@@ -267,6 +263,7 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
     @Override
     public void periodic() {
         Telemetry.log("Field", m_gosField.getField2d());
+        Telemetry.log("Field3d", m_gosField.getField3d());
         /*
          * Periodically try to apply the operator perspective.
          * If we haven't applied the operator perspective before, then we should apply it regardless of DS state.
