@@ -1,6 +1,7 @@
 package frc.robot.subsystems;
 
 import com.gos.lib.properties.GosDoubleProperty;
+import org.wpilib.command2.SubsystemBase;
 import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
@@ -12,11 +13,9 @@ import com.gos.lib.tunables.CommandTab;
 import org.wpilib.command2.Command;
 import frc.robot.Constants;
 import org.wpilib.hardware.discrete.DigitalInput;
+import org.wpilib.telemetry.Telemetry;
 
-import static org.wpilib.command2.Commands.runEnd;
-
-
-public class OuttakeSubsystem {
+public class OuttakeSubsystem extends SubsystemBase {
     private final SparkFlex m_motor;
     private final GosDoubleProperty m_scoreOvenSpeed = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Outtake: Score Oven Speed", 0.67);
     private final GosDoubleProperty m_scorePantrySpeed = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Outtake: Score Pantry Speed", 0.45);
@@ -24,6 +23,7 @@ public class OuttakeSubsystem {
     private final DigitalInput m_beamBreak1;
     private final DigitalInput m_beamBreak2;
     private final DigitalInput m_beamBreak3;
+    private int m_numCarrotsLastLoop;
 
     public OuttakeSubsystem() {
         m_motor = new SparkFlex(CANPort.CAN_S1, Constants.OUTTAKE_MOTOR, MotorType.kBrushless);
@@ -66,6 +66,10 @@ public class OuttakeSubsystem {
         return countCarrots;
     }
 
+    public boolean scoredOneCarrot() {
+        return getCarrotNumbers() < m_numCarrotsLastLoop;
+    }
+
     public void addOuttakeDebugCommands() {
         CommandTab tab = new CommandTab("Outtake");
         tab.add(createOuttakeScoreOvenCommand());
@@ -74,14 +78,21 @@ public class OuttakeSubsystem {
     }
 
     public Command createOuttakeScoreOvenCommand() {
-        return runEnd(this::scoreOven, this::stop).withName("Score oven");
+        return runEnd(this::scoreOven, this::stop).until(this::scoredOneCarrot).withName("Score oven");
     }
 
     public Command createOuttakeScorePantryCommand() {
-        return runEnd(this::scorePantry, this::stop).withName("Score pantry");
+        return runEnd(this::scorePantry, this::stop).until(this::scoredOneCarrot).withName("Score pantry");
     }
 
     public Command createOuttakeReverseCommand() {
         return runEnd(this::reverse, this::stop).withName("Reverse");
+    }
+
+    @Override
+    public void periodic() {
+        m_numCarrotsLastLoop = getCarrotNumbers();
+        Telemetry.log("Carrots Last Loop", m_numCarrotsLastLoop);
+        Telemetry.log("Was a carrot scored?", scoredOneCarrot());
     }
 }
