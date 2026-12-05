@@ -32,8 +32,6 @@ import org.photonvision.EstimatedRobotPose;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.driverstation.MatchState;
-import org.wpilib.fields.Field;
-import org.wpilib.fields.Fields;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.driverstation.Alliance;
@@ -49,6 +47,7 @@ import org.wpilib.telemetry.Telemetry;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Subsystem;
 import frc.robot.Constants;
+import frc.robot.FieldConstants;
 import frc.robot.GosField;
 import frc.robot.enums.StartingPositions;
 import frc.robot.generated.TunerConstants;
@@ -142,7 +141,7 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         boolean enableFancyCameraSim = false;
 
         AprilTagCameraBuilder cameraBuilder = new AprilTagCameraBuilder()
-            .withLayout(Field.loadField(Fields.FRC_2026_REBUILT_WELDED))
+            .withLayout(FieldConstants.FIELD)
             .withField(m_field)
             .withSingleTagStddev(singleTagStddev)
             .withMultiTagStddev(multiTagStddev)
@@ -154,7 +153,7 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
             .withSimEnableDrawWireframe(enableFancyCameraSim);
 
 
-        m_aprilTagCameras = new AprilTagCameraManager(Field.loadField(Fields.FRC_2026_REBUILT_WELDED), List.of(
+        m_aprilTagCameras = new AprilTagCameraManager(FieldConstants.FIELD, List.of(
             cameraBuilder
                 .withCamera("Front left camera")
                 .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
