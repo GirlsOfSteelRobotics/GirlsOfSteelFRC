@@ -4,6 +4,8 @@ This project contains the Arduino driver that can act as a joystick, read inputs
 The arduino gets treated as a generic HID controller that the driver station can recognize. Data is communicated from the rio / simulator to the arduino by setting a rumble power. The arduino can then use this 16bit signal to draw custom LED patterns.
 
 
+In Arduino Studio IDE
+
 ## Required Arduino Board Url's
 
 ```
