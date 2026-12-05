@@ -11,8 +11,6 @@
 
 CRGB leds[NUM_LEDS];
 
-CRGB leds[NUM_LEDS];
-
 void setup() {
   delay(2000);
 
@@ -88,11 +86,6 @@ void bitTest(uint32_t data) {
   }
 }
 
-void ledTest() {
-  leds[0] = CRGB::Red;
-  leds[1] = CRGB::Green;
-  leds[2] = CRGB::Blue;
-}
 
 void rainbowWave(uint8_t thisSpeed, uint8_t deltaHue) {
   uint8_t thisHue = beat8(thisSpeed, 255);
