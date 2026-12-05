@@ -19,7 +19,8 @@ public final class Constants {
 
     // Joysticks
     public static final int DRIVER_CONTROLLER_PORT = 0;
-    public static final int JOYSTICK_CONTROLLER_PORT = 1;
+    public static final int OPERATOR_CONTROLLER_PORT = 1;
+    public static final int LED_JOYSTICK = 2;
 
     // CAN
     public static final int OUTTAKE_MOTOR = 1;
@@ -32,4 +33,12 @@ public final class Constants {
     public static final int BEAM_BREAK2 = 4;
     public static final int BEAM_BREAK3 = 5;
     public static final int LED_PORT = 2;
+
+    // LED Indices
+    public static final int CAN_SEE_WALL_START = 0;
+    public static final int CAN_SEE_WALL_END = 4;
+    public static final int HEIGHT_START = 5;
+    public static final int HEIGHT_END = 15;
+    public static final int POSITION_START = 16;
+    public static final int POSITION_END = 24;
 }
