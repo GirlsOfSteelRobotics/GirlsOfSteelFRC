@@ -31,7 +31,6 @@ public class LEDPatternLookup<KeyT> extends LEDBase {
         }
         LEDPattern pattern = m_lookup.get(m_key);
         if (pattern == null) {
-            System.out.println("No pattern in lookup table for " + m_key);
             return;
         }
 
