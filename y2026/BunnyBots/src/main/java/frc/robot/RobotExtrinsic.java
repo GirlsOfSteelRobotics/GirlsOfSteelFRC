@@ -14,7 +14,7 @@ public class RobotExtrinsic {
     public static final double ROBOT_LENGTH = Units.inchesToMeters(31);
 
 
-    public static final TunableTransform3d BACK_RIGHT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/BackRightCamera", new Transform3d(
+    public static final TunableTransform3d BACK_RIGHT_CAMERA = new TunableTransform3d(false, "CameraExtrinsics/BackRightCamera", new Transform3d(
         new Translation3d(
             Units.inchesToMeters(-6.5),
             Units.inchesToMeters(-12),
@@ -24,7 +24,7 @@ public class RobotExtrinsic {
             Math.toRadians(-10),
             Math.toRadians(-157)) //tbd
         ));
-    public static final TunableTransform3d FRONT_RIGHT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/FrontRightCamera", new Transform3d(
+    public static final TunableTransform3d FRONT_RIGHT_CAMERA = new TunableTransform3d(false, "CameraExtrinsics/FrontRightCamera", new Transform3d(
         new Translation3d(
             Units.inchesToMeters(6.5),
             Units.inchesToMeters(-12),
@@ -34,7 +34,7 @@ public class RobotExtrinsic {
             Math.toRadians(-10),
             Math.toRadians(-157)) //tbd
     ));
-    public static final TunableTransform3d BACK_LEFT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/BackLeftCamera", new Transform3d(
+    public static final TunableTransform3d BACK_LEFT_CAMERA = new TunableTransform3d(false, "CameraExtrinsics/BackLeftCamera", new Transform3d(
         new Translation3d(
             Units.inchesToMeters(-6.5),
             Units.inchesToMeters(12),
@@ -44,7 +44,7 @@ public class RobotExtrinsic {
             Math.toRadians(-10),
             Math.toRadians(-157)) //tbd
     ));
-    public static final TunableTransform3d FRONT_LEFT_CAMERA = new TunableTransform3d(true, "CameraExtrinsics/FrontLeftCamera", new Transform3d(
+    public static final TunableTransform3d FRONT_LEFT_CAMERA = new TunableTransform3d(false, "CameraExtrinsics/FrontLeftCamera", new Transform3d(
         new Translation3d(
             Units.inchesToMeters(6.5),
             Units.inchesToMeters(12),
