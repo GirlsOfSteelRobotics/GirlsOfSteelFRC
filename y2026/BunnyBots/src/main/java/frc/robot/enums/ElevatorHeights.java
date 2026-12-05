@@ -3,10 +3,10 @@ package frc.robot.enums;
 import org.wpilib.math.util.Units;
 
 public enum ElevatorHeights {
-    OVENHEIGHT(Units.inchesToMeters(12)),
-    SHELF1(Units.inchesToMeters(43)),
-    SHELF2(Units.inchesToMeters(55)),
-    SHELF3(Units.inchesToMeters(67));
+    OVENHEIGHT(Units.inchesToMeters(0)),
+    SHELF1(Units.inchesToMeters(23)),
+    SHELF2(Units.inchesToMeters(35)),
+    SHELF3(Units.inchesToMeters(53));
 
     public double m_height;
 
@@ -15,3 +15,6 @@ public enum ElevatorHeights {
     }
 
 }
+//top is 53
+//middle 24
+//bottom is 20
