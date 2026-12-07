@@ -112,7 +112,7 @@ public class RobotContainer {
         m_driverController.getHID().povRight().onTrue(m_pantryCommand.createIncreasePantryPosition());
         m_driverController.getHID().povLeft().onTrue(m_pantryCommand.createDecreasePantryPosition());
         m_driverController.getHID().povUp().whileTrue(m_outtakeSubsystem.createOuttakeScoreOvenCommand());
-        m_driverController.getHID().povDown().whileTrue(m_chassis.createLineUpToWall());
+        m_driverController.getHID().povDown().whileTrue(m_chassisSubsystem.createLineUpToWall());
 
 
         m_driverController.rightBumper().whileTrue(
