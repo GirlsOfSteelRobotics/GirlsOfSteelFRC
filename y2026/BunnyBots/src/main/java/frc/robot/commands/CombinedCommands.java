@@ -18,13 +18,14 @@ public class CombinedCommands {
     }
 
     public Command scorePantry(ElevatorHeights height) {
-        return m_elevatorSubsystem.createMoveElevatorToHeightCommand(height)
+        return m_elevatorSubsystem.createMoveElevatorToHeightCommand(height).until(m_elevatorSubsystem::isAtGoalHeight)
             .andThen(m_outtakeSubsystem.createOuttakeScorePantryCommand().withTimeout(OUTTAKE_RUN_TIME_TO_SCORE.getValue()));
 
     }
 
     public Command scoreOven() {
-        return m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.OVENHEIGHT).andThen(m_outtakeSubsystem.createOuttakeScoreOvenCommand()
+        return m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.OVENHEIGHT).until(m_elevatorSubsystem::isAtGoalHeight)
+            .andThen(m_outtakeSubsystem.createOuttakeScoreOvenCommand()
             .withTimeout(OUTTAKE_RUN_TIME_TO_SCORE.getValue()));
     }
 
