@@ -32,8 +32,6 @@ import org.photonvision.EstimatedRobotPose;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.driverstation.MatchState;
-import org.wpilib.fields.Field;
-import org.wpilib.fields.Fields;
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -96,7 +94,6 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         .withDriveRequestType(DriveRequestType.OpenLoopVoltage);
 
     private final CANrange m_canRange = new CANrange(Constants.CAN_RANGE_ID, new CANBus(CANPort.CAN_S2));
-    private final GosDoubleProperty m_distanceToWall = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Distance to Wall", 2);
     private final TunablePathConstraints m_pathConstraints = new TunablePathConstraints(Constants.DEFAULT_CONSTANT_PROPERTIES, "Path Constraints", 60, 60, 180, 180);
 
     private final GosField m_gosField = new GosField();
@@ -105,7 +102,6 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
     private final AprilTagCameraManager m_aprilTagCameras;
 
 
-    private final GosDoubleProperty m_distanceGoalForWall = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Distance Goal for Wall", Units.inchesToMeters(6));
     private final GosDoubleProperty m_lineUpSpeed = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Speed for Lining Up Depot (m/s)", -0.1);
 
     /**
@@ -163,7 +159,6 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
                 .withTransform(RobotExtrinsic.BACK_LEFT_CAMERA).build()
         ));
     }
-
 
     @SuppressWarnings("PMD")
     private void configureAutoBuilder() {

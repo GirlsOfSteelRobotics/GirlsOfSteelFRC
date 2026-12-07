@@ -104,7 +104,7 @@ public class RobotContainer {
 
         m_driverController.y().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF3));
         m_driverController.b().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF2));
-       m_driverController.a().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF1));
+        m_driverController.a().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF1));
 
         m_driverController.x().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.OVENHEIGHT));
 

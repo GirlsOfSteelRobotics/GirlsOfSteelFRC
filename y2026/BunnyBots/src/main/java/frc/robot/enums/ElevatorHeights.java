@@ -15,6 +15,3 @@ public enum ElevatorHeights {
     }
 
 }
-//top is 53
-//middle 24
-//bottom is 20
