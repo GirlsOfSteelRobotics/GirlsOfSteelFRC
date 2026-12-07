@@ -106,8 +106,14 @@ public class RobotContainer {
         m_driverController.b().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF2));
         m_driverController.a().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF1));
 
+        m_driverController.x().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.OVENHEIGHT));
+
+
         m_driverController.getHID().povRight().onTrue(m_pantryCommand.createIncreasePantryPosition());
         m_driverController.getHID().povLeft().onTrue(m_pantryCommand.createDecreasePantryPosition());
+        m_driverController.getHID().povUp().whileTrue(m_outtakeSubsystem.createOuttakeScoreOvenCommand());
+        m_driverController.getHID().povDown().whileTrue(m_chassis.createLineUpToWall());
+
 
         m_driverController.rightBumper().whileTrue(
             new DeferredCommand(() -> m_chassis.createPathOnTheFly(m_pantryCommand.getPantryPosition().m_pose), Set.of(m_chassis))
@@ -115,6 +121,12 @@ public class RobotContainer {
 
         m_driverController.leftBumper().whileTrue(m_chassis.createPathOnTheFly(StartingPositions.OVEN.m_pose)
             .andThen(m_combinedCommands.scoreOven()));
+
+        m_driverController.rightTrigger().whileTrue(
+            new DeferredCommand(() -> m_combinedCommands.scorePantry(m_pantryCommand.getPantryHeight()), Set.of(m_elevatorSubsystem))
+        );
+
+        m_driverController.leftTrigger().whileTrue(m_combinedCommands.scoreOven());
     }
 
     /**

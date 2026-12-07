@@ -32,6 +32,7 @@ import org.photonvision.EstimatedRobotPose;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.driverstation.MatchState;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.driverstation.Alliance;
@@ -89,11 +90,10 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         .withDriveRequestType(DriveRequestType.OpenLoopVoltage); // Use open-loop control for drive motors
 
     private final SwerveRequest.RobotCentric m_robotCentricDriveRequest = new SwerveRequest.RobotCentric()
-        .withDeadband(MAX_TRANSLATION_SPEED * 0.1).withRotationalDeadband(MAX_ROTATION_RATE * 0.1)
+        .withDeadband(MAX_TRANSLATION_SPEED * 0.01).withRotationalDeadband(MAX_ROTATION_RATE * 0.1)
         .withDriveRequestType(DriveRequestType.OpenLoopVoltage);
 
-    private final CANrange m_canRange = new CANrange(Constants.CAN_RANGE_ID, new CANBus());
-    private final GosDoubleProperty m_distanceToWall = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Distance to Wall", 2);
+    private final CANrange m_canRange = new CANrange(Constants.CAN_RANGE_ID, new CANBus(CANPort.CAN_S2));
     private final TunablePathConstraints m_pathConstraints = new TunablePathConstraints(Constants.DEFAULT_CONSTANT_PROPERTIES, "Path Constraints", 60, 60, 180, 180);
 
     private final GosField m_gosField = new GosField();
@@ -102,7 +102,6 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
     private final AprilTagCameraManager m_aprilTagCameras;
 
 
-    private final GosDoubleProperty m_distanceGoalForWall = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Distance Goal for Wall", Units.inchesToMeters(6));
     private final GosDoubleProperty m_lineUpSpeed = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Speed for Lining Up Depot (m/s)", -0.1);
 
     /**
@@ -149,17 +148,14 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
 
         m_aprilTagCameras = new AprilTagCameraManager(FieldConstants.FIELD, List.of(
+            // cameraBuilder
+            //     .withCamera("Front Left Camera")
+            //     .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
             cameraBuilder
-                .withCamera("Front left camera")
-                .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
-            cameraBuilder
-                .withCamera("Front right camera")
-                .withTransform(RobotExtrinsic.FRONT_RIGHT_CAMERA).build(),
-            cameraBuilder
-                .withCamera("Back right camera")
+                .withCamera("Back Right Camera")
                 .withTransform(RobotExtrinsic.BACK_RIGHT_CAMERA).build(),
             cameraBuilder
-                .withCamera("Back left camera")
+                .withCamera("Back Left Camera")
                 .withTransform(RobotExtrinsic.BACK_LEFT_CAMERA).build()
         ));
     }
@@ -249,7 +245,7 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
     }
 
     public boolean canSeeWall() {
-        return getDistanceToWall() <= m_distanceToWall.getValue();
+        return m_canRange.getIsDetected().getValue();
     }
 
     @Override
@@ -335,6 +331,6 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
 
     public Command createLineUpToWall() {
-        return runEnd(() -> driveRobotCentric(m_lineUpSpeed.getValue(), 0, 0), this::stop).until(() -> getDistanceToWall() < m_distanceGoalForWall.getValue());
+        return runEnd(() -> driveRobotCentric(0, m_lineUpSpeed.getValue(), 0), this::stop).until(this::canSeeWall);
     }
 }
