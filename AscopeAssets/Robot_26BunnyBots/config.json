@@ -4,6 +4,10 @@
     {
       "axis": "x",
       "degrees": 90
+    },
+    {
+      "axis": "z",
+      "degrees": 90
     }
   ],
   "position": [
@@ -18,6 +22,10 @@
         {
           "axis": "x",
           "degrees": 90
+        },
+        {
+          "axis": "z",
+          "degrees": 90
         }
       ],
       "zeroedPosition": [
@@ -30,6 +38,10 @@
       "zeroedRotations": [
         {
           "axis": "x",
+          "degrees": 90
+        },
+        {
+          "axis": "z",
           "degrees": 90
         }
       ],
