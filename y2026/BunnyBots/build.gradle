@@ -93,7 +93,7 @@ test {
 
 // Simulation configuration (e.g. environment variables).
 wpi.sim.addGui().defaultEnabled = true
-wpi.sim.addDriverstation().defaultEnabled = true
+wpi.sim.addDriverstation()
 
 application.mainClass = ROBOT_MAIN_CLASS
 

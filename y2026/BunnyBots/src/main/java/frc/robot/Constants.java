@@ -33,12 +33,4 @@ public final class Constants {
     public static final int BEAM_BREAK2 = 4;
     public static final int BEAM_BREAK3 = 5;
     public static final int LED_PORT = 2;
-
-    // LED Indices
-    public static final int CAN_SEE_WALL_START = 0;
-    public static final int CAN_SEE_WALL_END = 4;
-    public static final int HEIGHT_START = 5;
-    public static final int HEIGHT_END = 15;
-    public static final int POSITION_START = 16;
-    public static final int POSITION_END = 24;
 }
