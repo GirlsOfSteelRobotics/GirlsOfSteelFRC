@@ -19,7 +19,8 @@ public final class Constants {
 
     // Joysticks
     public static final int DRIVER_CONTROLLER_PORT = 0;
-    public static final int JOYSTICK_CONTROLLER_PORT = 1;
+    public static final int OPERATOR_CONTROLLER_PORT = 1;
+    public static final int LED_JOYSTICK = 2;
 
     // CAN
     public static final int OUTTAKE_MOTOR = 1;

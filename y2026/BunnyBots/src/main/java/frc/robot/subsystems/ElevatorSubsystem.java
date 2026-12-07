@@ -30,7 +30,7 @@ import org.snobotv2.module_wrappers.rev.RevMotorControllerSimWrapper;
 import org.snobotv2.sim_wrappers.ElevatorSimWrapper;
 
 public class ElevatorSubsystem extends SubsystemBase {
-    public static final double K_ELEVATOR_GEARING = 27.0;
+    public static final double K_ELEVATOR_GEARING = 9.0;
     public static final double K_CARRIAGE_MASS = Units.lbsToKilograms(9);
     public static final double K_MIN_ELEVATOR_HEIGHT = Units.inchesToMeters(-4);
     public static final double K_MAX_ELEVATOR_HEIGHT = Units.inchesToMeters(120);

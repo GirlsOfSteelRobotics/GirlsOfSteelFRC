@@ -36,6 +36,18 @@ public class OuttakeSubsystem extends SubsystemBase {
         m_beamBreak3 = new DigitalInput(Constants.BEAM_BREAK3);
     }
 
+    public boolean carrotOne() {
+        return !m_beamBreak1.get();
+    }
+
+    public boolean carrotTwo() {
+        return !m_beamBreak2.get();
+    }
+
+    public boolean carrotThree() {
+        return !m_beamBreak3.get();
+    }
+
     public void scoreOven() {
         m_motor.setThrottle(m_scoreOvenSpeed.getValue());
     }

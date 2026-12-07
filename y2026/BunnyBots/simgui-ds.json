@@ -1,5 +1,6 @@
 {
   "Keyboard 0 Settings": {"window": {"visible": true}},
+  "System Joysticks": {"window": {"enabled": false}},
   "keyboardJoysticks": [{
     "axisConfig": [{"incKey": 656}, {}, {
       "decayRate": 0,
@@ -7,7 +8,7 @@
     }],
     "axisCount": 6,
     "buttonCount": 6,
-    "buttonKeys": [-1, -1, -1, -1, 562, 550],
+    "buttonKeys": [546, 547, -1, 570, 562, 550],
     "povConfig": [{
       "key0": 328,
       "key135": 323,
