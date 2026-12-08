@@ -148,9 +148,9 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
 
         m_aprilTagCameras = new AprilTagCameraManager(FieldConstants.FIELD, List.of(
-            // cameraBuilder
-            //     .withCamera("Front Left Camera")
-            //     .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
+             cameraBuilder
+                 .withCamera("Front Left Camera")
+                 .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
             cameraBuilder
                 .withCamera("Back Right Camera")
                 .withTransform(RobotExtrinsic.BACK_RIGHT_CAMERA).build(),
