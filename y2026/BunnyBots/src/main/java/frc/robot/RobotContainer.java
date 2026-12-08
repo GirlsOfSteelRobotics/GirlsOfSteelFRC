@@ -102,31 +102,28 @@ public class RobotContainer {
         m_elevatorSubsystem.setDefaultCommand(new MoveElevatorWithJoystickCommand(m_elevatorSubsystem, m_operatorController));
         m_driverController.start().and(m_driverController.back()).whileTrue(m_chassisSubsystem.createSeedFieldCentricCommand());
 
-        m_driverController.y().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF3));
-        m_driverController.b().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF2));
-        m_driverController.a().onTrue(m_pantryCommand.createChangePantryHeightCommand(ElevatorHeights.SHELF1));
 
-        m_driverController.x().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.OVENHEIGHT));
+       m_driverController.leftTrigger().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF3));
+        m_driverController.leftBumper().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF2));
+        m_driverController.rightTrigger().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF1));
+
+        m_driverController.rightBumper().and(m_driverController.leftTrigger().negate()).and(m_driverController.leftBumper().negate()).and(m_driverController.rightTrigger().negate()).whileTrue(m_combinedCommands.scoreOven());
+        m_driverController.rightBumper().and(m_driverController.leftBumper().or(m_driverController.leftTrigger().or(m_driverController.rightTrigger()))).whileTrue(m_outtakeSubsystem.createOuttakeScorePantryCommand());
 
 
         m_driverController.getHID().povRight().onTrue(m_pantryCommand.createIncreasePantryPosition());
         m_driverController.getHID().povLeft().onTrue(m_pantryCommand.createDecreasePantryPosition());
-        m_driverController.getHID().povUp().whileTrue(m_outtakeSubsystem.createOuttakeScoreOvenCommand());
-        m_driverController.getHID().povDown().whileTrue(m_chassis.createLineUpToWall());
 
+        m_driverController.getHID().povDown().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(0));
 
-        m_driverController.rightBumper().whileTrue(
-            new DeferredCommand(() -> m_chassisSubsystem.createPathOnTheFly(m_pantryCommand.getPantryPosition().m_pose), Set.of(m_chassisSubsystem))
-            .andThen(new DeferredCommand(() -> m_combinedCommands.scorePantry(m_pantryCommand.getPantryHeight()), Set.of(m_elevatorSubsystem))));
+        m_driverController.getHID().povUp().whileTrue(
+            new DeferredCommand(() -> m_chassisSubsystem.createPathOnTheFly(m_pantryCommand.getPantryPosition().m_pose), Set.of(m_chassisSubsystem)));
 
-        m_driverController.leftBumper().whileTrue(m_chassisSubsystem.createPathOnTheFly(StartingPositions.OVEN.m_pose)
+        m_driverController.y().whileTrue(m_chassisSubsystem.createPathOnTheFly(StartingPositions.OVEN.m_pose)
             .andThen(m_combinedCommands.scoreOven()));
 
-        m_driverController.rightTrigger().whileTrue(
-            new DeferredCommand(() -> m_combinedCommands.scorePantry(m_pantryCommand.getPantryHeight()), Set.of(m_elevatorSubsystem))
-        );
+        m_driverController.x().whileTrue(m_outtakeSubsystem.createOuttakeReverseCommand());
 
-        m_driverController.leftTrigger().whileTrue(m_combinedCommands.scoreOven());
     }
 
     /**

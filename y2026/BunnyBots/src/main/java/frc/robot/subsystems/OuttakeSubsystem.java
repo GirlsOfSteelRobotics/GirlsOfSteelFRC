@@ -23,6 +23,7 @@ public class OuttakeSubsystem extends SubsystemBase {
     private final DigitalInput m_beamBreak1;
     private final DigitalInput m_beamBreak2;
     private final DigitalInput m_beamBreak3;
+    private boolean m_carrotChange;
     private int m_numCarrotsLastLoop;
 
     public OuttakeSubsystem() {
@@ -34,6 +35,8 @@ public class OuttakeSubsystem extends SubsystemBase {
         m_beamBreak1 = new DigitalInput(Constants.BEAM_BREAK1);
         m_beamBreak2 = new DigitalInput(Constants.BEAM_BREAK2);
         m_beamBreak3 = new DigitalInput(Constants.BEAM_BREAK3);
+
+        m_carrotChange = getCarrotNumbers() < m_numCarrotsLastLoop;
     }
 
     public boolean carrotOne() {
@@ -79,7 +82,7 @@ public class OuttakeSubsystem extends SubsystemBase {
     }
 
     public boolean scoredOneCarrot() {
-        return getCarrotNumbers() < m_numCarrotsLastLoop;
+        return m_carrotChange;
     }
 
     public void addOuttakeDebugCommands() {
@@ -90,7 +93,7 @@ public class OuttakeSubsystem extends SubsystemBase {
     }
 
     public Command createOuttakeScoreOvenCommand() {
-        return runEnd(this::scoreOven, this::stop).until(this::scoredOneCarrot).withName("Score oven");
+        return runEnd(this::scoreOven, this::stop).withName("Score oven");
     }
 
     public Command createOuttakeScorePantryCommand() {
@@ -103,8 +106,14 @@ public class OuttakeSubsystem extends SubsystemBase {
 
     @Override
     public void periodic() {
+        m_carrotChange = getCarrotNumbers() < m_numCarrotsLastLoop;
         m_numCarrotsLastLoop = getCarrotNumbers();
         Telemetry.log("Carrots Last Loop", m_numCarrotsLastLoop);
         Telemetry.log("Was a carrot scored?", scoredOneCarrot());
+        Telemetry.log("Carrot in position 1", carrotOne());
+        Telemetry.log("Carrot in position 2", carrotTwo());
+        Telemetry.log("Carrot in position 3", carrotThree());
+
+
     }
 }

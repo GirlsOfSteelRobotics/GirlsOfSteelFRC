@@ -63,12 +63,12 @@
    },
    "pantry1":{
     "x":{
-     "exp":"pantryBase.x + 18 in",
-     "val":0.9609772059440612
+     "exp":"pantryBase.x + 18.5 in",
+     "val":1.0736772059440614
     },
     "y":{
      "exp":"pantryBase.y",
-     "val":7.634242057800293
+     "val":7.664242057800293
     },
     "heading":{
      "exp":"pantryBase.heading",
@@ -77,12 +77,12 @@
    },
    "pantry2":{
     "x":{
-     "exp":"pantryBase.x + 36 in",
-     "val":1.4181772059440614
+     "exp":"pantryBase.x + 37 in",
+     "val":1.5435772059440611
     },
     "y":{
      "exp":"pantryBase.y",
-     "val":7.634242057800293
+     "val":7.664242057800293
     },
     "heading":{
      "exp":"pantryBase.heading",
@@ -91,12 +91,12 @@
    },
    "pantry3":{
     "x":{
-     "exp":"pantryBase.x + 54 in",
-     "val":1.8753772059440612
+     "exp":"pantryBase.x + 55.5 in",
+     "val":2.0134772059440613
     },
     "y":{
      "exp":"pantryBase.y",
-     "val":7.634242057800293
+     "val":7.664242057800293
     },
     "heading":{
      "exp":"pantryBase.heading",
@@ -105,12 +105,12 @@
    },
    "pantry4":{
     "x":{
-     "exp":"pantryBase.x + 72 in",
-     "val":2.3325772059440615
+     "exp":"pantryBase.x + 74 in",
+     "val":2.4833772059440613
     },
     "y":{
      "exp":"pantryBase.y",
-     "val":7.634242057800293
+     "val":7.664242057800293
     },
     "heading":{
      "exp":"pantryBase.heading",
@@ -119,12 +119,12 @@
    },
    "pantryBase":{
     "x":{
-     "exp":"0.5037772059440613 m",
-     "val":0.5037772059440613
+     "exp":"0.6037772059440613 m",
+     "val":0.6037772059440613
     },
     "y":{
-     "exp":"7.634242057800293 m",
-     "val":7.634242057800293
+     "exp":"7.664242057800293 m",
+     "val":7.664242057800293
     },
     "heading":{
      "exp":"1.5707963267948966 rad",
@@ -259,7 +259,7 @@
  },
  "generationFeatures":[],
  "codegen":{
-  "root":"../../java/frc/robot/choreo_gen",
+  "root":"..\\..\\java\\frc\\robot\\choreo_gen",
   "genVars":true,
   "genTrajData":true,
   "useChoreoLib":true
