@@ -1,5 +1,6 @@
 package frc.robot.subsystems;
 
+import com.gos.lib.logging.LoggingUtil;
 import com.gos.lib.properties.GosDoubleProperty;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.hardware.bus.CANPort;
@@ -13,7 +14,6 @@ import com.gos.lib.tunables.CommandTab;
 import org.wpilib.command2.Command;
 import frc.robot.Constants;
 import org.wpilib.hardware.discrete.DigitalInput;
-import org.wpilib.telemetry.Telemetry;
 
 public class OuttakeSubsystem extends SubsystemBase {
     private final SparkFlex m_motor;
@@ -23,6 +23,9 @@ public class OuttakeSubsystem extends SubsystemBase {
     private final DigitalInput m_beamBreak1;
     private final DigitalInput m_beamBreak2;
     private final DigitalInput m_beamBreak3;
+
+    private final LoggingUtil m_loggingUtil;
+
     private boolean m_carrotChange;
     private int m_numCarrotsLastLoop;
 
@@ -35,6 +38,13 @@ public class OuttakeSubsystem extends SubsystemBase {
         m_beamBreak1 = new DigitalInput(Constants.BEAM_BREAK1);
         m_beamBreak2 = new DigitalInput(Constants.BEAM_BREAK2);
         m_beamBreak3 = new DigitalInput(Constants.BEAM_BREAK3);
+
+        m_loggingUtil = new LoggingUtil("Outtake");
+        m_loggingUtil.addDouble("Carrots Last Loop", () -> m_numCarrotsLastLoop);
+        m_loggingUtil.addBoolean("Was a carrot scored?", this::scoredOneCarrot);
+        m_loggingUtil.addBoolean("Carrot in position 1", this::carrotOne);
+        m_loggingUtil.addBoolean("Carrot in position 2", this::carrotTwo);
+        m_loggingUtil.addBoolean("Carrot in position 3", this::carrotThree);
     }
 
     public boolean carrotOne() {
@@ -106,11 +116,6 @@ public class OuttakeSubsystem extends SubsystemBase {
     public void periodic() {
         m_carrotChange = getCarrotNumbers() < m_numCarrotsLastLoop;
         m_numCarrotsLastLoop = getCarrotNumbers();
-        Telemetry.log("Carrots Last Loop", m_numCarrotsLastLoop);
-        Telemetry.log("Was a carrot scored?", scoredOneCarrot());
-        Telemetry.log("Carrot in position 1", carrotOne());
-        Telemetry.log("Carrot in position 2", carrotTwo());
-        Telemetry.log("Carrot in position 3", carrotThree());
 
 
     }
