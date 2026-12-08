@@ -15,7 +15,7 @@
  "params":{
   "waypoints":[
     {"x":{"exp":"startKitchenPantry.x", "val":0.3965401351451874}, "y":{"exp":"startKitchenPantry.y", "val":5.4596099853515625}, "heading":{"exp":"startKitchenPantry.heading", "val":1.5707963267948966}, "intervals":49, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":{"exp":"pantry1.x", "val":1.0736772059440614}, "y":{"exp":"pantry1.y", "val":7.664242057800293}, "heading":{"exp":"pantry1.heading", "val":1.5707963267948966}, "intervals":40, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
+    {"x":{"exp":"pantry2.x", "val":1.0736772059440614}, "y":{"exp":"pantry2.y", "val":7.664242057800293}, "heading":{"exp":"pantry2.heading", "val":1.5707963267948966}, "intervals":40, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
   "constraints":[
     {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
     {"from":"last", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},

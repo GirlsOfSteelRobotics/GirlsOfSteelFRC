@@ -35,8 +35,6 @@ public class OuttakeSubsystem extends SubsystemBase {
         m_beamBreak1 = new DigitalInput(Constants.BEAM_BREAK1);
         m_beamBreak2 = new DigitalInput(Constants.BEAM_BREAK2);
         m_beamBreak3 = new DigitalInput(Constants.BEAM_BREAK3);
-
-        m_carrotChange = getCarrotNumbers() < m_numCarrotsLastLoop;
     }
 
     public boolean carrotOne() {

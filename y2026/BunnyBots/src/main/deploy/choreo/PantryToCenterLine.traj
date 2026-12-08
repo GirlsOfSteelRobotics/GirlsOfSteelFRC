@@ -13,7 +13,7 @@
  },
  "params":{
   "waypoints":[
-    {"x":{"exp":"pantry1.x", "val":1.0736772059440614}, "y":{"exp":"pantry1.y", "val":7.664242057800293}, "heading":{"exp":"pantry1.heading", "val":1.5707963267948966}, "intervals":58, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"pantry2.x", "val":1.0736772059440614}, "y":{"exp":"pantry2.y", "val":7.664242057800293}, "heading":{"exp":"pantry2.heading", "val":1.5707963267948966}, "intervals":58, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
     {"x":{"exp":"centerline.x", "val":7.827687740325928}, "y":{"exp":"centerline.y", "val":1.9421385526657104}, "heading":{"exp":"centerline.heading", "val":0.0}, "intervals":40, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
   "constraints":[
     {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},

@@ -14,11 +14,11 @@ public final class ChoreoVars {
         public static final Pose2d depot1 = new Pose2d(12.6, 0.461, Rotation2d.fromRadians(-1.571));
         public static final Pose2d depot2 = new Pose2d(16.062, 1.03, Rotation2d.fromRadians(3.142));
         public static final Pose2d oven = new Pose2d(0.509, 3.098, Rotation2d.fromRadians(-1.571));
-        public static final Pose2d pantry1 = new Pose2d(1.074, 7.664, Rotation2d.fromRadians(1.571));
-        public static final Pose2d pantry2 = new Pose2d(1.544, 7.664, Rotation2d.fromRadians(1.571));
-        public static final Pose2d pantry3 = new Pose2d(2.013, 7.664, Rotation2d.fromRadians(1.571));
-        public static final Pose2d pantry4 = new Pose2d(2.483, 7.664, Rotation2d.fromRadians(1.571));
-        public static final Pose2d pantryBase = new Pose2d(0.604, 7.664, Rotation2d.fromRadians(1.571));
+        public static final Pose2d pantry2 = new Pose2d(1.074, 7.664, Rotation2d.fromRadians(1.571));
+        public static final Pose2d pantry3 = new Pose2d(1.544, 7.664, Rotation2d.fromRadians(1.571));
+        public static final Pose2d pantry4 = new Pose2d(2.013, 7.664, Rotation2d.fromRadians(1.571));
+        public static final Pose2d pantry5 = new Pose2d(2.483, 7.664, Rotation2d.fromRadians(1.571));
+        public static final Pose2d pantry1 = new Pose2d(0.604, 7.664, Rotation2d.fromRadians(1.571));
         public static final Pose2d ramp = new Pose2d(2.759, 2.346, Rotation2d.ZERO);
         public static final Pose2d startKitchenCenterLine = new Pose2d(0.397, 5.46, Rotation2d.ZERO);
         public static final Pose2d startKitchenOven = new Pose2d(0.397, 5.46, Rotation2d.fromRadians(-1.571));

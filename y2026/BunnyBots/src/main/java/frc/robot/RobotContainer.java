@@ -102,8 +102,7 @@ public class RobotContainer {
         m_elevatorSubsystem.setDefaultCommand(new MoveElevatorWithJoystickCommand(m_elevatorSubsystem, m_operatorController));
         m_driverController.start().and(m_driverController.back()).whileTrue(m_chassisSubsystem.createSeedFieldCentricCommand());
 
-
-       m_driverController.leftTrigger().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF3));
+        m_driverController.leftTrigger().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF3));
         m_driverController.leftBumper().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF2));
         m_driverController.rightTrigger().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF1));
 
