@@ -16,8 +16,8 @@ public class RobotExtrinsic {
 
     public static final TunableTransform3d BACK_RIGHT_CAMERA = new TunableTransform3d(false, "CameraExtrinsics/BackRightCamera", new Transform3d(
         new Translation3d(
-            Units.inchesToMeters(-6.5),
-            Units.inchesToMeters(-12),
+            Units.inchesToMeters(-6),
+            Units.inchesToMeters(-12.5),
             Units.inchesToMeters(7.5)),
         new Rotation3d(
             Math.toRadians(0),
@@ -36,8 +36,8 @@ public class RobotExtrinsic {
     ));
     public static final TunableTransform3d BACK_LEFT_CAMERA = new TunableTransform3d(false, "CameraExtrinsics/BackLeftCamera", new Transform3d(
         new Translation3d(
-            Units.inchesToMeters(-6.5),
-            Units.inchesToMeters(12),
+            Units.inchesToMeters(-7),
+            Units.inchesToMeters(12.5),
             Units.inchesToMeters(7.5)),
         new Rotation3d(
             Math.toRadians(0),
@@ -46,8 +46,8 @@ public class RobotExtrinsic {
     ));
     public static final TunableTransform3d FRONT_LEFT_CAMERA = new TunableTransform3d(false, "CameraExtrinsics/FrontLeftCamera", new Transform3d(
         new Translation3d(
-            Units.inchesToMeters(6.5),
-            Units.inchesToMeters(12),
+            Units.inchesToMeters(8),
+            Units.inchesToMeters(12.5),
             Units.inchesToMeters(7.5)),
         new Rotation3d(
             Math.toRadians(0),
