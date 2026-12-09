@@ -9,14 +9,15 @@ import frc.robot.subsystems.ChassisSubsystem;
 
 import static com.gos.lib.pathing.PathPlannerUtils.followChoreoPath;
 
-public class KitchenToPantry extends GosAuto {
-    public KitchenToPantry(ChassisSubsystem chassisSubsystem, CombinedCommands commands, ElevatorHeights height) {
+public class StartCenterToPantryPos2ThenCenterline extends GosAuto {
+    public StartCenterToPantryPos2ThenCenterline(ChassisSubsystem chassisSubsystem, CombinedCommands commands, ElevatorHeights height) {
         super(StartingPositions.STARTKITCHENPANTRY);
 
-        addCommands(Commands.runOnce(() -> chassisSubsystem.resetPose(ChoreoUtils.getPathStartingPose("KitchenToPantry").getPose())));
-        addCommands(followChoreoPath("KitchenToPantry"));
+        addCommands(Commands.runOnce(() -> chassisSubsystem.resetPose(ChoreoUtils.getPathStartingPose("KitchenToPantry2").getPose())));
+        addCommands(followChoreoPath("KitchenToPantry2"));
         addCommands(chassisSubsystem.createStopCommand());
         addCommands(commands.scorePantry(height));
         addCommands(commands.goDown());
+        addCommands(followChoreoPath("Pantry2ToCenterLine"));
     }
 }

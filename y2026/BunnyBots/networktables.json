@@ -184,5 +184,149 @@
     "type": "double",
     "value": 1,
     "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackRightCamera.x(in)",
+    "type": "double",
+    "value": -6.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackRightCamera.y(in)",
+    "type": "double",
+    "value": -11.999999999999998,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackRightCamera.z(in)",
+    "type": "double",
+    "value": 7.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackRightCamera.yaw(deg)",
+    "type": "double",
+    "value": -157,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackRightCamera.pitch(deg)",
+    "type": "double",
+    "value": -10.000000000000004,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackRightCamera.roll(deg)",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontRightCamera.x(in)",
+    "type": "double",
+    "value": 6.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontRightCamera.y(in)",
+    "type": "double",
+    "value": -11.999999999999998,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontRightCamera.z(in)",
+    "type": "double",
+    "value": 7.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontRightCamera.yaw(deg)",
+    "type": "double",
+    "value": -157,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontRightCamera.pitch(deg)",
+    "type": "double",
+    "value": -10.000000000000004,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontRightCamera.roll(deg)",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackLeftCamera.x(in)",
+    "type": "double",
+    "value": -6.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackLeftCamera.y(in)",
+    "type": "double",
+    "value": 11.999999999999998,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackLeftCamera.z(in)",
+    "type": "double",
+    "value": 7.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackLeftCamera.yaw(deg)",
+    "type": "double",
+    "value": -157,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackLeftCamera.pitch(deg)",
+    "type": "double",
+    "value": -10.000000000000004,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/BackLeftCamera.roll(deg)",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontLeftCamera.x(in)",
+    "type": "double",
+    "value": 6.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontLeftCamera.y(in)",
+    "type": "double",
+    "value": 11.999999999999998,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontLeftCamera.z(in)",
+    "type": "double",
+    "value": 7.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontLeftCamera.yaw(deg)",
+    "type": "double",
+    "value": -157,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontLeftCamera.pitch(deg)",
+    "type": "double",
+    "value": -10.000000000000004,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/CameraExtrinsics\/FrontLeftCamera.roll(deg)",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
   }
 ]
