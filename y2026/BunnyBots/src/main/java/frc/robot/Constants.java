@@ -19,7 +19,8 @@ public final class Constants {
 
     // Joysticks
     public static final int DRIVER_CONTROLLER_PORT = 0;
-    public static final int JOYSTICK_CONTROLLER_PORT = 1;
+    public static final int OPERATOR_CONTROLLER_PORT = 1;
+    public static final int LED_JOYSTICK = 2;
 
     // CAN
     public static final int OUTTAKE_MOTOR = 1;
@@ -30,6 +31,6 @@ public final class Constants {
     // SmartIO
     public static final int BEAM_BREAK1 = 0;
     public static final int BEAM_BREAK2 = 1;
-    public static final int BEAM_BREAK3 = 2;
-    public static final int LED_PORT = 3;
+    public static final int BEAM_BREAK3 = 5;
+    public static final int LED_PORT = 2;
 }

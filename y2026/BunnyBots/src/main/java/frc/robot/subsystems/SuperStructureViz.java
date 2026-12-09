@@ -10,14 +10,14 @@ import org.wpilib.command2.SubsystemBase;
 
 public class SuperStructureViz extends SubsystemBase {
     // Where carrots sit in the hopper, in the robot frame with the elevator down. The hopper floor slopes
-    // down towards the outtake wheels, so the first carrot sits under them and the rest line up behind it
+    // down towards the outtake wheels at the front, so the first carrot sits under them and the rest line up behind it
     private static final Translation3d[] CARROT_SLOTS = {
-        new Translation3d(-0.124, -0.226, 0.510),
-        new Translation3d(-0.124, -0.080, 0.554),
-        new Translation3d(-0.124, 0.066, 0.598),
+        new Translation3d(0.226, -0.124, 0.510),
+        new Translation3d(0.080, -0.124, 0.554),
+        new Translation3d(-0.066, -0.124, 0.598),
     };
-    // The carrot model stands upright, but they lie front to back in the hopper
-    private static final Rotation3d CARROT_ROTATION = new Rotation3d(0, Math.PI / 2, 0);
+    // The carrot model stands upright, but they lie side to side in the hopper
+    private static final Rotation3d CARROT_ROTATION = new Rotation3d(0, Math.PI / 2, Math.PI / 2);
 
     private final ElevatorSubsystem m_elevator;
     private final ChassisSubsystem m_chassis;
