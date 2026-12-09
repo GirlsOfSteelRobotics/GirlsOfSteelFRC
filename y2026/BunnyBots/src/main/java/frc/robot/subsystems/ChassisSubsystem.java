@@ -28,6 +28,7 @@ import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.path.Waypoint;
 import com.pathplanner.lib.util.PathPlannerLogging;
 import frc.robot.RobotExtrinsic;
+import frc.robot.choreo_gen.ChoreoVars;
 import org.photonvision.EstimatedRobotPose;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.RobotState;
@@ -148,9 +149,9 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
 
         m_aprilTagCameras = new AprilTagCameraManager(FieldConstants.FIELD, List.of(
-             cameraBuilder
-                 .withCamera("Front Left Camera")
-                 .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
+            cameraBuilder
+                .withCamera("Front Left Camera")
+                .withTransform(RobotExtrinsic.FRONT_LEFT_CAMERA).build(),
             cameraBuilder
                 .withCamera("Back Right Camera")
                 .withTransform(RobotExtrinsic.BACK_RIGHT_CAMERA).build(),
@@ -188,6 +189,25 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         } catch (Exception ex) {
             DriverStationErrors.reportError("Failed to load PathPlanner config and configure AutoBuilder", ex.getStackTrace());
         }
+    }
+
+    public Pose2d findClosestCarrot() {
+        Pose2d currentPosition = getState().Pose;
+        Pose2d closestDepot = ChoreoVars.Poses.depot1;
+        Pose2d depot2 = ChoreoVars.Poses.depot2;
+        Pose2d ramp = ChoreoVars.Poses.ramp;
+        double minDistance = Math.pow(Math.pow(currentPosition.getX() - closestDepot.getX(), 2) + Math.pow(currentPosition.getY() - closestDepot.getY(), 2), .5);
+        double temp = Math.pow(Math.pow(currentPosition.getX() - depot2.getX(), 2) + Math.pow(currentPosition.getY() - depot2.getY(), 2), .5);
+        if (temp < minDistance) {
+            closestDepot = depot2;
+            minDistance = temp;
+        }
+        temp = Math.pow(Math.pow(currentPosition.getX() - ramp.getX(), 2) + Math.pow(currentPosition.getY() - ramp.getY(), 2), .5);
+        if (temp < minDistance) {
+            closestDepot = ramp;
+            minDistance = temp;
+        }
+        return closestDepot;
     }
 
     public Command createPathOnTheFly(MaybeFlippedPose2d goal) {
@@ -332,5 +352,13 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
     public Command createLineUpToWall() {
         return runEnd(() -> driveRobotCentric(0, m_lineUpSpeed.getValue(), 0), this::stop).until(this::canSeeWall);
+    }
+
+    public Command createDriveToClosestCarrotCommand() {
+        return defer(() -> {
+            Pose2d closestDepot = findClosestCarrot();
+            MaybeFlippedPose2d temp = new MaybeFlippedPose2d(closestDepot);
+            return createPathOnTheFly(temp);
+        });
     }
 }
