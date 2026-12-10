@@ -196,18 +196,22 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         Pose2d closestDepot = ChoreoVars.Poses.depot1;
         Pose2d depot2 = ChoreoVars.Poses.depot2;
         Pose2d ramp = ChoreoVars.Poses.ramp;
-        double minDistance = Math.pow(Math.pow(currentPosition.getX() - closestDepot.getX(), 2) + Math.pow(currentPosition.getY() - closestDepot.getY(), 2), .5);
-        double temp = Math.pow(Math.pow(currentPosition.getX() - depot2.getX(), 2) + Math.pow(currentPosition.getY() - depot2.getY(), 2), .5);
+        double minDistance = getDistance(currentPosition, closestDepot);
+        double temp = getDistance(currentPosition, depot2);
         if (temp < minDistance) {
             closestDepot = depot2;
             minDistance = temp;
         }
-        temp = Math.pow(Math.pow(currentPosition.getX() - ramp.getX(), 2) + Math.pow(currentPosition.getY() - ramp.getY(), 2), .5);
+        temp = getDistance(currentPosition, ramp);
         if (temp < minDistance) {
             closestDepot = ramp;
             minDistance = temp;
         }
         return closestDepot;
+    }
+
+    public double getDistance(Pose2d pose1, Pose2d pose2) {
+        return Math.sqrt(((pose1.getX() - pose2.getX()) * (pose1.getX() - pose2.getX())) + (pose1.getY() - pose2.getY()) * (pose1.getY() - pose2.getY()));
     }
 
     public Command createPathOnTheFly(MaybeFlippedPose2d goal) {
