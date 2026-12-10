@@ -191,11 +191,11 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         }
     }
 
-    public Pose2d findClosestCarrot() {
-        Pose2d currentPosition = getState().Pose;
-        Pose2d closestDepot = ChoreoVars.Poses.depot1;
-        Pose2d depot2 = ChoreoVars.Poses.depot2;
-        Pose2d ramp = ChoreoVars.Poses.ramp;
+    public MaybeFlippedPose2d findClosestCarrot() {
+        MaybeFlippedPose2d currentPosition = new MaybeFlippedPose2d(getState().Pose);
+        MaybeFlippedPose2d closestDepot = new MaybeFlippedPose2d(ChoreoVars.Poses.depot1);
+        MaybeFlippedPose2d depot2 = new MaybeFlippedPose2d(ChoreoVars.Poses.depot2);
+        MaybeFlippedPose2d ramp = new MaybeFlippedPose2d(ChoreoVars.Poses.ramp);
         double minDistance = getDistance(currentPosition, closestDepot);
         double temp = getDistance(currentPosition, depot2);
         if (temp < minDistance) {
@@ -210,8 +210,8 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         return closestDepot;
     }
 
-    public double getDistance(Pose2d pose1, Pose2d pose2) {
-        return Math.sqrt(((pose1.getX() - pose2.getX()) * (pose1.getX() - pose2.getX())) + (pose1.getY() - pose2.getY()) * (pose1.getY() - pose2.getY()));
+    public double getDistance(MaybeFlippedPose2d pose1, MaybeFlippedPose2d pose2) {
+        return Math.sqrt(((pose1.getPose().getX() - pose2.getPose().getX()) * (pose1.getPose().getX() - pose2.getPose().getX())) + (pose1.getPose().getY() - pose2.getPose().getY()) * (pose1.getPose().getY() - pose2.getPose().getY()));
     }
 
     public Command createPathOnTheFly(MaybeFlippedPose2d goal) {
@@ -360,9 +360,8 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
     public Command createDriveToClosestCarrotCommand() {
         return defer(() -> {
-            Pose2d closestDepot = findClosestCarrot();
-            MaybeFlippedPose2d temp = new MaybeFlippedPose2d(closestDepot);
-            return createPathOnTheFly(temp);
+            MaybeFlippedPose2d closestDepot = findClosestCarrot();
+            return createPathOnTheFly(closestDepot);
         });
     }
 }
