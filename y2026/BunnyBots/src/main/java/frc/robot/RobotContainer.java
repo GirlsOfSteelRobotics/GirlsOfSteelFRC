@@ -41,11 +41,11 @@ public class RobotContainer {
     private final OuttakeSubsystem m_outtakeSubsystem;
     private final ChassisSubsystem m_chassisSubsystem;
     private final AutoFactory m_autoFactory;
+    private final CombinedCommands m_combinedCommands;
+
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
     private final LEDSubsystem m_ledSubsystem;  // NOPMD(UnusedPrivateField)
     private final PantryCommand m_pantryCommand;
-    private final CombinedCommands m_combinedCommands;
-
 
     private final CommandNiDsXboxController m_driverController =
         new CommandNiDsXboxController(Constants.DRIVER_CONTROLLER_PORT);
@@ -63,8 +63,9 @@ public class RobotContainer {
         m_chassisSubsystem = TunerConstants.createDrivetrain();
         m_outtakeSubsystem = new OuttakeSubsystem();
         m_elevatorSubsystem = new ElevatorSubsystem();
+        m_combinedCommands = new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
 
-        m_autoFactory = new AutoFactory();
+        m_autoFactory = new AutoFactory(m_chassisSubsystem, m_elevatorSubsystem, m_combinedCommands);
         m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassisSubsystem, m_outtakeSubsystem);
 
         m_chassisSubsystem.addChassisDebugCommands();
@@ -72,8 +73,8 @@ public class RobotContainer {
         m_elevatorSubsystem.addElevatorDebugCommands(Constants.IS_COMPETITION_ROBOT);
 
         m_pantryCommand = new PantryCommand();
-        m_combinedCommands =  new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
         m_ledSubsystem = new LEDSubsystem(m_chassisSubsystem, m_elevatorSubsystem, m_pantryCommand, m_outtakeSubsystem);
+
 
         configureBindings();
         if (RobotBase.isSimulation()) {

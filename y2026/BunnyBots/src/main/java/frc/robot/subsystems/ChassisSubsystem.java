@@ -329,6 +329,10 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
             .withName("Reset gyro");
     }
 
+    public Command createStopCommand() {
+        return runOnce(this::stop);
+    }
+
 
     public Command createLineUpToWall() {
         return runEnd(() -> driveRobotCentric(0, m_lineUpSpeed.getValue(), 0), this::stop).until(this::canSeeWall);
