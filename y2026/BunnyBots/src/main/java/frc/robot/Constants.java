@@ -23,6 +23,7 @@ public final class Constants {
     public static final int LED_JOYSTICK = 2;
 
     // CAN
+    // if you're facing the PDH, the elevator leader motor is on the right, and the follower is on the left
     public static final int OUTTAKE_MOTOR = 1;
     public static final int ELEVATOR_FOLLOW_MOTOR_ID = 18;
     public static final int ELEVATOR_MOTOR_ID = 14;

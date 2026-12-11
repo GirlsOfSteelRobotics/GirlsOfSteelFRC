@@ -337,4 +337,17 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
     public Command createLineUpToWall() {
         return runEnd(() -> driveRobotCentric(0, m_lineUpSpeed.getValue(), 0), this::stop).until(this::canSeeWall);
     }
+
+    public Command createLeftSmallManeuver() {
+        return runEnd(() -> driveRobotCentric(0, .15, 0), this::stop).withTimeout(.25);
+
+    }
+    public Command createRightSmallManeuver() {
+        return runEnd(() -> driveRobotCentric(0, -.15, 0), this::stop).withTimeout(.25);
+
+    }
+    public Command createForwardSmallManeuver() {
+        return runEnd(() -> driveRobotCentric(.15, 0, 0), this::stop).withTimeout(.25);
+
+    }
 }
