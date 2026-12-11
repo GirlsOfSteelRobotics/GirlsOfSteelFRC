@@ -65,7 +65,7 @@ public class RobotContainer {
         m_elevatorSubsystem = new ElevatorSubsystem();
         m_combinedCommands = new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
 
-        m_autoFactory = new AutoFactory(m_chassisSubsystem, m_elevatorSubsystem, m_combinedCommands);
+        m_autoFactory = new AutoFactory(m_chassisSubsystem, m_combinedCommands);
         m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassisSubsystem, m_outtakeSubsystem);
 
         m_chassisSubsystem.addChassisDebugCommands();
