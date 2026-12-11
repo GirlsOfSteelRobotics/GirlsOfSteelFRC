@@ -11,7 +11,6 @@ import frc.robot.enums.ElevatorHeights;
 import frc.robot.enums.StartingPositions;
 import frc.robot.subsystems.LEDSubsystem;
 import frc.robot.subsystems.PantryCommand;
-import org.wpilib.command2.DeferredCommand;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.simulation.DriverStationSim;
@@ -25,8 +24,6 @@ import org.wpilib.command2.button.CommandNiDsXboxController;
 import org.wpilib.command2.button.Trigger;
 import frc.robot.subsystems.OuttakeSubsystem;
 import frc.robot.subsystems.SuperStructureViz;
-
-import java.util.Set;
 
 
 /**
@@ -119,10 +116,10 @@ public class RobotContainer {
         m_driverController.getHID().povRight().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(0));
 
         m_driverController.b().whileTrue(m_chassisSubsystem.createLineUpToWall());
-/*
+        /*
         m_driverController.getHID().povUp().whileTrue(
             new DeferredCommand(() -> m_chassisSubsystem.createPathOnTheFly(m_pantryCommand.getPantryPosition().m_pose), Set.of(m_chassisSubsystem)));
-*/
+        */
         m_driverController.y().whileTrue(m_chassisSubsystem.createPathOnTheFly(StartingPositions.OVEN.m_pose)
             .andThen(m_combinedCommands.scoreOven()));
 
