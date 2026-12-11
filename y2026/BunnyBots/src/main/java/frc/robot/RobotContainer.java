@@ -73,7 +73,7 @@ public class RobotContainer {
         m_elevatorSubsystem.addElevatorDebugCommands(Constants.IS_COMPETITION_ROBOT);
 
         m_pantryCommand = new PantryCommand();
-        m_ledSubsystem = new LEDSubsystem(m_chassisSubsystem, m_elevatorSubsystem, m_pantryCommand, m_outtakeSubsystem);
+        m_ledSubsystem = new LEDSubsystem(m_chassisSubsystem, m_elevatorSubsystem, m_pantryCommand, m_outtakeSubsystem, m_autoFactory);
 
 
         configureBindings();
