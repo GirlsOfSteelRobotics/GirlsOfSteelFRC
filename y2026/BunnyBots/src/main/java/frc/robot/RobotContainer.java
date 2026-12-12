@@ -11,7 +11,6 @@ import frc.robot.enums.ElevatorHeights;
 import frc.robot.enums.StartingPositions;
 import frc.robot.subsystems.LEDSubsystem;
 import frc.robot.subsystems.PantryCommand;
-import org.wpilib.command2.DeferredCommand;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.simulation.DriverStationSim;
@@ -26,8 +25,6 @@ import org.wpilib.command2.button.Trigger;
 import frc.robot.subsystems.OuttakeSubsystem;
 import frc.robot.subsystems.SuperStructureViz;
 
-import java.util.Set;
-
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -41,11 +38,11 @@ public class RobotContainer {
     private final OuttakeSubsystem m_outtakeSubsystem;
     private final ChassisSubsystem m_chassisSubsystem;
     private final AutoFactory m_autoFactory;
+    private final CombinedCommands m_combinedCommands;
+
     private final SuperStructureViz m_superStructureViz; // NOPMD(UnusedPrivateField)
     private final LEDSubsystem m_ledSubsystem;  // NOPMD(UnusedPrivateField)
     private final PantryCommand m_pantryCommand;
-    private final CombinedCommands m_combinedCommands;
-
 
     private final CommandNiDsXboxController m_driverController =
         new CommandNiDsXboxController(Constants.DRIVER_CONTROLLER_PORT);
@@ -63,8 +60,9 @@ public class RobotContainer {
         m_chassisSubsystem = TunerConstants.createDrivetrain();
         m_outtakeSubsystem = new OuttakeSubsystem();
         m_elevatorSubsystem = new ElevatorSubsystem();
+        m_combinedCommands = new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
 
-        m_autoFactory = new AutoFactory();
+        m_autoFactory = new AutoFactory(m_chassisSubsystem, m_combinedCommands);
         m_superStructureViz = new SuperStructureViz(m_elevatorSubsystem, m_chassisSubsystem, m_outtakeSubsystem);
 
         m_chassisSubsystem.addChassisDebugCommands();
@@ -72,8 +70,8 @@ public class RobotContainer {
         m_elevatorSubsystem.addElevatorDebugCommands(Constants.IS_COMPETITION_ROBOT);
 
         m_pantryCommand = new PantryCommand();
-        m_combinedCommands =  new CombinedCommands(m_elevatorSubsystem, m_outtakeSubsystem);
-        m_ledSubsystem = new LEDSubsystem(m_chassisSubsystem, m_elevatorSubsystem, m_pantryCommand, m_outtakeSubsystem);
+        m_ledSubsystem = new LEDSubsystem(m_chassisSubsystem, m_elevatorSubsystem, m_pantryCommand, m_outtakeSubsystem, m_autoFactory);
+
 
         configureBindings();
         if (RobotBase.isSimulation()) {
@@ -110,14 +108,18 @@ public class RobotContainer {
         m_driverController.rightBumper().and(m_driverController.leftBumper().or(m_driverController.leftTrigger().or(m_driverController.rightTrigger()))).whileTrue(m_outtakeSubsystem.createOuttakeScorePantryCommand());
 
 
-        m_driverController.getHID().povRight().onTrue(m_pantryCommand.createIncreasePantryPosition());
-        m_driverController.getHID().povLeft().onTrue(m_pantryCommand.createDecreasePantryPosition());
+        m_driverController.getHID().povDown().onTrue(m_chassisSubsystem.createLeftSmallManeuver());
+        m_driverController.getHID().povUp().onTrue(m_chassisSubsystem.createRightSmallManeuver());
+        m_driverController.getHID().povLeft().onTrue(m_chassisSubsystem.createForwardSmallManeuver());
 
-        m_driverController.getHID().povDown().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(0));
 
+        m_driverController.getHID().povRight().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(0));
+
+        m_driverController.b().whileTrue(m_chassisSubsystem.createLineUpToWall());
+        /*
         m_driverController.getHID().povUp().whileTrue(
             new DeferredCommand(() -> m_chassisSubsystem.createPathOnTheFly(m_pantryCommand.getPantryPosition().m_pose), Set.of(m_chassisSubsystem)));
-
+        */
         m_driverController.y().whileTrue(m_chassisSubsystem.createPathOnTheFly(StartingPositions.OVEN.m_pose)
             .andThen(m_combinedCommands.scoreOven()));
 

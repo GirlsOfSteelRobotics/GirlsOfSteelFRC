@@ -1,14 +1,13 @@
 {
-  "Keyboard 0 Settings": {"window": {"visible": true}},
-  "System Joysticks": {"window": {"enabled": false}},
+  "Display": {"window": {"visible": false}},
   "keyboardJoysticks": [{
-    "axisConfig": [{"incKey": 656}, {}, {
+    "axisConfig": [{}, {}, {
       "decayRate": 0,
       "keyRate": 0.01
     }],
     "axisCount": 6,
-    "buttonCount": 6,
-    "buttonKeys": [546, 547, -1, 570, 562, 550],
+    "buttonCount": 4,
+    "buttonKeys": [-1, -1, -1, -1],
     "povConfig": [{
       "key0": 328,
       "key135": 323,
@@ -17,9 +16,7 @@
       "key270": 324,
       "key315": 327,
       "key45": 329,
-      "key90": 326,
-      "keyLeft": 513,
-      "keyRight": 514
+      "key90": 326
     }],
     "povCount": 1
   }, {
@@ -38,7 +35,7 @@
     "povCount": 0
   }],
   "robotJoysticks": [{
-    "guid": "Keyboard0",
+    "guid": "78696e70757401000000000000000000",
     "useGamepad": true
   }]
 }

@@ -353,6 +353,10 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
             .withName("Reset gyro");
     }
 
+    public Command createStopCommand() {
+        return runOnce(this::stop);
+    }
+
 
     public Command createLineUpToWall() {
         return runEnd(() -> driveRobotCentric(0, m_lineUpSpeed.getValue(), 0), this::stop).until(this::canSeeWall);
@@ -363,5 +367,20 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
             MaybeFlippedPose2d closestDepot = findClosestCarrot();
             return createPathOnTheFly(closestDepot);
         });
+    }
+
+    public Command createLeftSmallManeuver() {
+        return runEnd(() -> driveRobotCentric(0, .15, 0), this::stop).withTimeout(.25);
+
+    }
+
+    public Command createRightSmallManeuver() {
+        return runEnd(() -> driveRobotCentric(0, -.15, 0), this::stop).withTimeout(.25);
+
+    }
+
+    public Command createForwardSmallManeuver() {
+        return runEnd(() -> driveRobotCentric(.15, 0, 0), this::stop).withTimeout(.25);
+
     }
 }

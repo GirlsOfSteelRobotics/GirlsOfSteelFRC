@@ -212,7 +212,7 @@
   {
     "name": "\/Preferences\/CameraExtrinsics\/BackRightCamera.pitch(deg)",
     "type": "double",
-    "value": -10,
+    "value": -10.000000000000004,
     "properties": {"persistent": true}
   },
   {
@@ -248,7 +248,7 @@
   {
     "name": "\/Preferences\/CameraExtrinsics\/FrontRightCamera.pitch(deg)",
     "type": "double",
-    "value": -10,
+    "value": -10.000000000000004,
     "properties": {"persistent": true}
   },
   {
@@ -284,7 +284,7 @@
   {
     "name": "\/Preferences\/CameraExtrinsics\/BackLeftCamera.pitch(deg)",
     "type": "double",
-    "value": -10,
+    "value": -10.000000000000004,
     "properties": {"persistent": true}
   },
   {
@@ -320,7 +320,7 @@
   {
     "name": "\/Preferences\/CameraExtrinsics\/FrontLeftCamera.pitch(deg)",
     "type": "double",
-    "value": -10,
+    "value": -10.000000000000004,
     "properties": {"persistent": true}
   },
   {

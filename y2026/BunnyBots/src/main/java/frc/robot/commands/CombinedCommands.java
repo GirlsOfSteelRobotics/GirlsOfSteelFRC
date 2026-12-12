@@ -30,6 +30,6 @@ public class CombinedCommands {
     }
 
     public Command goDown() {
-        return m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.OVENHEIGHT);
+        return m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.OVENHEIGHT).until(m_elevatorSubsystem::isAtGoalHeight);
     }
 }
