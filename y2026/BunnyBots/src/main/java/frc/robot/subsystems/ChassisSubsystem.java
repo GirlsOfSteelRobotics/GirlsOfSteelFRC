@@ -28,6 +28,7 @@ import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.path.Waypoint;
 import com.pathplanner.lib.util.PathPlannerLogging;
 import frc.robot.RobotExtrinsic;
+import frc.robot.choreo_gen.ChoreoVars;
 import org.photonvision.EstimatedRobotPose;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.RobotState;
@@ -190,6 +191,29 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
         }
     }
 
+    public MaybeFlippedPose2d findClosestCarrot() {
+        MaybeFlippedPose2d currentPosition = new MaybeFlippedPose2d(getState().Pose);
+        MaybeFlippedPose2d closestDepot = new MaybeFlippedPose2d(ChoreoVars.Poses.depot1);
+        MaybeFlippedPose2d depot2 = new MaybeFlippedPose2d(ChoreoVars.Poses.depot2);
+        MaybeFlippedPose2d ramp = new MaybeFlippedPose2d(ChoreoVars.Poses.ramp);
+        double minDistance = getDistance(currentPosition, closestDepot);
+        double temp = getDistance(currentPosition, depot2);
+        if (temp < minDistance) {
+            closestDepot = depot2;
+            minDistance = temp;
+        }
+        temp = getDistance(currentPosition, ramp);
+        if (temp < minDistance) {
+            closestDepot = ramp;
+            minDistance = temp;
+        }
+        return closestDepot;
+    }
+
+    public double getDistance(MaybeFlippedPose2d pose1, MaybeFlippedPose2d pose2) {
+        return Math.sqrt(((pose1.getPose().getX() - pose2.getPose().getX()) * (pose1.getPose().getX() - pose2.getPose().getX())) + (pose1.getPose().getY() - pose2.getPose().getY()) * (pose1.getPose().getY() - pose2.getPose().getY()));
+    }
+
     public Command createPathOnTheFly(MaybeFlippedPose2d goal) {
         return defer(() -> createPathOnTheFlyNotUpdated(goal));
     }
@@ -336,6 +360,13 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
     public Command createLineUpToWall() {
         return runEnd(() -> driveRobotCentric(0, m_lineUpSpeed.getValue(), 0), this::stop).until(this::canSeeWall);
+    }
+
+    public Command createDriveToClosestCarrotCommand() {
+        return defer(() -> {
+            MaybeFlippedPose2d closestDepot = findClosestCarrot();
+            return createPathOnTheFly(closestDepot);
+        });
     }
 
     public Command createLeftSmallManeuver() {
