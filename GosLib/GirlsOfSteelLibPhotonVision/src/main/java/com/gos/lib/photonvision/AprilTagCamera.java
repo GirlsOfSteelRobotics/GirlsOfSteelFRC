@@ -19,6 +19,7 @@ import org.photonvision.EstimatedRobotPose;
 import org.photonvision.PhotonCamera;
 import org.photonvision.PhotonPoseEstimator;
 import org.photonvision.simulation.PhotonCameraSim;
+import org.photonvision.simulation.SimCameraProperties;
 import org.photonvision.targeting.PhotonPipelineResult;
 import org.photonvision.targeting.PhotonTrackedTarget;
 
@@ -105,7 +106,7 @@ public class AprilTagCamera {
         m_photonPoseEstimator = new PhotonPoseEstimator(aprilTagLayout, m_robotToCamera.getTransform());
 
         if (RobotBase.isSimulation()) {
-            m_cameraSim = new PhotonCameraSim(m_photonCamera);
+            m_cameraSim = new PhotonCameraSim(m_photonCamera, SimCameraProperties.PERFECT_90DEG(), aprilTagLayout);
 
             m_cameraSim.enableRawStream(simEnableRawStream);
             m_cameraSim.enableProcessedStream(simEnableProcessedStream);

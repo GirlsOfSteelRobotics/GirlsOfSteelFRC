@@ -53,6 +53,9 @@ public class RobotContainer {
      * The container for the robot. Contains subsystems, OI devices, and commands.
      */
     public RobotContainer() {
+        // Must happen before anything loads a path or flips a pose
+        FieldConstants.configurePathFlipping();
+
         // TODO(2027) Remove once PathPlannerLib can load Choreo 2026 trajectories
         ChoreoFileVersionPatch.apply();
 
