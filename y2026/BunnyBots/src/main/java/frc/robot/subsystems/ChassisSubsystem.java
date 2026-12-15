@@ -29,6 +29,7 @@ import com.pathplanner.lib.path.Waypoint;
 import com.pathplanner.lib.util.PathPlannerLogging;
 import frc.robot.RobotExtrinsic;
 import frc.robot.choreo_gen.ChoreoVars;
+import frc.robot.choreo_gen.ChoreoVars.Poses;
 import org.photonvision.EstimatedRobotPose;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.RobotState;
@@ -104,6 +105,10 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
 
     private final GosDoubleProperty m_lineUpSpeed = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Speed for Lining Up Depot (m/s)", -0.1);
+
+    private final MaybeFlippedPose2d m_sideDepot = new MaybeFlippedPose2d(new Pose2d(ChoreoVars.Poses.depot1.getX() - Units.inchesToMeters(4), Poses.depot1.getY(), Poses.depot1.getRotation()));
+    private final MaybeFlippedPose2d m_rampDepot = new MaybeFlippedPose2d(new Pose2d(ChoreoVars.Poses.depot2.getX(), ChoreoVars.Poses.depot2.getY() - Units.inchesToMeters(4), ChoreoVars.Poses.depot2.getRotation()));
+    private final MaybeFlippedPose2d m_ramp = new MaybeFlippedPose2d(ChoreoVars.Poses.ramp);
 
     /**
      * Constructs a CTRE SwerveDrivetrain using the specified constants.
@@ -193,18 +198,16 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
     public MaybeFlippedPose2d findClosestCarrot() {
         MaybeFlippedPose2d currentPosition = new MaybeFlippedPose2d(getState().Pose);
-        MaybeFlippedPose2d closestDepot = new MaybeFlippedPose2d(ChoreoVars.Poses.depot1);
-        MaybeFlippedPose2d depot2 = new MaybeFlippedPose2d(ChoreoVars.Poses.depot2);
-        MaybeFlippedPose2d ramp = new MaybeFlippedPose2d(ChoreoVars.Poses.ramp);
-        double minDistance = getDistance(currentPosition, closestDepot);
-        double temp = getDistance(currentPosition, depot2);
+        MaybeFlippedPose2d closestDepot = m_sideDepot;
+        double minDistance = getDistance(currentPosition, m_sideDepot);
+        double temp = getDistance(currentPosition, m_rampDepot);
         if (temp < minDistance) {
-            closestDepot = depot2;
+            closestDepot = m_rampDepot;
             minDistance = temp;
         }
-        temp = getDistance(currentPosition, ramp);
+        temp = getDistance(currentPosition, m_ramp);
         if (temp < minDistance) {
-            closestDepot = ramp;
+            closestDepot = m_ramp;
             minDistance = temp;
         }
         return closestDepot;
@@ -364,8 +367,13 @@ public class ChassisSubsystem extends TunerSwerveDrivetrain implements Subsystem
 
     public Command createDriveToClosestCarrotCommand() {
         return defer(() -> {
+            if (findClosestCarrot() == m_ramp) { // NOPMD(CompareObjectsWithEquals)
+                MaybeFlippedPose2d closestDepot = findClosestCarrot();
+                return createPathOnTheFly(closestDepot);
+            }
+
             MaybeFlippedPose2d closestDepot = findClosestCarrot();
-            return createPathOnTheFly(closestDepot);
+            return createPathOnTheFly(closestDepot).andThen(createLineUpToWall());
         });
     }
 

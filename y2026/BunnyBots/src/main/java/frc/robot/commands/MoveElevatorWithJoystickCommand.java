@@ -1,18 +1,18 @@
 package frc.robot.commands;
 
 import com.gos.lib.properties.GosDoubleProperty;
-import org.wpilib.command2.button.CommandNiDsXboxController;
 import frc.robot.Constants;
 import frc.robot.subsystems.ElevatorSubsystem;
 import org.wpilib.command2.Command;
+import org.wpilib.command2.button.CommandXboxController;
 
 public class MoveElevatorWithJoystickCommand extends Command {
     private final ElevatorSubsystem m_elevatorSubsystem;
-    private final CommandNiDsXboxController m_controller;
+    private final CommandXboxController m_controller;
 
     private static final GosDoubleProperty JOYSTICK_DAMPER = new GosDoubleProperty(Constants.DEFAULT_CONSTANT_PROPERTIES, "Elevator Damper", 0.4);
 
-    public MoveElevatorWithJoystickCommand(ElevatorSubsystem elevatorSubsystem, CommandNiDsXboxController controller) {
+    public MoveElevatorWithJoystickCommand(ElevatorSubsystem elevatorSubsystem, CommandXboxController controller) {
         this.m_elevatorSubsystem = elevatorSubsystem;
 
         addRequirements(this.m_elevatorSubsystem);

@@ -11,6 +11,7 @@ import frc.robot.enums.ElevatorHeights;
 import frc.robot.enums.StartingPositions;
 import frc.robot.subsystems.LEDSubsystem;
 import frc.robot.subsystems.PantryCommand;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.simulation.DriverStationSim;
@@ -44,10 +45,10 @@ public class RobotContainer {
     private final LEDSubsystem m_ledSubsystem;  // NOPMD(UnusedPrivateField)
     private final PantryCommand m_pantryCommand;
 
-    private final CommandNiDsXboxController m_driverController =
-        new CommandNiDsXboxController(Constants.DRIVER_CONTROLLER_PORT);
-    private final CommandNiDsXboxController m_operatorController =
-        new CommandNiDsXboxController(Constants.OPERATOR_CONTROLLER_PORT);
+    private final CommandXboxController m_driverController =
+        new CommandXboxController(Constants.DRIVER_CONTROLLER_PORT);
+    private final CommandXboxController m_operatorController =
+        new CommandXboxController(Constants.OPERATOR_CONTROLLER_PORT);
 
     /**
      * The container for the robot. Contains subsystems, OI devices, and commands.
@@ -101,7 +102,7 @@ public class RobotContainer {
     private void configureBindings() {
         m_chassisSubsystem.setDefaultCommand(new JoystickFieldRelativeDriveCommand(m_chassisSubsystem, m_driverController));
         m_elevatorSubsystem.setDefaultCommand(new MoveElevatorWithJoystickCommand(m_elevatorSubsystem, m_operatorController));
-        m_driverController.start().and(m_driverController.back()).whileTrue(m_chassisSubsystem.createSeedFieldCentricCommand());
+        m_driverController.menu().and(m_driverController.view()).whileTrue(m_chassisSubsystem.createSeedFieldCentricCommand());
 
         m_driverController.leftTrigger().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF3));
         m_driverController.leftBumper().whileTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(ElevatorHeights.SHELF2));
@@ -116,8 +117,9 @@ public class RobotContainer {
         m_driverController.getHID().povLeft().onTrue(m_chassisSubsystem.createForwardSmallManeuver());
 
 
-        m_driverController.getHID().povRight().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(0));
+        m_driverController.a().onTrue(m_elevatorSubsystem.createMoveElevatorToHeightCommand(0));
 
+        m_driverController.x().whileTrue(m_chassisSubsystem.createDriveToClosestCarrotCommand());
         m_driverController.b().whileTrue(m_chassisSubsystem.createLineUpToWall());
         /*
         m_driverController.getHID().povUp().whileTrue(
@@ -126,7 +128,7 @@ public class RobotContainer {
         m_driverController.y().whileTrue(m_chassisSubsystem.createPathOnTheFly(StartingPositions.OVEN.m_pose)
             .andThen(m_combinedCommands.scoreOven()));
 
-        m_driverController.x().whileTrue(m_outtakeSubsystem.createOuttakeReverseCommand());
+        m_driverController.getHID().povRight().whileTrue(m_outtakeSubsystem.createOuttakeReverseCommand());
 
     }
 

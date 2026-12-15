@@ -1,4 +1,4 @@
-// spotless:off
+
 package frc.robot.choreo_gen;
 
 import org.wpilib.math.geometry.Pose2d;
@@ -6,10 +6,6 @@ import org.wpilib.math.geometry.Rotation2d;
 import java.util.Map;
 import java.util.OptionalInt;
 
-import choreo.auto.AutoRoutine;
-import choreo.auto.AutoTrajectory;
-// If the 2 imports above cause errors because you're not using ChoreoLib,
-// turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
 
 /**
  * A class containing the name, start pose, end pose, and total time of every Choreo trajectory.
@@ -25,75 +21,131 @@ public record ChoreoTraj(
     Pose2d endPoseBlue
 ) {
     public static final ChoreoTraj KitchenToCenterLine = new ChoreoTraj(
-        "KitchenToCenterLine",
-        OptionalInt.empty(),
-        2.23673,
-        new Pose2d(0.39654, 5.45961, Rotation2d.fromRadians(0)),
-        new Pose2d(7.82769, 1.94214, Rotation2d.fromRadians(1.5708))
-    );
-    public static final ChoreoTraj Pantry5ToCenterLine = new ChoreoTraj(
-        "Pantry5ToCenterLine",
-        OptionalInt.empty(),
-        2.1404,
-        new Pose2d(2.48338, 7.66424, Rotation2d.fromRadians(1.5708)),
-        new Pose2d(7.82769, 1.94214, Rotation2d.fromRadians(1.5708))
-    );
-    public static final ChoreoTraj KitchenToOven = new ChoreoTraj(
-        "KitchenToOven",
-        OptionalInt.empty(),
-        1.02549,
-        new Pose2d(0.39654, 5.45961, Rotation2d.fromRadians(-1.5708)),
-        new Pose2d(0.50854, 3.09811, Rotation2d.fromRadians(-1.5708))
-    );
-    public static final ChoreoTraj KitchenToRamp = new ChoreoTraj(
-        "KitchenToRamp",
-        OptionalInt.empty(),
-        1.5293,
-        new Pose2d(0.31308, 5.49817, Rotation2d.fromRadians(-1.5708)),
-        new Pose2d(2.75879, 2.34562, Rotation2d.fromRadians(0))
-    );
-    public static final ChoreoTraj KitchenToPantry2 = new ChoreoTraj(
-        "KitchenToPantry2",
-        OptionalInt.empty(),
-        2.4217,
-        new Pose2d(0.39654, 5.45961, Rotation2d.fromRadians(1.5708)),
-        new Pose2d(1.07368, 7.66424, Rotation2d.fromRadians(1.5708))
-    );
-    public static final ChoreoTraj Pantry2ToCenterLine = new ChoreoTraj(
-        "Pantry2ToCenterLine",
-        OptionalInt.empty(),
-        2.34893,
-        new Pose2d(1.07368, 7.66424, Rotation2d.fromRadians(1.5708)),
-        new Pose2d(7.82769, 1.94214, Rotation2d.fromRadians(1.5708))
-    );
-    public static final ChoreoTraj OvenToCenterLine = new ChoreoTraj(
-        "OvenToCenterLine",
-        OptionalInt.empty(),
-        2.18604,
-        new Pose2d(0.50854, 3.09811, Rotation2d.fromRadians(-1.5708)),
-        new Pose2d(7.82769, 1.94214, Rotation2d.fromRadians(1.5708))
-    );
-    public static final ChoreoTraj KitchenToPantry5 = new ChoreoTraj(
-        "KitchenToPantry5",
-        OptionalInt.empty(),
-        3.15101,
-        new Pose2d(0.39654, 5.45961, Rotation2d.fromRadians(1.5708)),
-        new Pose2d(2.48338, 7.66424, Rotation2d.fromRadians(1.5708))
-    );
+	    "KitchenToCenterLine",
+	    OptionalInt.empty(),
+	    4.70196,
+	    new Pose2d(0.397, 5.46, Rotation2d.fromRadians(0)),
+	    new Pose2d(7.828, 1.942, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj KitchenToOven = new ChoreoTraj(
+	    "KitchenToOven",
+	    OptionalInt.empty(),
+	    2.07827,
+	    new Pose2d(0.397, 5.46, Rotation2d.fromRadians(-1.571)),
+	    new Pose2d(0.509, 3.098, Rotation2d.fromRadians(-1.571))
+	);
+	public static final ChoreoTraj KitchenToPantry1 = new ChoreoTraj(
+	    "KitchenToPantry1",
+	    OptionalInt.empty(),
+	    2.3297,
+	    new Pose2d(0.397, 5.46, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(0.604, 7.664, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj KitchenToPantry2 = new ChoreoTraj(
+	    "KitchenToPantry2",
+	    OptionalInt.empty(),
+	    2.4217,
+	    new Pose2d(0.397, 5.46, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(1.074, 7.664, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj KitchenToPantry5 = new ChoreoTraj(
+	    "KitchenToPantry5",
+	    OptionalInt.empty(),
+	    3.15101,
+	    new Pose2d(0.397, 5.46, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(2.483, 7.664, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj OvenToCenterLine = new ChoreoTraj(
+	    "OvenToCenterLine",
+	    OptionalInt.empty(),
+	    5.17906,
+	    new Pose2d(0.509, 3.098, Rotation2d.fromRadians(-1.571)),
+	    new Pose2d(7.828, 1.942, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj OvenToCenterLine_copy1 = new ChoreoTraj(
+	    "OvenToCenterLine_copy1",
+	    OptionalInt.empty(),
+	    5.35341,
+	    new Pose2d(0.509, 3.098, Rotation2d.fromRadians(-1.571)),
+	    new Pose2d(7.496, 4.312, Rotation2d.fromRadians(-1.571))
+	);
+	public static final ChoreoTraj Pantry1ToCenterLine = new ChoreoTraj(
+	    "Pantry1ToCenterLine",
+	    OptionalInt.empty(),
+	    4.09138,
+	    new Pose2d(0.604, 7.664, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(7.666, 6.904, Rotation2d.fromRadians(-1.571))
+	);
+	public static final ChoreoTraj Pantry1ToPantry2 = new ChoreoTraj(
+	    "Pantry1ToPantry2",
+	    OptionalInt.empty(),
+	    1.59171,
+	    new Pose2d(0.604, 7.664, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(1.074, 7.664, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj Pantry1ToPantry5 = new ChoreoTraj(
+	    "Pantry1ToPantry5",
+	    OptionalInt.empty(),
+	    2.15885,
+	    new Pose2d(0.604, 7.664, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(2.483, 7.664, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj Pantry4ToCenterLine = new ChoreoTraj(
+	    "Pantry4ToCenterLine",
+	    OptionalInt.empty(),
+	    4.66536,
+	    new Pose2d(2.013, 7.664, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(7.828, 1.942, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj Pantry5ToCenterLine = new ChoreoTraj(
+	    "Pantry5ToCenterLine",
+	    OptionalInt.empty(),
+	    4.48581,
+	    new Pose2d(2.483, 7.664, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(7.828, 1.942, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj Pantry5ToPantry1 = new ChoreoTraj(
+	    "Pantry5ToPantry1",
+	    OptionalInt.empty(),
+	    2.15885,
+	    new Pose2d(2.483, 7.664, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(0.604, 7.664, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj Pantry5ToPantry4 = new ChoreoTraj(
+	    "Pantry5ToPantry4",
+	    OptionalInt.empty(),
+	    1.59171,
+	    new Pose2d(2.483, 7.664, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(2.013, 7.664, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj Pantry2ToCenterLine = new ChoreoTraj(
+	    "Pantry2ToCenterLine",
+	    OptionalInt.empty(),
+	    3.83518,
+	    new Pose2d(1.074, 7.664, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(7.666, 6.904, Rotation2d.fromRadians(-1.571))
+	);
 
     /**
      * A map between trajectory names and their corresponding data.
      * This allows for trajectory data to be looked up with strings during runtime.
      */
     public static final Map<String, ChoreoTraj> ALL_TRAJECTORIES = Map.ofEntries(
-        Map.entry("KitchenToCenterLine", KitchenToCenterLine),
-        Map.entry("Pantry5ToCenterLine", Pantry5ToCenterLine),
-        Map.entry("KitchenToOven", KitchenToOven),
-        Map.entry("KitchenToRamp", KitchenToRamp),
-        Map.entry("KitchenToPantry2", KitchenToPantry2),
-        Map.entry("Pantry2ToCenterLine", Pantry2ToCenterLine),
-        Map.entry("OvenToCenterLine", OvenToCenterLine),
-        Map.entry("KitchenToPantry5", KitchenToPantry5)
+    	Map.entry("KitchenToCenterLine", KitchenToCenterLine),
+		Map.entry("KitchenToOven", KitchenToOven),
+		Map.entry("KitchenToPantry1", KitchenToPantry1),
+		Map.entry("KitchenToPantry2", KitchenToPantry2),
+		Map.entry("KitchenToPantry5", KitchenToPantry5),
+		Map.entry("OvenToCenterLine", OvenToCenterLine),
+		Map.entry("OvenToCenterLine_copy1", OvenToCenterLine_copy1),
+		Map.entry("Pantry1ToCenterLine", Pantry1ToCenterLine),
+		Map.entry("Pantry1ToPantry2", Pantry1ToPantry2),
+		Map.entry("Pantry1ToPantry5", Pantry1ToPantry5),
+		Map.entry("Pantry4ToCenterLine", Pantry4ToCenterLine),
+		Map.entry("Pantry5ToCenterLine", Pantry5ToCenterLine),
+		Map.entry("Pantry5ToPantry1", Pantry5ToPantry1),
+		Map.entry("Pantry5ToPantry4", Pantry5ToPantry4),
+		Map.entry("Pantry2ToCenterLine", Pantry2ToCenterLine)
     );
 
     /**
@@ -108,16 +160,4 @@ public record ChoreoTraj(
         return traj;
     }
     
-    // If these methods cause errors because you're not using ChoreoLib,
-    // turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
-    /**
-     * Load an AutoTrajectory directly from a ChoreoTraj, which may be a segment of a larger trajectory.
-     */
-    public AutoTrajectory asAutoTraj(AutoRoutine routine) {
-        if (this.segment.isPresent()) {
-            return routine.trajectory(this.name, this.segment.getAsInt());
-        }
-        return routine.trajectory(this.name);
-    }
 }
-// spotless:on
