@@ -21,7 +21,7 @@ public class StartCenterToOvenThenCenterline extends GosAuto {
         addCommands(followChoreoPath("KitchenToOven"));
         addCommands(chassisSubsystem.createStopCommand());
         addCommands(commands.scoreOven());
-        addCommands(followChoreoPath("OvenToCenterLine_copy1"));
+        addCommands(followChoreoPath("OvenToCenterLine"));
 
     }
 
