@@ -1,9 +1,9 @@
 package frc.robot.commands;
 
 import com.gos.lib.properties.GosDoubleProperty;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.math.util.MathUtil;
 import org.wpilib.command2.Command;
-import org.wpilib.command2.button.CommandNiDsXboxController;
 import frc.robot.subsystems.ChassisSubsystem;
 
 public class JoystickFieldRelativeDriveCommand extends Command {
@@ -11,9 +11,9 @@ public class JoystickFieldRelativeDriveCommand extends Command {
     private static final GosDoubleProperty ROTATIONAL_DAMPER = new GosDoubleProperty(false, "ChassisRotationDamper", .5);
 
     private final ChassisSubsystem m_chassis;
-    private final CommandNiDsXboxController m_joystick;
+    private final CommandXboxController m_joystick;
 
-    public JoystickFieldRelativeDriveCommand(ChassisSubsystem chassis, CommandNiDsXboxController driverJoystick) {
+    public JoystickFieldRelativeDriveCommand(ChassisSubsystem chassis, CommandXboxController driverJoystick) {
         m_chassis = chassis;
         m_joystick = driverJoystick;
 
