@@ -1,20 +1,29 @@
-load("//build_scripts/bazel:java_rules.bzl", "gos_java_robot")
+load("//build_scripts/bazel:java_rules.bzl", "gos_java_library", "gos_java_robot")
 
 # The subsystems create debug commands, and the commands use the subsystems, so everything
 # is built as one target to avoid a circular dependency between the packages.
-gos_java_robot(
-    name = "basic_simulator",
+gos_java_library(
+    name = "basic_simulator_lib",
     srcs = glob(["**/*.java"]),
     disable_pmd = True,
-    main_class = "com.gos.codelabs.basic_simulator.Main",
     visibility = ["//codelabs/basic_simulator:__subpackages__"],
     deps = [
         "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/logging",
-        "@bzlmodrio-allwpilib//libraries/java/wpilibNewCommands",
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/tunables",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
+        "@bzlmodrio-allwpilib//libraries/java/telemetry",
+        "@bzlmodrio-allwpilib//libraries/java/tunables",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
         "@bzlmodrio-allwpilib//libraries/java/wpimath",
         "@bzlmodrio-revlib//libraries/java/revlib-java",
         "@maven//:org_snobotv2_snobot_sim_java_base",
         "@maven//:org_snobotv2_snobot_sim_java_revlib",
     ],
+)
+
+gos_java_robot(
+    name = "basic_simulator",
+    main_class = "com.gos.codelabs.basic_simulator.Main",
+    visibility = ["//codelabs/basic_simulator:__subpackages__"],
+    runtime_deps = [":basic_simulator_lib"],
 )

@@ -39,19 +39,16 @@ props.setProperty("org.gradle.internal.native.headers.unresolved.dependencies.ig
 
 rootProject.name = 'GirlsOfSteelRobotics'
 
-include 'codelabs:basic_simulator'
-//include 'codelabs:custom_shuffleboard'
-include 'codelabs:gitflow'
-//include 'codelabs:pid'
-//include 'codelabs:basic_java'
-//include 'codelabs:first_robot_code'
+// include 'codelabs:basic_java'
+// include 'codelabs:basic_simulator'
+// include 'codelabs:gitflow'
+// include 'codelabs:pid'
 
 include 'GosLib:GirlsOfSteelLib'
 include 'GosLib:GirlsOfSteelLibRev'
 include 'GosLib:GirlsOfSteelLibPhoenix6'
 include 'GosLib:GirlsOfSteelLibPhotonVision'
 include 'GosLib:GirlsOfSteelLibPathing'
-//include 'libraries:SwerveShuffleboard'
 
 include 'y2026:BunnyBots'
 include 'y2026:Rebuilt'

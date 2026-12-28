@@ -1,20 +1,22 @@
 try-import %workspace%/user.bazelrc
 
-common --noenable_bzlmod --enable_workspace
+common --registry=https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/
 
-
-build --java_language_version=17
-build --java_runtime_version=roboriojdk_17
+build --java_language_version=25
+build --java_runtime_version=remotejdk_25
+build --tool_java_language_version=11
+build --tool_java_runtime_version=remotejdk_11
 
 test --test_output=errors
 
-# For Roborio
-build:roborio --incompatible_enable_cc_toolchain_resolution
-build:roborio --platforms=@rules_bzlmodrio_toolchains//platforms/roborio
-build:roborio --build_tag_filters=-no-roborio
+# For SystemCore
+build:systemcore --incompatible_enable_cc_toolchain_resolution
+build:systemcore --platforms=@wpilib_toolchains//platforms/systemcore
+build:systemcore --build_tag_filters=-no-systemcore
+build:systemcore --platform_suffix=systemcore
 
 # Remote Cache
-import .bazelrc-buildbuddy
+import %workspace%/.bazelrc-buildbuddy
 
 # Run only styleguide checks
 build:styleguide --build_tag_filters=java-styleguide

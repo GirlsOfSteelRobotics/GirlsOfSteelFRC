@@ -1,11 +1,12 @@
 package com.gos.codelabs.pid.subsystems;
 
+import org.wpilib.hardware.bus.CANPort;
 import com.gos.codelabs.pid.Constants;
 import com.gos.codelabs.pid.Constants.ElevatorSimConstants;
 import com.gos.lib.properties.GosDoubleProperty;
 import com.gos.lib.properties.pid.PidProperty;
 import com.gos.lib.rev.properties.pid.RevPidPropertyBuilder;
-import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkLowLevel.ControlType;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController.ArbFFUnits;
@@ -15,10 +16,10 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.DigitalInput;
-import edu.wpi.first.wpilibj.RobotBase;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.math.util.Units;
+import org.wpilib.hardware.discrete.DigitalInput;
+import org.wpilib.framework.RobotBase;
+import org.wpilib.command2.SubsystemBase;
 import org.snobotv2.module_wrappers.rev.RevEncoderSimWrapper;
 import org.snobotv2.module_wrappers.rev.RevMotorControllerSimWrapper;
 import org.snobotv2.sim_wrappers.ElevatorSimWrapper;
@@ -53,7 +54,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     private ISimWrapper m_elevatorSim;
 
     public ElevatorSubsystem() {
-        m_liftMotor = new SparkMax(Constants.CAN_LIFT_MOTOR, MotorType.kBrushless);
+        m_liftMotor = new SparkMax(CANPort.CAN_S0, Constants.CAN_LIFT_MOTOR, MotorType.kBrushless);
         SparkMaxConfig liftConfig = new SparkMaxConfig();
         m_liftEncoder = m_liftMotor.getEncoder();
         m_pidController = m_liftMotor.getClosedLoopController();
@@ -102,11 +103,11 @@ public class ElevatorSubsystem extends SubsystemBase {
 
     public void setSpeed(double speed) {
         m_desiredHeight = -999;
-        m_liftMotor.set(speed);
+        m_liftMotor.setThrottle(speed);
     }
 
     public double getHeightMeters() {
-        return m_liftEncoder.getPosition();
+        return m_liftEncoder.getPosition().get();
     }
 
     public double getHeightInches() {
@@ -114,7 +115,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     }
 
     public double getVelocityMps() {
-        return m_liftEncoder.getVelocity();
+        return m_liftEncoder.getVelocity().get();
     }
 
     public double getVelocityInchesPerSec() {
@@ -130,7 +131,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     }
 
     public double getMotorSpeed() {
-        return m_liftMotor.getAppliedOutput();
+        return m_liftMotor.getAppliedOutput().get();
     }
 
     @Override

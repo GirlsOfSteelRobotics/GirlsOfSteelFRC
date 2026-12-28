@@ -1,0 +1,12 @@
+load("//build_scripts/bazel:java_rules.bzl", "gos_java_library")
+
+gos_java_library(
+    name = "pid",
+    srcs = glob(["*.java"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/properties",
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/properties/pid",
+        "@bzlmodrio-phoenix6//libraries/java/wpiapi-java",
+    ],
+)

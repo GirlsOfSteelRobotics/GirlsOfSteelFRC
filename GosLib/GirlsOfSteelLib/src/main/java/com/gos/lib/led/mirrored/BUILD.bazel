@@ -7,5 +7,6 @@ gos_java_library(
     deps = [
         "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/led",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
+        "@bzlmodrio-allwpilib//libraries/java/wpiutil",
     ],
 )

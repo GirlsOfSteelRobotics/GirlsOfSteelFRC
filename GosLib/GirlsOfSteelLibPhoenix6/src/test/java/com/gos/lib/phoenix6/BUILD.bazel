@@ -1,0 +1,13 @@
+load("//build_scripts/bazel:java_rules.bzl", "gos_junit5_test")
+
+gos_junit5_test(
+    name = "test",
+    srcs = glob(["*.java"]),
+    package = "com.gos.lib.phoenix6",
+    deps = [
+        "//GosLib/GirlsOfSteelLibPhoenix6/src/main/java/com/gos/lib/phoenix6/properties/pid",
+        "@bzlmodrio-allwpilib//libraries/java/ntcore",
+        "@bzlmodrio-allwpilib//libraries/java/wpilibj",
+        "@bzlmodrio-phoenix6//libraries/java/wpiapi-java",
+    ],
+)

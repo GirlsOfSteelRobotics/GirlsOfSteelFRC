@@ -17,9 +17,9 @@ package com.gos.codelabs.basic_simulator;
  */
 public final class Constants {
 
-    /////////////////////////////////
+    // ==============================
     // Sensor / Actuator ports
-    /////////////////////////////////
+    // ==============================
 
     // PWM
 

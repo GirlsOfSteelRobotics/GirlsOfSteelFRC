@@ -1,0 +1,52 @@
+load("//build_scripts/bazel:java_rules.bzl", "gos_java_library", "gos_java_robot", "gos_junit5_test")
+
+gos_java_library(
+    name = "bunnybots_lib",
+    srcs = glob(["src/main/java/**/*.java"]),
+    resources = glob(["src/main/resources/**"]),
+    deps = [
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/field",
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/led",
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/led/driverstation",
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/logging",
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/properties",
+        "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/tunables",
+        "//GosLib/GirlsOfSteelLibPathing/src/main/java/com/gos/lib/pathing",
+        "//GosLib/GirlsOfSteelLibPhotonVision/src/main/java/com/gos/lib/photonvision",
+        "//GosLib/GirlsOfSteelLibRev/src/main/java/com/gos/lib/rev/alerts",
+        "//GosLib/GirlsOfSteelLibRev/src/main/java/com/gos/lib/rev/properties/pid",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
+        "@bzlmodrio-allwpilib//libraries/java/fields",
+        "@bzlmodrio-allwpilib//libraries/java/hal",
+        "@bzlmodrio-allwpilib//libraries/java/ntcore",
+        "@bzlmodrio-allwpilib//libraries/java/telemetry",
+        "@bzlmodrio-allwpilib//libraries/java/tunables",
+        "@bzlmodrio-allwpilib//libraries/java/wpilibj",
+        "@bzlmodrio-allwpilib//libraries/java/wpimath",
+        "@bzlmodrio-allwpilib//libraries/java/wpiunits",
+        "@bzlmodrio-allwpilib//libraries/java/wpiutil",
+        "@bzlmodrio-choreolib//libraries/java/choreolib-java",
+        "@bzlmodrio-pathplannerlib//libraries/java/pathplannerlib-java",
+        "@bzlmodrio-phoenix6//libraries/java/wpiapi-java",
+        "@bzlmodrio-photonlib//libraries/java/photonlib-java",
+        "@bzlmodrio-photonlib//libraries/java/photontargeting-java",
+        "@bzlmodrio-revlib//libraries/java/revlib-java",
+        "@maven//:org_snobotv2_snobot_sim_java_base",
+        "@maven//:org_snobotv2_snobot_sim_java_phoenix6",
+        "@maven//:org_snobotv2_snobot_sim_java_revlib",
+    ],
+)
+
+gos_java_robot(
+    name = "bunnybots",
+    data = glob(["src/main/deploy/**"]),
+    main_class = "frc.robot.Main",
+    runtime_deps = [":bunnybots_lib"],
+)
+
+gos_junit5_test(
+    name = "test",
+    srcs = glob(["src/test/java/**/*.java"]),
+    package = "frc.robot",
+    deps = [":bunnybots_lib"],
+)

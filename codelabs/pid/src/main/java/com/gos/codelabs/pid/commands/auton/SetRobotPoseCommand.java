@@ -1,8 +1,8 @@
 package com.gos.codelabs.pid.commands.auton;
 
 import com.gos.codelabs.pid.subsystems.ChassisSubsystem;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.wpilibj2.command.Command;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.command2.Command;
 
 public class SetRobotPoseCommand extends Command {
     private final int m_loopsToRun;

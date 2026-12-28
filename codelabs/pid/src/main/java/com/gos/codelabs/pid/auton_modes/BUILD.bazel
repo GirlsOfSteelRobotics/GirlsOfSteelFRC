@@ -9,7 +9,7 @@ gos_java_library(
         "//codelabs/pid/src/main/java/com/gos/codelabs/pid:Constants",
         "//codelabs/pid/src/main/java/com/gos/codelabs/pid/commands/auton",
         "//codelabs/pid/src/main/java/com/gos/codelabs/pid/subsystems",
-        "@bzlmodrio-allwpilib//libraries/java/wpilibNewCommands",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
         "@bzlmodrio-allwpilib//libraries/java/wpimath",
     ],
 )
@@ -22,7 +22,8 @@ gos_java_library(
     ),
     visibility = ["//codelabs/pid:__subpackages__"],
     deps = [
-        "@bzlmodrio-allwpilib//libraries/java/wpilibNewCommands",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
+        "@bzlmodrio-allwpilib//libraries/java/tunables",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
     ],
 )

@@ -104,6 +104,7 @@ public final class ChoreoFileVersionPatch {
         return Files.createDirectories(choreoPath.resolve(".gos_choreo_patch"));
     }
 
+    @SuppressWarnings("unchecked")
     private static void patchTrajectory(Path choreoPath, File trajFile, Path workDir)
         throws IOException, ParseException, ReflectiveOperationException {
         String fileName = trajFile.getName();

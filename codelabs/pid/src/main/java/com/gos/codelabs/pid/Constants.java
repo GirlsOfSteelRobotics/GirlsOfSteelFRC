@@ -5,17 +5,17 @@
 
 package com.gos.codelabs.pid;
 
-import edu.wpi.first.math.VecBuilder;
-import edu.wpi.first.math.kinematics.DifferentialDriveKinematics;
-import edu.wpi.first.math.numbers.N1;
-import edu.wpi.first.math.numbers.N2;
-import edu.wpi.first.math.system.LinearSystem;
-import edu.wpi.first.math.system.plant.DCMotor;
-import edu.wpi.first.math.system.plant.LinearSystemId;
-import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.simulation.DifferentialDrivetrainSim;
-import edu.wpi.first.wpilibj.simulation.ElevatorSim;
-import edu.wpi.first.wpilibj.simulation.FlywheelSim;
+import org.wpilib.math.linalg.VecBuilder;
+import org.wpilib.math.kinematics.DifferentialDriveKinematics;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N2;
+import org.wpilib.math.system.LinearSystem;
+import org.wpilib.math.system.DCMotor;
+import org.wpilib.math.system.Models;
+import org.wpilib.math.util.Units;
+import org.wpilib.simulation.DifferentialDrivetrainSim;
+import org.wpilib.simulation.ElevatorSim;
+import org.wpilib.simulation.FlywheelSim;
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
@@ -27,9 +27,9 @@ import edu.wpi.first.wpilibj.simulation.FlywheelSim;
  */
 public final class Constants {
 
-    /////////////////////////////////
+    // ==============================
     // Sensor / Actuator ports
-    /////////////////////////////////
+    // ==============================
 
     // PWM
 
@@ -70,7 +70,7 @@ public final class Constants {
         public static final double KA_VOLT_SECONDS_SQUARED_PER_RADIAN = 0.8;
 
         public static final LinearSystem<N2, N2, N2> DRIVETRAIN_PLANT =
-                LinearSystemId.identifyDrivetrainSystem(KV_VOLT_SECONDS_PER_METER, KA_VOLT_SECONDS_SQUARED_PER_METER,
+                Models.differentialDriveFromSysId(KV_VOLT_SECONDS_PER_METER, KA_VOLT_SECONDS_SQUARED_PER_METER,
                     KV_VOLT_SECONDS_PER_RADIAN, KA_VOLT_SECONDS_SQUARED_PER_RADIAN);
 
         public static final DifferentialDriveKinematics DRIVE_KINEMATICS =
@@ -102,17 +102,17 @@ public final class Constants {
 
         public static ElevatorSim createSim() {
 
-            LinearSystem<N2, N1, N2> plant = LinearSystemId.createElevatorSystem(
-                ElevatorSimConstants.ELEVATOR_GEARBOX,
-                ElevatorSimConstants.CARRIAGE_MASS,
-                ElevatorSimConstants.DRUM_RADIUS,
-                ElevatorSimConstants.ELEVATOR_GEARING
+            LinearSystem<N2, N1, N2> plant = Models.elevatorFromPhysicalConstants(
+                ELEVATOR_GEARBOX,
+                CARRIAGE_MASS,
+                DRUM_RADIUS,
+                ELEVATOR_GEARING
             );
             return new ElevatorSim(
                 plant,
-                ElevatorSimConstants.ELEVATOR_GEARBOX,
-                ElevatorSimConstants.MIN_ELEVATOR_HEIGHT,
-                ElevatorSimConstants.MAX_ELEVATOR_HEIGHT,
+                ELEVATOR_GEARBOX,
+                MIN_ELEVATOR_HEIGHT,
+                MAX_ELEVATOR_HEIGHT,
                 true,
                 0,
                 SIMULATE_SENSOR_NOISE ?  VecBuilder.fill(0.01).getData() : new double[]{}); // NOPMD
@@ -130,8 +130,8 @@ public final class Constants {
 
         public static FlywheelSim createSim() {
             LinearSystem<N1, N1, N1> plant =
-                LinearSystemId.createFlywheelSystem(FlywheelSimConstants.GEARBOX, FlywheelSimConstants.INERTIA, FlywheelSimConstants.GEARING);
-            return new FlywheelSim(plant, FlywheelSimConstants.GEARBOX,
+                Models.flywheelFromPhysicalConstants(GEARBOX, INERTIA, GEARING);
+            return new FlywheelSim(plant, GEARBOX,
                     SIMULATE_SENSOR_NOISE ? VecBuilder.fill(0.5).getData() : new double[]{}); // NOPMD
         }
 

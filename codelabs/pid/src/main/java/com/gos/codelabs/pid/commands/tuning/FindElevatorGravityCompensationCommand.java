@@ -1,7 +1,7 @@
 package com.gos.codelabs.pid.commands.tuning;
 
 import com.gos.codelabs.pid.subsystems.ElevatorSubsystem;
-import edu.wpi.first.wpilibj2.command.Command;
+import org.wpilib.command2.Command;
 
 public class FindElevatorGravityCompensationCommand extends Command {
 

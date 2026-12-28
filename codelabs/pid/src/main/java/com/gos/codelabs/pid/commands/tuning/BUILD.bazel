@@ -7,6 +7,6 @@ gos_java_library(
     deps = [
         "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/properties",
         "//codelabs/pid/src/main/java/com/gos/codelabs/pid/subsystems",
-        "@bzlmodrio-allwpilib//libraries/java/wpilibNewCommands",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
     ],
 )
