@@ -42,9 +42,13 @@ def update_bazelrio(auto_commit=True, ignore_cache=False):
         # Nightly builds are versioned "dev-v...", but bzlmodRio drops that prefix from the module version
         version = vendor_dep["version"].removeprefix("dev-")
         if vendor_dep["name"] == "SnobotSim":
-            contents = re.sub('SNOBOTSIM_VERSION = ".*"', f'SNOBOTSIM_VERSION = "{version}"', contents)
+            contents = re.sub(
+                'SNOBOTSIM_VERSION = ".*"', f'SNOBOTSIM_VERSION = "{version}"', contents
+            )
         elif vendor_dep["name"] in VENDORDEP_TO_MODULE:
-            contents = _replace_bazel_dep_version(contents, VENDORDEP_TO_MODULE[vendor_dep["name"]], version)
+            contents = _replace_bazel_dep_version(
+                contents, VENDORDEP_TO_MODULE[vendor_dep["name"]], version
+            )
 
     with open(MODULE_FILE, "w") as f:
         f.write(contents)
