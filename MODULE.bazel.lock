@@ -1,0 +1,2538 @@
+{
+  "lockFileVersion": 24,
+  "registryFileHashes": {
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/bazel_registry.json": "8a28e4aff06ee60aed2a8c281907fb8bcbf3b753c91fb5a5c57da3215d5b3497",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20210324.2/MODULE.bazel": "7cd0312e064fde87c8d1cd79ba06c876bd23630c83466e9500321be55c96ace2",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20211102.0/MODULE.bazel": "70390338f7a5106231d20620712f7cccb659cd0e9d073d1991c038eb9fc57589",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20230125.1/MODULE.bazel": "89047429cb0207707b2dface14ba7f8df85273d484c2572755be4bab7ce9c3a0",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20230802.0.bcr.1/MODULE.bazel": "1c8cec495288dccd14fdae6e3f95f772c1c91857047a098fad772034264cc8cb",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20230802.0/MODULE.bazel": "d253ae36a8bd9ee3c5955384096ccb6baf16a1b1e93e858370da0a3b94f77c16",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20230802.1/MODULE.bazel": "fa92e2eb41a04df73cdabeec37107316f7e5272650f81d6cc096418fe647b915",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20240116.1/MODULE.bazel": "37bcdb4440fbb61df6a1c296ae01b327f19e9bb521f9b8e26ec854b6f97309ed",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20240116.2/MODULE.bazel": "73939767a4686cd9a520d16af5ab440071ed75cec1a876bf2fcfaf1f71987a16",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20250127.1/MODULE.bazel": "c4a89e7ceb9bf1e25cf84a9f830ff6b817b72874088bf5141b314726e46a57c1",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20250512.1/MODULE.bazel": "d209fdb6f36ffaf61c509fcc81b19e81b411a999a934a032e10cd009a0226215",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20250814.0/MODULE.bazel": "c43c16ca2c432566cdb78913964497259903ebe8fb7d9b57b38e9f1425b427b8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/abseil-cpp/20250814.0/source.json": "b88bff599ceaf0f56c264c749b1606f8485cec3b8c38ba30f88a4df9af142861",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/apple_support/1.11.1/MODULE.bazel": "1843d7cd8a58369a444fc6000e7304425fba600ff641592161d9f15b179fb896",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/apple_support/1.15.1/MODULE.bazel": "a0556fefca0b1bb2de8567b8827518f94db6a6e7e7d632b4c48dc5f865bc7c85",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/apple_support/1.23.1/MODULE.bazel": "53763fed456a968cf919b3240427cf3a9d5481ec5466abc9d5dc51bc70087442",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/apple_support/1.23.1/source.json": "d888b44312eb0ad2c21a91d026753f330caa48a25c9b2102fae75eb2b0dcfdd2",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.1.1/MODULE.bazel": "27b8c79ef57efe08efccbd9dd6ef70d61b4798320b8d3c134fd571f78963dbcd",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.11.0/MODULE.bazel": "f9382337dd5a474c3b7d334c2f83e50b6eaedc284253334cf823044a26de03e8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.15.0/MODULE.bazel": "d38ff6e517149dc509406aca0db3ad1efdd890a85e049585b7234d04238e2a4d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.17.0/MODULE.bazel": "039de32d21b816b47bd42c778e0454217e9c9caac4a3cf8e15c7231ee3ddee4d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.18.0/MODULE.bazel": "1be0ae2557ab3a72a57aeb31b29be347bcdc5d2b1eb1e70f39e3851a7e97041a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.19.0/MODULE.bazel": "59adcdf28230d220f0067b1f435b8537dd033bfff8db21335ef9217919c7fb58",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.21.0/MODULE.bazel": "675642261665d8eea09989aa3b8afb5c37627f1be178382c320d1b46afba5e3b",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.23.0/MODULE.bazel": "fd1ac84bc4e97a5a0816b7fd7d4d4f6d837b0047cf4cbd81652d616af3a6591a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.27.0/MODULE.bazel": "621eeee06c4458a9121d1f104efb80f39d34deff4984e778359c60eaf1a8cb65",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.28.0/MODULE.bazel": "4b4200e6cbf8fa335b2c3f43e1d6ef3e240319c33d43d60cc0fbd4b87ece299d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.3.0/MODULE.bazel": "cdcafe83ec318cda34e02948e81d790aab8df7a929cec6f6969f13a489ccecd9",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.30.0/MODULE.bazel": "a14b62d05969a293b80257e72e597c2da7f717e1e69fa8b339703ed6731bec87",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.4.1/MODULE.bazel": "e45b6bb2350aff3e442ae1111c555e27eac1d915e77775f6fdc4b351b758b5d7",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.45.0/MODULE.bazel": "7daec6d87ab0703417486d4cb948af0b06f55d4d7c08cbb5978c80e79b538edf",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.45.0/source.json": "635e4536e09ff125b8972e0fa239c135fde5f18701f7d5115680560651dfb41d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_features/1.9.1/MODULE.bazel": "8f679097876a9b609ad1f60249c49d68bfab783dd9be012faf9d82547b14815a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.0.3/MODULE.bazel": "bcb0fd896384802d1ad283b4e4eb4d718eebd8cb820b0a2c3a347fb971afd9d8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.1.1/MODULE.bazel": "1add3e7d93ff2e6998f9e118022c84d163917d912f5afafb3058e3d2f1545b5e",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.2.0/MODULE.bazel": "44fe84260e454ed94ad326352a698422dbe372b21a1ac9f3eab76eb531223686",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.2.1/MODULE.bazel": "f35baf9da0efe45fa3da1696ae906eea3d615ad41e2e3def4aeb4e8bc0ef9a7a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.3.0/MODULE.bazel": "20228b92868bf5cfc41bda7afc8a8ba2a543201851de39d990ec957b513579c5",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.4.1/MODULE.bazel": "a0dcb779424be33100dcae821e9e27e4f2901d9dfd5333efe5ac6a8d7ab75e1d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.4.2/MODULE.bazel": "3bd40978e7a1fac911d5989e6b09d8f64921865a45822d8b09e815eaa726a651",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.5.0/MODULE.bazel": "32880f5e2945ce6a03d1fbd588e9198c0a959bb42297b2cfaf1685b7bc32e138",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.6.1/MODULE.bazel": "8fdee2dbaace6c252131c00e1de4b165dc65af02ea278476187765e1a617b917",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.7.0/MODULE.bazel": "0db596f4563de7938de764cc8deeabec291f55e8ec15299718b93c4423e9796d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.7.1/MODULE.bazel": "3120d80c5861aa616222ec015332e5f8d3171e062e3e804a2a0253e1be26e59b",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.8.1/MODULE.bazel": "88ade7293becda963e0e3ea33e7d54d3425127e0a326e0d17da085a5f1f03ff6",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.8.2/MODULE.bazel": "69ad6927098316848b34a9142bcc975e018ba27f08c4ff403f50c1b6e646ca67",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bazel_skylib/1.8.2/source.json": "34a3c8bcf233b835eb74be9d628899bb32999d3e0eadef1947a0a562a2b16ffb",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/buildifier_prebuilt/8.5.1.2/MODULE.bazel": "9a6e0a2e87d1e3da679e157da5192ea351d5739ca1ff51831c2b736d5b6034de",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/buildifier_prebuilt/8.5.1.3/MODULE.bazel": "033a5e73ebb940aee2cadba01b8c3d6682ea228ad64647f4c2a45f55bfe04435",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/buildifier_prebuilt/8.5.1.3/source.json": "86ae47fcfc649ec06a5523b8ef4362b2aaabc108aae8c1de77e639550d702523",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/buildozer/7.1.2/MODULE.bazel": "2e8dd40ede9c454042645fd8d8d0cd1527966aa5c919de86661e62953cd73d84",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/buildozer/7.1.2/source.json": "c9028a501d2db85793a6996205c8de120944f50a0d570438fcae0457a5f9d1f8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-allwpilib/2027.0.0-alpha-8.bcr1/MODULE.bazel": "f0e95fcfba955a5146b807dda12141c39c76445d02174bc34e23121250d3bc1d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-allwpilib/2027.0.0-alpha-8.bcr1/source.json": "3b0e062300ef80f75b083f3fa386001bcbcfff9d67efe2b429ee59d96efe1804",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-allwpilib/2027.0.0-alpha-8/MODULE.bazel": "df4d1fc33dccf7aeb4e4d1e6ad093187326a583e491a9d6bee374f8213ceb079",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-choreolib/2027.0.0-alpha-3/MODULE.bazel": "056681ef01e8a310f4e3552addb8b6e36eef9062df7cc9412642091c73c58136",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-choreolib/2027.0.0-alpha-3/source.json": "6b7013226627c4cc0d781957b631fba1bddf741a0ebde0fde3ce5006835acc0c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-opencv/2027.4.13.0-3.bcr1/MODULE.bazel": "cd7743197d4a1c4d6fdf298f516d69e5419b9dd9b66d274ad758d470c7ca2f94",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-opencv/2027.4.13.0-3/MODULE.bazel": "b94a5ee312513dbf48b572a339bfcf727dea8ca6151304b929672412f1a01ba3",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-opencv/2027.4.13.0-4/MODULE.bazel": "7809982299aeeaae70d927ffa61cee56d49e7dac1ba9065fd5e21a27a2bb75d9",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-opencv/2027.4.13.0-4/source.json": "56b16d95066d74389e683189965707c408e71db14a836f16496fe954b368569a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-pathplannerlib/2027.0.0-alpha-4.1/MODULE.bazel": "1402a3e109b078d99554e2b759ea0c62b90c19b896fce005cf7d0d5481a2a908",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-pathplannerlib/2027.0.0-alpha-4.1/source.json": "f0ea098204f49719b6da4e511d5ed802f0914f55ced1be2d34691b01cec6c3dd",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-phoenix6/26.70.0-alpha-2/MODULE.bazel": "84831bec54e06357ea412250f4a660212996c1900a5c4b25de88d4057bbebf7f",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-phoenix6/26.70.0-alpha-2/source.json": "90e5222b14948b612a053031a897538bf8e19148c1dc2c275a449b2f755b1370",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-photonlib/v2027.0.0-alpha-2-90-g36248706/MODULE.bazel": "e70425df2915bad44441e96f6ba4442163bdb37070eace5fbbed9d6eea4efc9b",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-photonlib/v2027.0.0-alpha-2-90-g36248706/source.json": "9ce8824facbc923d8c4c39875568fd7866a99e725b4517babcd312ea1cd9f317",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-revlib/2027.0.0-alpha-9/MODULE.bazel": "e75080630cfea2c554a88de98238af00986327f031485f8e2cc8d8700a54d88f",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/bzlmodrio-revlib/2027.0.0-alpha-9/source.json": "d407d60ec1cb52baba5abc4b8108ecfdf7279539243aeba1e43264954f4c937f",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/google_benchmark/1.8.2/MODULE.bazel": "a70cf1bba851000ba93b58ae2f6d76490a9feb74192e57ab8e8ff13c34ec50cb",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/googletest/1.11.0/MODULE.bazel": "3a83f095183f66345ca86aa13c58b59f9f94a2f81999c093d4eeaa2d262d12f4",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/googletest/1.14.0.bcr.1/MODULE.bazel": "22c31a561553727960057361aa33bf20fb2e98584bc4fec007906e27053f80c6",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/googletest/1.14.0/MODULE.bazel": "cfbcbf3e6eac06ef9d85900f64424708cc08687d1b527f0ef65aa7517af8118f",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/googletest/1.15.2/MODULE.bazel": "6de1edc1d26cafb0ea1a6ab3f4d4192d91a312fd2d360b63adaa213cd00b2108",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/googletest/1.17.0/MODULE.bazel": "dbec758171594a705933a29fcf69293d2468c49ec1f2ebca65c36f504d72df46",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/googletest/1.17.0/source.json": "38e4454b25fc30f15439c0378e57909ab1fd0a443158aa35aec685da727cd713",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/jsoncpp/1.9.5/MODULE.bazel": "31271aedc59e815656f5736f282bb7509a97c7ecb43e927ac1a37966e0578075",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/jsoncpp/1.9.6/MODULE.bazel": "2f8d20d3b7d54143213c4dfc3d98225c42de7d666011528dc8fe91591e2e17b0",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/jsoncpp/1.9.6/source.json": "a04756d367a2126c3541682864ecec52f92cdee80a35735a3cb249ce015ca000",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/libpfm/4.11.0/MODULE.bazel": "45061ff025b301940f1e30d2c16bea596c25b176c8b6b3087e92615adbd52902",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/nlohmann_json/3.6.1/MODULE.bazel": "6f7b417dcc794d9add9e556673ad25cb3ba835224290f4f848f8e2db1e1fca74",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/nlohmann_json/3.6.1/source.json": "f448c6e8963fdfa7eb831457df83ad63d3d6355018f6574fb017e8169deb43a9",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/0.0.10/MODULE.bazel": "8cb8efaf200bdeb2150d93e162c40f388529a25852b332cec879373771e48ed5",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/0.0.11/MODULE.bazel": "0daefc49732e227caa8bfa834d65dc52e8cc18a2faf80df25e8caea151a9413f",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/0.0.4/MODULE.bazel": "9b328e31ee156f53f3c416a64f8491f7eb731742655a47c9eec4703a71644aee",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/0.0.5/MODULE.bazel": "5733b54ea419d5eaf7997054bb55f6a1d0b5ff8aedf0176fef9eea44f3acda37",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/0.0.6/MODULE.bazel": "ad6eeef431dc52aefd2d77ed20a4b353f8ebf0f4ecdd26a807d2da5aa8cd0615",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/0.0.7/MODULE.bazel": "72fd4a0ede9ee5c021f6a8dd92b503e089f46c227ba2813ff183b71616034814",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/0.0.8/MODULE.bazel": "9f142c03e348f6d263719f5074b21ef3adf0b139ee4c5133e2aa35664da9eb2d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/0.0.9/MODULE.bazel": "4a87a60c927b56ddd67db50c89acaa62f4ce2a1d2149ccb63ffd871d5ce29ebc",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/1.0.0/MODULE.bazel": "f05feb42b48f1b3c225e4ccf351f367be0371411a803198ec34a389fb22aa580",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/platforms/1.0.0/source.json": "f4ff1fd412e0246fd38c82328eb209130ead81d62dcd5a9e40910f867f733d96",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/21.7/MODULE.bazel": "a5a29bb89544f9b97edce05642fac225a808b5b7be74038ea3640fae2f8e66a7",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/27.0/MODULE.bazel": "7873b60be88844a0a1d8f80b9d5d20cfbd8495a689b8763e76c6372998d3f64c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/27.1/MODULE.bazel": "703a7b614728bb06647f965264967a8ef1c39e09e8f167b3ca0bb1fd80449c0d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/29.0-rc2/MODULE.bazel": "6241d35983510143049943fc0d57937937122baf1b287862f9dc8590fc4c37df",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/29.0-rc3/MODULE.bazel": "33c2dfa286578573afc55a7acaea3cada4122b9631007c594bf0729f41c8de92",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/29.0/MODULE.bazel": "319dc8bf4c679ff87e71b1ccfb5a6e90a6dbc4693501d471f48662ac46d04e4e",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/29.1/MODULE.bazel": "557c3457560ff49e122ed76c0bc3397a64af9574691cb8201b4e46d4ab2ecb95",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/3.19.0/MODULE.bazel": "6b5fbb433f760a99a22b18b6850ed5784ef0e9928a72668b66e4d7ccd47db9b0",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/32.1/MODULE.bazel": "89cd2866a9cb07fee9ff74c41ceace11554f32e0d849de4e23ac55515cfada4d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/protobuf/32.1/source.json": "bd2664e90875c0cd755d1d9b7a103a4b027893ac8eafa3bba087557ffc244ad4",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/pybind11_bazel/2.11.1/MODULE.bazel": "88af1c246226d87e65be78ed49ecd1e6f5e98648558c14ce99176da041dc378e",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/pybind11_bazel/2.12.0/MODULE.bazel": "e6f4c20442eaa7c90d7190d8dc539d0ab422f95c65a57cc59562170c58ae3d34",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/pybind11_bazel/2.12.0/source.json": "6900fdc8a9e95866b8c0d4ad4aba4d4236317b5c1cd04c502df3f0d33afed680",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/re2/2023-09-01/MODULE.bazel": "cb3d511531b16cfc78a225a9e2136007a48cf8a677e4264baeab57fe78a80206",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/re2/2024-07-02.bcr.1/MODULE.bazel": "b4963dda9b31080be1905ef085ecd7dd6cd47c05c79b9cdf83ade83ab2ab271a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/re2/2024-07-02.bcr.1/source.json": "2ff292be6ef3340325ce8a045ecc326e92cbfab47c7cbab4bd85d28971b97ac4",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/re2/2024-07-02/MODULE.bazel": "0eadc4395959969297cbcf31a249ff457f2f1d456228c67719480205aa306daa",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_android/0.1.1/MODULE.bazel": "48809ab0091b07ad0182defb787c4c5328bd3a278938415c00a7b69b50c4d3a8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_android/0.1.1/source.json": "e6986b41626ee10bdc864937ffb6d6bf275bb5b9c65120e6137d56e6331f089e",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_apple/3.16.0/MODULE.bazel": "0d1caf0b8375942ce98ea944be754a18874041e4e0459401d925577624d3a54a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_apple/3.16.0/source.json": "d8b5fe461272018cc07cfafce11fe369c7525330804c37eec5a82f84cd475366",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_bazelrio/0.0.14/MODULE.bazel": "e4004326cab72e5b27b697a01b03139276ac04c6e7c177ddb9424afc8709e51b",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_bazelrio/0.0.14/source.json": "7da669bc69d497942a9ac21b8f76c05f4a91b4212e3a697a1e27d9358576e995",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_bzlmodrio_toolchains/2025-1.bcr7/MODULE.bazel": "f7dfc784f9a1f6a54afab293494609ecb74afc185a33f6d7f89730029831f3c8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.1/MODULE.bazel": "cb2aa0747f84c6c3a78dad4e2049c154f08ab9d166b1273835a8174940365647",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.10/MODULE.bazel": "ec1705118f7eaedd6e118508d3d26deba2a4e76476ada7e0e3965211be012002",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.13/MODULE.bazel": "0e8529ed7b323dad0775ff924d2ae5af7640b23553dfcd4d34344c7e7a867191",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.14/MODULE.bazel": "5e343a3aac88b8d7af3b1b6d2093b55c347b8eefc2e7d1442f7a02dc8fea48ac",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.15/MODULE.bazel": "6704c35f7b4a72502ee81f61bf88706b54f06b3cbe5558ac17e2e14666cd5dcc",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.16/MODULE.bazel": "7661303b8fc1b4d7f532e54e9d6565771fea666fbdf839e0a86affcd02defe87",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.17/MODULE.bazel": "2ae1d8f4238ec67d7185d8861cb0a2cdf4bc608697c331b95bf990e69b62e64a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.2/MODULE.bazel": "6915987c90970493ab97393024c156ea8fb9f3bea953b2f3ec05c34f19b5695c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.6/MODULE.bazel": "abf360251023dfe3efcef65ab9d56beefa8394d4176dd29529750e1c57eaa33f",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.8/MODULE.bazel": "964c85c82cfeb6f3855e6a07054fdb159aced38e99a5eecf7bce9d53990afa3e",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.0.9/MODULE.bazel": "836e76439f354b89afe6a911a7adf59a6b2518fafb174483ad78a2a2fde7b1c5",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.1.1/MODULE.bazel": "2f0222a6f229f0bf44cd711dc13c858dad98c62d52bd51d8fc3a764a83125513",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.1.5/MODULE.bazel": "88dfc9361e8b5ae1008ac38f7cdfd45ad738e4fa676a3ad67d19204f045a1fd8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.2.0/MODULE.bazel": "b5c17f90458caae90d2ccd114c81970062946f49f355610ed89bebf954f5783c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.2.13/MODULE.bazel": "eecdd666eda6be16a8d9dc15e44b5c75133405e820f620a234acc4b1fdc5aa37",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.2.13/source.json": "f872e892c5265c5532e526857532f4868708f88d64e5ebe517ea72e09da61bdb",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_cc/0.2.8/MODULE.bazel": "f1df20f0bf22c28192a794f29b501ee2018fa37a3862a1a2132ae2940a23a642",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_foreign_cc/0.9.0/MODULE.bazel": "c9e8c682bf75b0e7c704166d79b599f93b72cfca5ad7477df596947891feeef6",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_fuzzing/0.5.2/MODULE.bazel": "40c97d1144356f52905566c55811f13b299453a14ac7769dfba2ac38192337a8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/4.0.0/MODULE.bazel": "5a78a7ae82cd1a33cef56dc578c7d2a46ed0dca12643ee45edbb8417899e6f74",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/5.3.5/MODULE.bazel": "a4ec4f2db570171e3e5eb753276ee4b389bae16b96207e9d3230895c99644b86",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/6.0.0/MODULE.bazel": "8a43b7df601a7ec1af61d79345c17b31ea1fedc6711fd4abfd013ea612978e39",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/6.4.0/MODULE.bazel": "e986a9fe25aeaa84ac17ca093ef13a4637f6107375f64667a15999f77db6c8f6",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/6.5.2/MODULE.bazel": "1d440d262d0e08453fa0c4d8f699ba81609ed0e9a9a0f02cd10b3e7942e61e31",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/7.10.0/MODULE.bazel": "530c3beb3067e870561739f1144329a21c851ff771cd752a49e06e3dc9c2e71a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/7.12.2/MODULE.bazel": "579c505165ee757a4280ef83cda0150eea193eed3bef50b1004ba88b99da6de6",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/7.2.0/MODULE.bazel": "06c0334c9be61e6cef2c8c84a7800cef502063269a5af25ceb100b192453d4ab",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/7.3.2/MODULE.bazel": "50dece891cfdf1741ea230d001aa9c14398062f2b7c066470accace78e412bc2",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/7.6.1/MODULE.bazel": "2f14b7e8a1aa2f67ae92bc69d1ec0fa8d9f827c4e17ff5e5f02e91caa3b2d0fe",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/8.11.0/MODULE.bazel": "c3d280bc5ff1038dcb3bacb95d3f6b83da8dd27bba57820ec89ea4085da767ad",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/8.14.0/MODULE.bazel": "717717ed40cc69994596a45aec6ea78135ea434b8402fb91b009b9151dd65615",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/8.16.1/MODULE.bazel": "0f20b1cecaa8e52f60a8f071e59a20b4e3b9a67f6c56c802ea256f6face692d3",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/8.16.1/source.json": "072f8d11264edc499621be2dc9ea01d6395db5aa6f8799c034ae01a3e857f2e4",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/8.3.2/MODULE.bazel": "7336d5511ad5af0b8615fdc7477535a2e4e723a357b6713af439fe8cf0195017",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/8.5.1/MODULE.bazel": "d8a9e38cc5228881f7055a6079f6f7821a073df3744d441978e7a43e20226939",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_java/8.6.1/MODULE.bazel": "f4808e2ab5b0197f094cabce9f4b006a27766beb6a9975931da07099560ca9c2",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/4.4.2/MODULE.bazel": "a56b85e418c83eb1839819f0b515c431010160383306d13ec21959ac412d2fe7",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/5.1/MODULE.bazel": "33f6f999e03183f7d088c9be518a63467dfd0be94a11d0055fe2d210f89aa909",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/5.2/MODULE.bazel": "d9351ba35217ad0de03816ef3ed63f89d411349353077348a45348b096615036",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/5.3/MODULE.bazel": "bf93870767689637164657731849fb887ad086739bd5d360d90007a581d5527d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/6.1/MODULE.bazel": "75b5fec090dbd46cf9b7d8ea08cf84a0472d92ba3585b476f44c326eda8059c4",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/6.3/MODULE.bazel": "c998e060b85f71e00de5ec552019347c8bca255062c990ac02d051bb80a38df0",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/6.7/MODULE.bazel": "e717beabc4d091ecb2c803c2d341b88590e9116b8bf7947915eeb33aab4f96dd",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/6.8/MODULE.bazel": "b5afe861e867e4c8e5b88e401cb7955bd35924258f97b1862cc966cbcf4f1a62",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_jvm_external/6.8/source.json": "c85e553d5ac17f7825cd85b9cceb500c64f9e44f0e93c7887469e430c4ae9eff",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_kotlin/1.9.0/MODULE.bazel": "ef85697305025e5a61f395d4eaede272a5393cee479ace6686dba707de804d59",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_kotlin/1.9.6/MODULE.bazel": "d269a01a18ee74d0335450b10f62c9ed81f2321d7958a2934e44272fe82dcef3",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_kotlin/1.9.6/source.json": "2faa4794364282db7c06600b7e5e34867a564ae91bda7cae7c29c64e9466b7d5",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_license/0.0.3/MODULE.bazel": "627e9ab0247f7d1e05736b59dbb1b6871373de5ad31c3011880b4133cafd4bd0",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_license/0.0.7/MODULE.bazel": "088fbeb0b6a419005b89cf93fe62d9517c0a2b8bb56af3244af65ecfe37e7d5d",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_license/1.0.0/MODULE.bazel": "a7fda60eefdf3d8c827262ba499957e4df06f659330bbe6cdbdb975b768bb65c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_license/1.0.0/source.json": "a52c89e54cc311196e478f8382df91c15f7a2bfdf4c6cd0e2675cc2ff0b56efb",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_pkg/0.7.0/MODULE.bazel": "df99f03fc7934a4737122518bb87e667e62d780b610910f0447665a7e2be62dc",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_pkg/1.0.1/MODULE.bazel": "5b1df97dbc29623bccdf2b0dcd0f5cb08e2f2c9050aab1092fd39a41e82686ff",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_pkg/1.0.1/source.json": "bd82e5d7b9ce2d31e380dd9f50c111d678c3bdaca190cb76b0e1c71b05e1ba8a",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_pmd/7.2.0.bcr1/MODULE.bazel": "b618c3a9e9dc8e883f0e1c4c057932f9db7b9c56135f5f00cc4a282f901da387",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_pmd/7.2.0.bcr1/source.json": "609a0697720e0b95c09b98ebe44fbf9a91825ef757ef4905f2163548d4cef077",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_proto/4.0.0/MODULE.bazel": "a7a7b6ce9bee418c1a760b3d84f83a299ad6952f9903c67f19e4edd964894e06",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_proto/5.3.0-21.7/MODULE.bazel": "e8dff86b0971688790ae75528fe1813f71809b5afd57facb44dad9e8eca631b7",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_proto/6.0.0-rc1/MODULE.bazel": "1e5b502e2e1a9e825eef74476a5a1ee524a92297085015a052510b09a1a09483",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_proto/6.0.2/MODULE.bazel": "ce916b775a62b90b61888052a416ccdda405212b6aaeb39522f7dc53431a5e73",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_proto/7.0.2/MODULE.bazel": "bf81793bd6d2ad89a37a40693e56c61b0ee30f7a7fdbaf3eabbf5f39de47dea2",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_proto/7.1.0/MODULE.bazel": "002d62d9108f75bb807cd56245d45648f38275cb3a99dcd45dfb864c5d74cb96",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_proto/7.1.0/source.json": "39f89066c12c24097854e8f57ab8558929f9c8d474d34b2c00ac04630ad8940e",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/0.10.2/MODULE.bazel": "cc82bc96f2997baa545ab3ce73f196d040ffb8756fd2d66125a530031cd90e5f",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/0.23.1/MODULE.bazel": "49ffccf0511cb8414de28321f5fcf2a31312b47c40cc21577144b7447f2bf300",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/0.25.0/MODULE.bazel": "72f1506841c920a1afec76975b35312410eea3aa7b63267436bfb1dd91d2d382",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/0.28.0/MODULE.bazel": "cba2573d870babc976664a912539b320cbaa7114cd3e8f053c720171cde331ed",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/0.31.0/MODULE.bazel": "93a43dc47ee570e6ec9f5779b2e64c1476a6ce921c48cc9a1678a91dd5f8fd58",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/0.33.2/MODULE.bazel": "3e036c4ad8d804a4dad897d333d8dce200d943df4827cb849840055be8d2e937",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/0.4.0/MODULE.bazel": "9208ee05fd48bf09ac60ed269791cf17fb343db56c8226a720fbb1cdf467166c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/0.40.0/MODULE.bazel": "9d1a3cd88ed7d8e39583d9ffe56ae8a244f67783ae89b60caafc9f5cf318ada7",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/1.4.1/MODULE.bazel": "8991ad45bdc25018301d6b7e1d3626afc3c8af8aaf4bc04f23d0b99c938b73a6",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/1.7.0/MODULE.bazel": "d01f995ecd137abf30238ad9ce97f8fc3ac57289c8b24bd0bf53324d937a14f8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_python/1.7.0/source.json": "028a084b65dcf8f4dc4f82f8778dbe65df133f234b316828a82e060d81bdce32",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_shell/0.2.0/MODULE.bazel": "fda8a652ab3c7d8fee214de05e7a9916d8b28082234e8d2c0094505c5268ed3c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_shell/0.3.0/MODULE.bazel": "de4402cd12f4cc8fda2354fce179fdb068c0b9ca1ec2d2b17b3e21b24c1a937b",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_shell/0.4.0/MODULE.bazel": "0f8f11bb3cd11755f0b48c1de0bbcf62b4b34421023aa41a2fc74ef68d9584f0",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_shell/0.6.1/MODULE.bazel": "72e76b0eea4e81611ef5452aa82b3da34caca0c8b7b5c0c9584338aa93bae26b",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_shell/0.6.1/source.json": "20ec05cd5e592055e214b2da8ccb283c7f2a421ea0dc2acbf1aa792e11c03d0c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_swift/1.16.0/MODULE.bazel": "4a09f199545a60d09895e8281362b1ff3bb08bbde69c6fc87aff5b92fcc916ca",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_swift/2.1.1/MODULE.bazel": "494900a80f944fc7aa61500c2073d9729dff0b764f0e89b824eb746959bc1046",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/rules_swift/2.1.1/source.json": "40fc69dfaac64deddbb75bd99cdac55f4427d9ca0afbe408576a65428427a186",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/stardoc/0.5.1/MODULE.bazel": "1a05d92974d0c122f5ccf09291442580317cdd859f07a8655f1db9a60374f9f8",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/stardoc/0.5.3/MODULE.bazel": "c7f6948dae6999bf0db32c1858ae345f112cacf98f174c7a8bb707e41b974f1c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/stardoc/0.5.6/MODULE.bazel": "c43dabc564990eeab55e25ed61c07a1aadafe9ece96a4efabb3f8bf9063b71ef",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/stardoc/0.7.0/MODULE.bazel": "05e3d6d30c099b6770e97da986c53bd31844d7f13d41412480ea265ac9e8079c",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/stardoc/0.7.1/MODULE.bazel": "3548faea4ee5dda5580f9af150e79d0f6aea934fc60c1cc50f4efdd9420759e7",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/stardoc/0.7.2/MODULE.bazel": "fc152419aa2ea0f51c29583fab1e8c99ddefd5b3778421845606ee628629e0e5",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/stardoc/0.7.2/source.json": "58b029e5e901d6802967754adf0a9056747e8176f017cfe3607c0851f4d42216",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/swift_argument_parser/1.3.1.1/MODULE.bazel": "5e463fbfba7b1701d957555ed45097d7f984211330106ccd1352c6e0af0dcf91",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/swift_argument_parser/1.3.1.1/source.json": "32bd87e5f4d7acc57c5b2ff7c325ae3061d5e242c0c4c214ae87e0f1c13e54cb",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/upb/0.0.0-20220923-a547704/MODULE.bazel": "7298990c00040a0e2f121f6c32544bab27d4452f80d9ce51349b1a28f3005c43",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/wpilib_toolchains/2027-1.bcr1/MODULE.bazel": "70be8844968189c39461b5ed38588a529b338ad6893d3cdf79de918463c70ac0",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/wpilib_toolchains/2027-1.bcr1/source.json": "08f323e5ca9a755808c367acf23450505e09f2c62ba5eac3f439362082b48de4",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/wpilib_toolchains/2027-1/MODULE.bazel": "5ae040df0043b3915c50383e6e1db1327d3bbfadb55e28dc7301a235f9affab2",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/zlib/1.2.11/MODULE.bazel": "07b389abc85fdbca459b69e2ec656ae5622873af3f845e1c9d80fe179f3effa0",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/zlib/1.3.1.bcr.5/MODULE.bazel": "eec517b5bbe5492629466e11dae908d043364302283de25581e3eb944326c4ca",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/zlib/1.3.1.bcr.5/source.json": "22bc55c47af97246cfc093d0acf683a7869377de362b5d1c552c2c2e16b7a806",
+    "https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/modules/zlib/1.3.1/MODULE.bazel": "751c9940dcfe869f5f7274e1295422a34623555916eb98c174c1e945594bf198"
+  },
+  "selectedYankedVersions": {},
+  "moduleExtensions": {
+    "@@bzlmodrio-choreolib+//:maven_cpp_deps.bzl%deps": {
+      "general": {
+        "bzlTransitiveDigest": "BkUWw+Rz6SvPuYhVIXVom9FUHVxrjXXP0D66UXVNHfg=",
+        "usagesDigest": "2b3sS1cgOELfGBBajUZl2ZJsM2N/+uLAc5y2L4yYb28=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "bazelrio_choreo_choreolib-cpp_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-headers.zip",
+              "sha256": "d4423c48f947b9a4a2b282768e4a64606b0d8d457dd589b88a3c30edf9b95995",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_choreo_choreolib-cpp_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-windowsx86-64.zip",
+              "sha256": "82dfe067156a97d2c11d3ed506ef4aaab302f8f45b8e5f2707795941477b211a",
+              "build_file": "@@bzlmodrio-choreolib+//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_choreo_choreolib-cpp_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-linuxx86-64.zip",
+              "sha256": "3e0635b5112a7c66b1e9b02f2ea98c42d9f5dbbce0aa0c5e30d6575fdeec29bc",
+              "build_file": "@@bzlmodrio-choreolib+//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_choreo_choreolib-cpp_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-osxuniversal.zip",
+              "sha256": "9686823d78669389b336d040f895a652a6e090456194b314514bf1ee033c7475",
+              "build_file": "@@bzlmodrio-choreolib+//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libChoreoLib.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libdrivers.dylib @rpath/libdrivers.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libfields.dylib @rpath/libfields.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libChoreoLib.dylib"
+              ]
+            }
+          },
+          "bazelrio_choreo_choreolib-cpp_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-linuxarm64.zip",
+              "sha256": "a3c0d20a7619e8ed2f0e3ae1e2dcfcb4c0dfd903d3929eb2912a5936b4652619",
+              "build_file": "@@bzlmodrio-choreolib+//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_choreo_choreolib-cpp_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-linuxsystemcore.zip",
+              "sha256": "799c82a8e9f4cda453e323a718100b59a6ca687ca836bfbc845af1c85ef7d56f",
+              "build_file": "@@bzlmodrio-choreolib+//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_choreo_linux-x86_64-standalone": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-Linux-x86_64-standalone.zip",
+              "sha256": "de8fc9a7554823ae4825215c53d187aa4f52122c045b9a579181cc9e000a9d9b",
+              "build_file_content": "exports_files([\"choreo\", \"choreo-cli\", ])"
+            }
+          },
+          "bazelrio_choreo_macos-aarch64-standalone": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-macOS-aarch64-standalone.zip",
+              "sha256": "de571a99f9bbf740c38bdc4dc247bd51a7aac06b1f7073932ed89035184f3b5e",
+              "build_file_content": "exports_files([\"choreo\", \"choreo-cli\", ])"
+            }
+          },
+          "bazelrio_choreo_macos-x86_64-standalone": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-macOS-x86_64-standalone.zip",
+              "sha256": "b7c8be1a766b495fdb69981a17ad8be07f620dd9ccb6b621a50a01d56c6ff5f6",
+              "build_file_content": "exports_files([\"choreo\", \"choreo-cli\", ])"
+            }
+          },
+          "bazelrio_choreo_windows-aarch64-standalone": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-Windows-aarch64-standalone.zip",
+              "sha256": "27c316b5468978b13aa8313e4c8e34f2273d117a024823e42167687d13966d74",
+              "build_file_content": "exports_files([\"choreo.exe\", \"choreo-cli.exe\", ])"
+            }
+          },
+          "bazelrio_choreo_windows-x86_64-standalone": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-Windows-x86_64-standalone.zip",
+              "sha256": "ec62d9488ea6c45f861fefd01df7eb24b92d242d6cea5080bd2ecc43bcd7c0ce",
+              "build_file_content": "exports_files([\"choreo.exe\", \"choreo-cli.exe\", ])"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-choreolib+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-choreolib+//:maven_java_deps.bzl%setup_bzlmodrio_choreolib_java_dependencies": {
+      "general": {
+        "bzlTransitiveDigest": "S3L/0E58ZlYfroZF8EubacbTZibY7POjBRJCYZwsqpQ=",
+        "usagesDigest": "kC5cQCP5hC6oGkify4aGxapdKLwg/wVMtfLk9M72WwM=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "choreo_choreolib_java": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:jvm.bzl%jvm_import_external",
+            "attributes": {
+              "generated_rule_name": "choreo_choreolib_java",
+              "artifact_urls": [
+                "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-java/2027.0.0-alpha-3/ChoreoLib-java-2027.0.0-alpha-3.jar"
+              ],
+              "srcjar_urls": [],
+              "canonical_id": "choreo:ChoreoLib-java:2027.0.0-alpha-3",
+              "rule_name": "java_import",
+              "tags": [
+                "maven_coordinates=choreo:ChoreoLib-java:2027.0.0-alpha-3"
+              ],
+              "artifact_sha256": "e30e2deb215cb6847d1a24de64bf796f99b9e7d1327630194d7daacbd5d9c076"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-choreolib+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-pathplannerlib+//:maven_cpp_deps.bzl%deps": {
+      "general": {
+        "bzlTransitiveDigest": "i8eEoOWpkTnnxx0wEhvGz3xlgabaMVzCQLat53d1mNE=",
+        "usagesDigest": "PE4i3XoWK4TRPiYDveKa7DTeVsDCC1zS+u/C53qGQCQ=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "bazelrio_com_pathplanner_lib_pathplannerlib-cpp_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://3015rangerrobotics.github.io/pathplannerlib/repo/com/pathplanner/lib/PathplannerLib-cpp/2027.0.0-alpha-4.1/PathplannerLib-cpp-2027.0.0-alpha-4.1-headers.zip",
+              "sha256": "32aa32c792b6dfb5dd8c9243ea95ddf406fd26accf0bbde06cb7e484e1b5e601",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_pathplanner_lib_pathplannerlib-cpp_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://3015rangerrobotics.github.io/pathplannerlib/repo/com/pathplanner/lib/PathplannerLib-cpp/2027.0.0-alpha-4.1/PathplannerLib-cpp-2027.0.0-alpha-4.1-windowsx86-64.zip",
+              "sha256": "672db1bdcdf3fd280d5b3b89fb2cf701a42cb7851a4d6051c4dd105840b69bd6",
+              "build_file": "@@bzlmodrio-pathplannerlib+//private/cpp/PathplannerLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_pathplanner_lib_pathplannerlib-cpp_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://3015rangerrobotics.github.io/pathplannerlib/repo/com/pathplanner/lib/PathplannerLib-cpp/2027.0.0-alpha-4.1/PathplannerLib-cpp-2027.0.0-alpha-4.1-linuxx86-64.zip",
+              "sha256": "a4e913c1c6f339570915f02792c23e9dc92c46cf937ae4f6ebb276a0b54890f8",
+              "build_file": "@@bzlmodrio-pathplannerlib+//private/cpp/PathplannerLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_pathplanner_lib_pathplannerlib-cpp_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://3015rangerrobotics.github.io/pathplannerlib/repo/com/pathplanner/lib/PathplannerLib-cpp/2027.0.0-alpha-4.1/PathplannerLib-cpp-2027.0.0-alpha-4.1-osxuniversal.zip",
+              "sha256": "20d3bad8e1ffb10d862e34c4d40e2f9e0df5000e61839b004026c781fcaec03d",
+              "build_file": "@@bzlmodrio-pathplannerlib+//private/cpp/PathplannerLib-cpp:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libPathplannerLib.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libcameraserver.dylib @rpath/libcameraserver.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libcommandsv2.dylib @rpath/libcommandsv2.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libPathplannerLib.dylib",
+                "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libPathplannerLib.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_pathplanner_lib_pathplannerlib-cpp_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://3015rangerrobotics.github.io/pathplannerlib/repo/com/pathplanner/lib/PathplannerLib-cpp/2027.0.0-alpha-4.1/PathplannerLib-cpp-2027.0.0-alpha-4.1-linuxsystemcore.zip",
+              "sha256": "c79f55c5189eca3c00bc264d1d56c3097ba9c707c3452ee94276d8ec41ac54f0",
+              "build_file": "@@bzlmodrio-pathplannerlib+//private/cpp/PathplannerLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_pathplanner_lib_pathplannerlib-cpp_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://3015rangerrobotics.github.io/pathplannerlib/repo/com/pathplanner/lib/PathplannerLib-cpp/2027.0.0-alpha-4.1/PathplannerLib-cpp-2027.0.0-alpha-4.1-linuxarm64.zip",
+              "sha256": "6ee5420eb1fb844e63f166014706842f0fc4cc595863a6f7efb0bb6db32634de",
+              "build_file": "@@bzlmodrio-pathplannerlib+//private/cpp/PathplannerLib-cpp:shared.BUILD.bazel"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-pathplannerlib+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-pathplannerlib+//:maven_java_deps.bzl%setup_bzlmodrio_pathplannerlib_java_dependencies": {
+      "general": {
+        "bzlTransitiveDigest": "tzZTD1NSd2oDbu0brDjc1BbFXQAFtrhzXoq9crf/+78=",
+        "usagesDigest": "Yaah4yWoTiFVw3zgWfcFdp1VJX0p945wPhjpKJEHPjU=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "com_pathplanner_lib_pathplannerlib_java": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:jvm.bzl%jvm_import_external",
+            "attributes": {
+              "generated_rule_name": "com_pathplanner_lib_pathplannerlib_java",
+              "artifact_urls": [
+                "https://3015rangerrobotics.github.io/pathplannerlib/repo/com/pathplanner/lib/PathplannerLib-java/2027.0.0-alpha-4.1/PathplannerLib-java-2027.0.0-alpha-4.1.jar"
+              ],
+              "srcjar_urls": [],
+              "canonical_id": "com.pathplanner.lib:PathplannerLib-java:2027.0.0-alpha-4.1",
+              "rule_name": "java_import",
+              "tags": [
+                "maven_coordinates=com.pathplanner.lib:PathplannerLib-java:2027.0.0-alpha-4.1"
+              ],
+              "artifact_sha256": "cd75fc9a0d8a963eb98f5f18a2bd0ed1aee5ddcfa5efad2755fed9670441af16"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-pathplannerlib+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-phoenix6+//:maven_cpp_deps.bzl%deps": {
+      "general": {
+        "bzlTransitiveDigest": "7NzDNUMSg6C0lWuV01ideq4iQGz/EryzHc1VBb/lEBQ=",
+        "usagesDigest": "vT2WSDPrj2w1H05jpyYriBGCs2Eo7wLdweMGE6sZx80=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "bazelrio_com_ctre_phoenix6_sim_simpigeonimu_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simPigeonIMU/26.70.0-alpha-2/simPigeonIMU-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpigeonimu_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simPigeonIMU/26.70.0-alpha-2/simPigeonIMU-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "eeed1d075a64c2ae9ec2fa5febd74386d40952f9f393ddb6c3db6907e9f7ed54",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simPigeonIMU:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpigeonimu_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simPigeonIMU/26.70.0-alpha-2/simPigeonIMU-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "660742ef45c55fbd837d4b9b8729f183000fcda1f98687c41ccb1b8ab1aa4b07",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simPigeonIMU:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpigeonimu_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simPigeonIMU/26.70.0-alpha-2/simPigeonIMU-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "5dc4ce5489d68fc4a994b4579f1fde0de80b856e0bc50a2c21ec378c45a28c22",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simPigeonIMU:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpigeonimu_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simPigeonIMU/26.70.0-alpha-2/simPigeonIMU-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "92404d16bc48da976a0d86e960ab45b1bd7c4b60b119ac04b0ab91ced4d3dd93",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simPigeonIMU:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimPigeonIMU.dylib osx/universal/shared/libCTRE_SimPigeonIMU.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocancoder_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANcoder/26.70.0-alpha-2/simProCANcoder-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocancoder_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANcoder/26.70.0-alpha-2/simProCANcoder-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "68f0863c765d081c23e037b9e0a0625326f2eebdbbd3a47199fab359ea61111e",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANcoder:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocancoder_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANcoder/26.70.0-alpha-2/simProCANcoder-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "33e9542fbb05e29793bb98ab1262e46a7318d730cfe5b67c24d9f4bf841e9d83",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANcoder:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocancoder_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANcoder/26.70.0-alpha-2/simProCANcoder-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "3c4c09e32cb59cdec27295483b2b8d330359996f08bab06b4e3a9c199b64a077",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANcoder:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocancoder_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANcoder/26.70.0-alpha-2/simProCANcoder-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "e48757b8e24ffce14254bbaba0701450c71f83bcd163c954e580a4d19cdf17a4",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANcoder:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimProCANcoder.dylib osx/universal/shared/libCTRE_SimProCANcoder.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandi_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdi/26.70.0-alpha-2/simProCANdi-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandi_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdi/26.70.0-alpha-2/simProCANdi-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "409e9b3ad1e03bbe5c070626d0ccd10c5ad1507f3bd2988aef789997b9f7093f",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANdi:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandi_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdi/26.70.0-alpha-2/simProCANdi-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "c02fe69b797ae068fee9066314a13ed07a360f6cb3602b6cf79e3e4d0a5d9765",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANdi:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandi_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdi/26.70.0-alpha-2/simProCANdi-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "5094b363e882141485bd835cf9ffb53aeaa2fd2cb0f9e0a8df381d521e96d2f5",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANdi:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandi_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdi/26.70.0-alpha-2/simProCANdi-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "8bd22d89027e59e79174d554d7416379ae00d1c15f91ab22b47fbacfdf340393",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANdi:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimProCANdi.dylib osx/universal/shared/libCTRE_SimProCANdi.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandle_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdle/26.70.0-alpha-2/simProCANdle-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandle_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdle/26.70.0-alpha-2/simProCANdle-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "dbbdf9637603b3812d85350532332a5eb0e409d84faa910dfa6b70da1a5f49aa",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANdle:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandle_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdle/26.70.0-alpha-2/simProCANdle-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "ebc64f0519526b950253e386506eb692afcef7fe4608f3c0c5832c14c957a86f",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANdle:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandle_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdle/26.70.0-alpha-2/simProCANdle-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "a16017d0d926ac67c50408d58febd281f2062160bdb4d774a1849d739fb2b8e2",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANdle:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocandle_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANdle/26.70.0-alpha-2/simProCANdle-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "144371bea107802c5d2d9ec26d889cb2cc1b2435324bdda6a1f95e54366aebf3",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANdle:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimProCANdle.dylib osx/universal/shared/libCTRE_SimProCANdle.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocanrange_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANrange/26.70.0-alpha-2/simProCANrange-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocanrange_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANrange/26.70.0-alpha-2/simProCANrange-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "9d7a5ea6a3abb22b1ce52085e22884bfeeef63a29d00756cf6e0c74a807fd1cf",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANrange:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocanrange_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANrange/26.70.0-alpha-2/simProCANrange-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "83561486ac9ff2f038f4b9923b16af09e9553a85adddad869e9bd3b3335810a0",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANrange:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocanrange_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANrange/26.70.0-alpha-2/simProCANrange-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "cf86d1dbcf9f5c46f87f290e0705afd59f3ce13b6efddd5215a482b978b9aa31",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANrange:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprocanrange_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProCANrange/26.70.0-alpha-2/simProCANrange-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "c4b21c29101775ec2d66826adebbfa76a42411798b2cc92e52669022d8cdc61c",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProCANrange:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimProCANrange.dylib osx/universal/shared/libCTRE_SimProCANrange.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpropigeon2_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProPigeon2/26.70.0-alpha-2/simProPigeon2-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpropigeon2_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProPigeon2/26.70.0-alpha-2/simProPigeon2-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "9b84059383bb7b0b94d49c487f391b3788a26a62353fde6c266de275d8e2a868",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProPigeon2:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpropigeon2_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProPigeon2/26.70.0-alpha-2/simProPigeon2-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "faa009a2054c9aab5545c2e186d0e7fbee0bc226af5d8d12db730ffa07b52d87",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProPigeon2:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpropigeon2_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProPigeon2/26.70.0-alpha-2/simProPigeon2-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "53100dbced0f6fa7b066bf8329ed1166fe1697bc97a2b4c19d57d23e0a8dd343",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProPigeon2:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simpropigeon2_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProPigeon2/26.70.0-alpha-2/simProPigeon2-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "975169e71410e626e5ac22d29f2c8b69b7d5920df74bcb0ea03970b33b186047",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProPigeon2:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimProPigeon2.dylib osx/universal/shared/libCTRE_SimProPigeon2.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfx_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFX/26.70.0-alpha-2/simProTalonFX-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfx_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFX/26.70.0-alpha-2/simProTalonFX-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "d21a6fb39952674dfd17f1f723edbb8578d9fe9f15246f70fc09f146ffb1904e",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProTalonFX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfx_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFX/26.70.0-alpha-2/simProTalonFX-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "a8afe92d56b1dd01c17fef7cdde34c38d3e20dc056d204f05dc205e9bcda1c08",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProTalonFX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfx_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFX/26.70.0-alpha-2/simProTalonFX-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "edbdaacb2d7c2332290ea3961c9e1829b99b12558c866db7058f7ca6578b197a",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProTalonFX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfx_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFX/26.70.0-alpha-2/simProTalonFX-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "664408695c0cfc131b543e65db852c2878dc2f59df320077f20949e648621897",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProTalonFX:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimProTalonFX.dylib osx/universal/shared/libCTRE_SimProTalonFX.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfxs_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFXS/26.70.0-alpha-2/simProTalonFXS-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfxs_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFXS/26.70.0-alpha-2/simProTalonFXS-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "6354d258d7f95bb7f1869bd9e9f7b2823dfbcbe79e583e54a754bf218f1308ea",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProTalonFXS:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfxs_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFXS/26.70.0-alpha-2/simProTalonFXS-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "9733c27d50529deeaaf3fedd88c64f8d706b0664b3177a629c78f64f5fce7f6c",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProTalonFXS:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfxs_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFXS/26.70.0-alpha-2/simProTalonFXS-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "ad5bfb089b2282ef45cc81e9c2485607e6576ececa57e2892830050eecfa6b7c",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProTalonFXS:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simprotalonfxs_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simProTalonFXS/26.70.0-alpha-2/simProTalonFXS-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "76d26e40e946e6cb20973415c4ff7782029179083294089421da869897f92a29",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simProTalonFXS:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimProTalonFXS.dylib osx/universal/shared/libCTRE_SimProTalonFXS.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simtalonsrx_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simTalonSRX/26.70.0-alpha-2/simTalonSRX-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simtalonsrx_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simTalonSRX/26.70.0-alpha-2/simTalonSRX-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "92798891f308a3656221783cb93f2263607e074ce6955a43524574123742afa8",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simTalonSRX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simtalonsrx_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simTalonSRX/26.70.0-alpha-2/simTalonSRX-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "bd989c3d75ef62cc7fc290951763b79a59b5366883e9cb54b83a37015d67774d",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simTalonSRX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simtalonsrx_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simTalonSRX/26.70.0-alpha-2/simTalonSRX-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "189e1965439918ff2cf790b2f2ab5cf94aad7ff1695fc5d05693f20b6fb72c17",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simTalonSRX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simtalonsrx_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simTalonSRX/26.70.0-alpha-2/simTalonSRX-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "d0ebb8c10810b030fc1ee276b562d27851f61c775216774da9a4bd2e11bd2006",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simTalonSRX:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimTalonSRX.dylib osx/universal/shared/libCTRE_SimTalonSRX.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simvictorspx_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simVictorSPX/26.70.0-alpha-2/simVictorSPX-26.70.0-alpha-2-headers.zip",
+              "sha256": "5e1a41004316e8baa098ce040e746a51c1aa67df20aa3a46ac6c1131acad7bc6",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simvictorspx_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simVictorSPX/26.70.0-alpha-2/simVictorSPX-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "4bd24974e761cb8171229d1eb53c3d4c0d7c16f7f21caddd4a750629b9ef632f",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simVictorSPX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simvictorspx_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simVictorSPX/26.70.0-alpha-2/simVictorSPX-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "707ef828cf385743682b8ea17e9abd70873ec0a1dc122a5ec82de6f876051a98",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simVictorSPX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simvictorspx_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simVictorSPX/26.70.0-alpha-2/simVictorSPX-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "ee9cd4d4f65624c2154d47fd1109149678ea742af0a931195365d3d08a0c207a",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simVictorSPX:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_simvictorspx_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/simVictorSPX/26.70.0-alpha-2/simVictorSPX-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "25c6cac6f64f8c042c62891c1b52a3d063627008f5fbbf439128c3fae360b287",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/simVictorSPX:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_SimVictorSPX.dylib osx/universal/shared/libCTRE_SimVictorSPX.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_tools_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/tools/26.70.0-alpha-2/tools-26.70.0-alpha-2-headers.zip",
+              "sha256": "e746398fca3a71270c45ff0b3d147da2f187ff957fe8ff096c97d3dd0fe857c0",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_tools_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/tools/26.70.0-alpha-2/tools-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "bf9c916c11da54c9de0c8fa385735c5f8fc4185a5199aa9f8b0dfc4ebef2dc66",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/tools:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_tools_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/tools/26.70.0-alpha-2/tools-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "24924e6346f3bc6b9a0dd124047d65d40bdd54f85afb31f1a26351dae76b0438",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/tools:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_tools_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/tools/26.70.0-alpha-2/tools-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "7bb1edb40c0b5752cf7b62b5a1abbc00f6d7f84d504145d04c6b912c49ad1fca",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/tools:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_tools_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/tools/26.70.0-alpha-2/tools-26.70.0-alpha-2-linuxsystemcore.zip",
+              "sha256": "94f47e069e88b6c478024c4fda179ea9b90ef490813bfcc3874be7bb9e96bd61",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/tools:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_tools-sim_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/tools-sim/26.70.0-alpha-2/tools-sim-26.70.0-alpha-2-headers.zip",
+              "sha256": "e746398fca3a71270c45ff0b3d147da2f187ff957fe8ff096c97d3dd0fe857c0",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_tools-sim_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/tools-sim/26.70.0-alpha-2/tools-sim-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "c511f7c08d2ae65c5783e93d4f2d6915a1d36356d0db975197cdd379f8b03f2a",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/tools-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_tools-sim_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/tools-sim/26.70.0-alpha-2/tools-sim-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "ffb495c8e238bf2293d1496c73db0cb139790d263ba190a1f57a4a4dd9ba60f2",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/tools-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_tools-sim_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/tools-sim/26.70.0-alpha-2/tools-sim-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "edf7cf01d448f0677027369311096725607a1b2b9fadff7f2c284c96bfac80e8",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/tools-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_tools-sim_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/tools-sim/26.70.0-alpha-2/tools-sim-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "ef3673591901bd8778906e542489573ba0ddeecba0b03055a5f614373faf89b1",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/tools-sim:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_PhoenixTools_Sim.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib",
+                "install_name_tool -change libCTRE_SimPigeonIMU.dylib @rpath/libCTRE_SimPigeonIMU.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib",
+                "install_name_tool -change libCTRE_SimProCANcoder.dylib @rpath/libCTRE_SimProCANcoder.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib",
+                "install_name_tool -change libCTRE_SimProCANdi.dylib @rpath/libCTRE_SimProCANdi.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib",
+                "install_name_tool -change libCTRE_SimProCANdle.dylib @rpath/libCTRE_SimProCANdle.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib",
+                "install_name_tool -change libCTRE_SimProPigeon2.dylib @rpath/libCTRE_SimProPigeon2.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib",
+                "install_name_tool -change libCTRE_SimProTalonFX.dylib @rpath/libCTRE_SimProTalonFX.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib",
+                "install_name_tool -change libCTRE_SimTalonSRX.dylib @rpath/libCTRE_SimTalonSRX.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib",
+                "install_name_tool -change libCTRE_SimVictorSPX.dylib @rpath/libCTRE_SimVictorSPX.dylib osx/universal/shared/libCTRE_PhoenixTools_Sim.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_wpiapi-cpp_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/wpiapi-cpp/26.70.0-alpha-2/wpiapi-cpp-26.70.0-alpha-2-headers.zip",
+              "sha256": "94207cb16417a81470877b761ccbc27aeae008b9299884c17a48f32c047b3d4a",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_wpiapi-cpp_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/wpiapi-cpp/26.70.0-alpha-2/wpiapi-cpp-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "0e58d2ccf3b774d4707e05ab0462ea44912b0ae647d0a6733a173976e0a1e641",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/wpiapi-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_wpiapi-cpp_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/wpiapi-cpp/26.70.0-alpha-2/wpiapi-cpp-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "b2f069e488cbac5e853d433fecf2dc3956b0cbe372db43878e146b2e9aab91b1",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/wpiapi-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_wpiapi-cpp_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/wpiapi-cpp/26.70.0-alpha-2/wpiapi-cpp-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "516f007ad7eaa6edfda699ab543ad04416b1d8808a17849de16b1408ae9f5c9f",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/wpiapi-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_wpiapi-cpp_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/wpiapi-cpp/26.70.0-alpha-2/wpiapi-cpp-26.70.0-alpha-2-linuxsystemcore.zip",
+              "sha256": "8b7f59e7661b0dca815ed5fd0daa9d21d8c648809e1c0b4164cdfda355d2595d",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/wpiapi-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_wpiapi-cpp-sim_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/wpiapi-cpp-sim/26.70.0-alpha-2/wpiapi-cpp-sim-26.70.0-alpha-2-headers.zip",
+              "sha256": "94207cb16417a81470877b761ccbc27aeae008b9299884c17a48f32c047b3d4a",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_wpiapi-cpp-sim_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/wpiapi-cpp-sim/26.70.0-alpha-2/wpiapi-cpp-sim-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "d8d3a90c85b3ea57f934f9547648a1475f9be3e7a6a0f060f82c72f436e42b63",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/wpiapi-cpp-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_wpiapi-cpp-sim_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/wpiapi-cpp-sim/26.70.0-alpha-2/wpiapi-cpp-sim-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "6cf62030b78c1cf1a56f74fb44e99f1e6ae35daa1b8fd791068429b1faa11f99",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/wpiapi-cpp-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_wpiapi-cpp-sim_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/wpiapi-cpp-sim/26.70.0-alpha-2/wpiapi-cpp-sim-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "c138b3758fb44baf2f8f2fca9355ac7dd38a29e050f69489988be9ed1b398187",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/wpiapi-cpp-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_wpiapi-cpp-sim_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/wpiapi-cpp-sim/26.70.0-alpha-2/wpiapi-cpp-sim-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "9781ef25a31fc5ad8d02a237fdb04e08972f512b09b12b3437667d2a15a85177",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/wpiapi-cpp-sim:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libCTRE_Phoenix6_WPISim.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_PhoenixTools_Sim.dylib @rpath/libCTRE_PhoenixTools_Sim.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_SimPigeonIMU.dylib @rpath/libCTRE_SimPigeonIMU.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_SimProCANcoder.dylib @rpath/libCTRE_SimProCANcoder.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_SimProCANdi.dylib @rpath/libCTRE_SimProCANdi.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_SimProCANdle.dylib @rpath/libCTRE_SimProCANdle.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_SimProPigeon2.dylib @rpath/libCTRE_SimProPigeon2.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_SimProTalonFX.dylib @rpath/libCTRE_SimProTalonFX.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_SimTalonSRX.dylib @rpath/libCTRE_SimTalonSRX.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libCTRE_SimVictorSPX.dylib @rpath/libCTRE_SimVictorSPX.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libdrivers.dylib @rpath/libdrivers.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libfields.dylib @rpath/libfields.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib",
+                "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libCTRE_Phoenix6_WPISim.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_api-cpp_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/api-cpp/26.70.0-alpha-2/api-cpp-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "782e1b0c0b11cf30a834fb4c71aa5f0b48d5457cd6d6af5d4668f484cf3035e7",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/api-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_api-cpp_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/api-cpp/26.70.0-alpha-2/api-cpp-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "979f2e4ea54eef038c4123cd58b005dff4617a0bed47ed1ebabb27f7189368fd",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/api-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_api-cpp_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/api-cpp/26.70.0-alpha-2/api-cpp-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "101376b66005562c97ea76a45d2f6f671c98a165f67d52aab01e1aaa88d80a57",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/api-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_api-cpp_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/api-cpp/26.70.0-alpha-2/api-cpp-26.70.0-alpha-2-linuxsystemcore.zip",
+              "sha256": "729bca8ffc3b36e6a40cb026cfd127de957a572eb40b833f36faed67ab1dfdd5",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/api-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_api-cpp-sim_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/api-cpp-sim/26.70.0-alpha-2/api-cpp-sim-26.70.0-alpha-2-windowsx86-64.zip",
+              "sha256": "cb44add13a02510ec2a3bac6cf50a7ac7316127a69349049505c4dc909c23b8b",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/api-cpp-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_api-cpp-sim_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/api-cpp-sim/26.70.0-alpha-2/api-cpp-sim-26.70.0-alpha-2-linuxx86-64.zip",
+              "sha256": "6df6b39fdb0bfd8e47db3dc084a02137a5ff85fe027076934d7c5c3ad03b3ae9",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/api-cpp-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_api-cpp-sim_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/api-cpp-sim/26.70.0-alpha-2/api-cpp-sim-26.70.0-alpha-2-linuxarm64.zip",
+              "sha256": "9b0578a59f473c91d530e6587b9ef44fe478e892c19ee86c1afb8d2a946ec233",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/api-cpp-sim:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_ctre_phoenix6_sim_api-cpp-sim_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/sim/api-cpp-sim/26.70.0-alpha-2/api-cpp-sim-26.70.0-alpha-2-osxuniversal.zip",
+              "sha256": "077e5f9979100e28371fac1c0a288e7be90c6dc291b9f37a722a5300cdb5d1f7",
+              "build_file": "@@bzlmodrio-phoenix6+//private/cpp/api-cpp-sim:shared.BUILD.bazel"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-phoenix6+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-phoenix6+//:maven_java_deps.bzl%setup_bzlmodrio_phoenix6_java_dependencies": {
+      "general": {
+        "bzlTransitiveDigest": "Rwmxy2wxH6cMUwDa2iYfcA745cvexYKTqUh2uWsCizA=",
+        "usagesDigest": "JOS9C1apA7GWCnvuIZUrYRmHHF6MQA5lGTfA/RqPjGg=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "com_ctre_phoenix6_wpiapi_java": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:jvm.bzl%jvm_import_external",
+            "attributes": {
+              "generated_rule_name": "com_ctre_phoenix6_wpiapi_java",
+              "artifact_urls": [
+                "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/wpiapi-java/26.70.0-alpha-2/wpiapi-java-26.70.0-alpha-2.jar"
+              ],
+              "srcjar_urls": [],
+              "canonical_id": "com.ctre.phoenix6:wpiapi-java:26.70.0-alpha-2",
+              "rule_name": "java_import",
+              "tags": [
+                "maven_coordinates=com.ctre.phoenix6:wpiapi-java:26.70.0-alpha-2"
+              ],
+              "artifact_sha256": "d97516d06370a60c730b9b6902e6eb6cc1061ab4d0eec1ffd2c587e02a842372"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-phoenix6+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-photonlib+//:maven_cpp_deps.bzl%deps": {
+      "general": {
+        "bzlTransitiveDigest": "g96IFXV2TMxsixkOsjaq51cTr6hp4DIigIm6En4WBxc=",
+        "usagesDigest": "TQRMnsUeLMmO6+ohsO9ioSgS2wO7in37Vs5IbPf+md4=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "bazelrio_org_photonvision_photonlib-cpp_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photonlib-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photonlib-cpp-dev-v2027.0.0-alpha-2-90-g36248706-headers.zip",
+              "sha256": "611b253ea5e9a34f87596989db7b4e497d8756f9d68ef2f325e3ad872258fe49",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_org_photonvision_photonlib-cpp_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photonlib-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photonlib-cpp-dev-v2027.0.0-alpha-2-90-g36248706-windowsx86-64.zip",
+              "sha256": "08ac65100f471fe664cbcf5e24023111873e510f3c78d09b50004ee98717b8c6",
+              "build_file": "@@bzlmodrio-photonlib+//private/cpp/photonlib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_org_photonvision_photonlib-cpp_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photonlib-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photonlib-cpp-dev-v2027.0.0-alpha-2-90-g36248706-linuxsystemcore.zip",
+              "sha256": "ed10e7c2de2396e14fae4734c13746b7a8e58c9b636d9f3e6c4ae5933eac03ab",
+              "build_file": "@@bzlmodrio-photonlib+//private/cpp/photonlib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_org_photonvision_photonlib-cpp_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photonlib-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photonlib-cpp-dev-v2027.0.0-alpha-2-90-g36248706-linuxx86-64.zip",
+              "sha256": "371101aa5462fc3db57f9dba8cc269656f459b37398c4dba3ac96eeb093b4c99",
+              "build_file": "@@bzlmodrio-photonlib+//private/cpp/photonlib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_org_photonvision_photonlib-cpp_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photonlib-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photonlib-cpp-dev-v2027.0.0-alpha-2-90-g36248706-osxuniversal.zip",
+              "sha256": "0a9795678d28d383136128f2fe7e96db8461b91fb0d8392e05c7fc2ae782ea6c",
+              "build_file": "@@bzlmodrio-photonlib+//private/cpp/photonlib-cpp:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libphotonlib.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libapriltag.dylib @rpath/libapriltag.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libcameraserver.dylib @rpath/libcameraserver.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libdrivers.dylib @rpath/libdrivers.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libfields.dylib @rpath/libfields.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libphotontargeting.dylib @rpath/libphotontargeting.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libphotonlib.dylib",
+                "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libphotonlib.dylib"
+              ]
+            }
+          },
+          "bazelrio_org_photonvision_photontargeting-cpp_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photontargeting-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photontargeting-cpp-dev-v2027.0.0-alpha-2-90-g36248706-headers.zip",
+              "sha256": "c198b9712dfe13855cff5b2ee995ebaa646bddb9e0e10d8d89a4a095854eefdd",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_org_photonvision_photontargeting-cpp_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photontargeting-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photontargeting-cpp-dev-v2027.0.0-alpha-2-90-g36248706-windowsx86-64.zip",
+              "sha256": "9340e2398fe3e6978cb9ab7dc9ac573fed0f01bb49eeb497a7bed18dfed53194",
+              "build_file": "@@bzlmodrio-photonlib+//private/cpp/photontargeting-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_org_photonvision_photontargeting-cpp_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photontargeting-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photontargeting-cpp-dev-v2027.0.0-alpha-2-90-g36248706-linuxsystemcore.zip",
+              "sha256": "7ffbf6aa66347a50c0291378766a800ca67469ae925457ad4abdb9cf2739c8a9",
+              "build_file": "@@bzlmodrio-photonlib+//private/cpp/photontargeting-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_org_photonvision_photontargeting-cpp_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photontargeting-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photontargeting-cpp-dev-v2027.0.0-alpha-2-90-g36248706-linuxx86-64.zip",
+              "sha256": "0e380f8df1f6e6ce2593e840bf4ec8e87728ee95701b3497d71270ac19f424fc",
+              "build_file": "@@bzlmodrio-photonlib+//private/cpp/photontargeting-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_org_photonvision_photontargeting-cpp_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.photonvision.org/repository/snapshots/org/photonvision/photontargeting-cpp/dev-v2027.0.0-alpha-2-90-g36248706/photontargeting-cpp-dev-v2027.0.0-alpha-2-90-g36248706-osxuniversal.zip",
+              "sha256": "e231733174db2a8d51d845a1b5b7b601677c81691a285f463daa9ebdae276271",
+              "build_file": "@@bzlmodrio-photonlib+//private/cpp/photontargeting-cpp:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libphotontargeting.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libapriltag.dylib @rpath/libapriltag.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libcameraserver.dylib @rpath/libcameraserver.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libfields.dylib @rpath/libfields.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libphotontargeting.dylib",
+                "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libphotontargeting.dylib"
+              ]
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-photonlib+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-photonlib+//:maven_java_deps.bzl%setup_bzlmodrio_photonlib_java_dependencies": {
+      "general": {
+        "bzlTransitiveDigest": "FEROdBLI0ozM9lc9T18BniwfAEOlVZa2f5S+daeIpA8=",
+        "usagesDigest": "e0So/aIcqE6mgQn+Y0ZwMPgDx9bQo30U8jdC86APjWU=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "org_photonvision_photonlib_java": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:jvm.bzl%jvm_import_external",
+            "attributes": {
+              "generated_rule_name": "org_photonvision_photonlib_java",
+              "artifact_urls": [
+                "https://maven.photonvision.org/repository/snapshots/org/photonvision/photonlib-java/dev-v2027.0.0-alpha-2-90-g36248706/photonlib-java-dev-v2027.0.0-alpha-2-90-g36248706.jar"
+              ],
+              "srcjar_urls": [],
+              "canonical_id": "org.photonvision:photonlib-java:dev-v2027.0.0-alpha-2-90-g36248706",
+              "rule_name": "java_import",
+              "tags": [
+                "maven_coordinates=org.photonvision:photonlib-java:dev-v2027.0.0-alpha-2-90-g36248706"
+              ],
+              "artifact_sha256": "d19da21f5996a5b14eec654b85ecbdcc240c1b341f8eae786068699df1151fdf"
+            }
+          },
+          "org_photonvision_photontargeting_java": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:jvm.bzl%jvm_import_external",
+            "attributes": {
+              "generated_rule_name": "org_photonvision_photontargeting_java",
+              "artifact_urls": [
+                "https://maven.photonvision.org/repository/snapshots/org/photonvision/photontargeting-java/dev-v2027.0.0-alpha-2-90-g36248706/photontargeting-java-dev-v2027.0.0-alpha-2-90-g36248706.jar"
+              ],
+              "srcjar_urls": [],
+              "canonical_id": "org.photonvision:photontargeting-java:dev-v2027.0.0-alpha-2-90-g36248706",
+              "rule_name": "java_import",
+              "tags": [
+                "maven_coordinates=org.photonvision:photontargeting-java:dev-v2027.0.0-alpha-2-90-g36248706"
+              ],
+              "artifact_sha256": "ddf5be541ed425ae4a037de7b8ac3b40fe97bf96a78c5576f1e49e423de00c87"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-photonlib+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-revlib+//:maven_cpp_deps.bzl%deps": {
+      "general": {
+        "bzlTransitiveDigest": "zvTk/xNSy7g/4wQfxYHWffVx7haBFtyfbabjgmMyMj8=",
+        "usagesDigest": "BOgcnCWHJ6r6758ZoJlPHdTVaprCYG0yE2HutRn96N0=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "bazelrio_com_revrobotics_frc_revlib-cpp_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-headers.zip",
+              "sha256": "e58cc4dce1418af88b7b7424f8b9f862482fc873b3de6eed27c4678428d2d081",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-windowsx86-64.zip",
+              "sha256": "92b52068fb8bda375e688009a2762c7424649ed7203f85a6f153bb37721a2637",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_windowsx86-64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-windowsx86-64static.zip",
+              "sha256": "380f9adf29c57a3fb2c81fd15cf81a26369bb3b33a53bb89930f38c9ec152cec",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-linuxarm64.zip",
+              "sha256": "763de3e4ad662e08e4d437c8a0454d4ceb43cabdae80ba90a7054046aa27d12e",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_linuxarm64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-linuxarm64static.zip",
+              "sha256": "c4bbf9c8ba835dda61ce527074da34b0668b3d4609de537462b0c43e3a211993",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-linuxx86-64.zip",
+              "sha256": "d7eac382a3c11222187e7aa0bc9e0b9ff018cba43b66bf3601e5248c97f52fe6",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_linuxx86-64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-linuxx86-64static.zip",
+              "sha256": "c2704209fab658c4d6d44a974e6e6f39d72fe9219e11b12f821cd7bd5238dfd0",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-linuxsystemcore.zip",
+              "sha256": "52d95b43a7630b9b6b08c25aa03d383e62ae8e3f3deb0cea582c4bc33cf44086",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_linuxsystemcorestatic": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-linuxsystemcorestatic.zip",
+              "sha256": "c9c43120838151581077bab8e8aafce83d24fee44ee2575ca77c6a99c8fc5cad",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-osxuniversal.zip",
+              "sha256": "41e752f45cb9656b02da8f9a97b1d3d9c9b645fdd6603dca2eb811361d99d539",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libREVLib.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libREVLibDriver.dylib @rpath/libREVLibDriver.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libdrivers.dylib @rpath/libdrivers.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libfields.dylib @rpath/libfields.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libREVLib.dylib",
+                "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libREVLib.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-cpp_osxuniversalstatic": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-cpp/2027.0.0-alpha-9/REVLib-cpp-2027.0.0-alpha-9-osxuniversalstatic.zip",
+              "sha256": "c821d0a9e15c214f3e1d9efa0ad14a09591a19de6b13249522e7ebf79f83b4ae",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-cpp:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_headers": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-headers.zip",
+              "sha256": "d8f10a36d68721d7f4b11555536ead8e958a9d41d963bd1d9b7d38e056dc4c16",
+              "build_file_content": "cc_library(\n    name = \"headers\",\n    hdrs = glob([\"**\"]),\n    includes = [\".\"],\n    visibility = [\"//visibility:public\"],\n)\n\nfilegroup(\n    name = \"header_files\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-windowsx86-64.zip",
+              "sha256": "ae3b1b7fa707873205fc71046d868022fe4da6d8439de4a721dddb8a7e8ee91c",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_windowsx86-64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-windowsx86-64static.zip",
+              "sha256": "953505a60d223eaf95860bd8af9a774b03cb4fb374b452608ce1b6ffbfc2ca3a",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-linuxarm64.zip",
+              "sha256": "9bb82ace1b57094e82f934b14dc3b9df047eb9799345fda7f215239deb9b2c20",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_linuxarm64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-linuxarm64static.zip",
+              "sha256": "8361df5d3d8d562e4b3816fa9b068463a795082bef8714596e60582f677e0ad7",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-linuxx86-64.zip",
+              "sha256": "c7aa5b8ac2dc8e04394e6941fc6e8cc1482af21a232054e7702e3c88c322dd71",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_linuxx86-64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-linuxx86-64static.zip",
+              "sha256": "37b20fb9f0906e418ebd304780be5b86f44e8bb5ec62c90d941fdef19c7d3367",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-linuxsystemcore.zip",
+              "sha256": "47e24fbf6edaa3c198dc2a1fa0022fdaba8c1f664f5a31c4f2bb56e62b573c5b",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_linuxsystemcorestatic": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-linuxsystemcorestatic.zip",
+              "sha256": "c6f4f815ed35ac1825bca77f1adb3ca5f76197923085b2ac9f8896645df3521d",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-osxuniversal.zip",
+              "sha256": "0bf0e1802006a0ce5efef0e7907009b3ccc7f6de39e2809999c0db324b897e1b",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libREVLibDriver.dylib osx/universal/shared/libREVLibDriver.dylib",
+                "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libREVLibDriver.dylib",
+                "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libREVLibDriver.dylib",
+                "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libREVLibDriver.dylib",
+                "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libREVLibDriver.dylib",
+                "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libREVLibDriver.dylib",
+                "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libREVLibDriver.dylib",
+                "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libREVLibDriver.dylib",
+                "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libREVLibDriver.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlib-driver_osxuniversalstatic": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-driver/2027.0.0-alpha-9/REVLib-driver-2027.0.0-alpha-9-osxuniversalstatic.zip",
+              "sha256": "d18e30a75500c0d1cfaa4b75f5b2f2696726ece802d88707333c0728158bb764",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/REVLib-driver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-windowsx86-64.zip",
+              "sha256": "b8de2d9e66fb1a039515d30bf24c3b89280f7b5af1756ebc512ea94b0d743228",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_windowsx86-64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-windowsx86-64static.zip",
+              "sha256": "1eea8686402e8b1d16728e9e419a366e7d8f340b7acaf954e9f00e42dd91e0d3",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-linuxarm64.zip",
+              "sha256": "68dc6f1c7bfd7dbaa57f61e47fd7fa58b896690dbc91d236e9a24c61616aba5f",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_linuxarm64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-linuxarm64static.zip",
+              "sha256": "43326ab015ad058cd0f2915c166066bdef9bf65a72e111653b94aec4ea4d627c",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-linuxx86-64.zip",
+              "sha256": "2842b183374846fa57d6837ecf5a6f278a7d65bead7ddc225f954e490099ea1b",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_linuxx86-64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-linuxx86-64static.zip",
+              "sha256": "6b568604daa026cefc702925069bdffd367e9464018173e86af0a49a0d62a6e1",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-linuxsystemcore.zip",
+              "sha256": "7b3468cec37f8b9a85ffb136967859b5c2b09c965be7092c11dca0d6c2df7a73",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_linuxsystemcorestatic": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-linuxsystemcorestatic.zip",
+              "sha256": "b68160da30efa27bf32fa707123ef72ad942b35246dcb5b7c18b5ffe4dd28892",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-osxuniversal.zip",
+              "sha256": "f8f600650cffac6a9d35be915687d94f983ea85724ed3f303a9916087da65211",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libBackendDriver.dylib osx/universal/shared/libBackendDriver.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibbackenddriver_osxuniversalstatic": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibBackendDriver/2027.0.0-alpha-9/RevLibBackendDriver-2027.0.0-alpha-9-osxuniversalstatic.zip",
+              "sha256": "0b320e65d6362340f06541790b6ea0d26d1dff84f2f7cad235a5f10f4093acde",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_windowsx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-windowsx86-64.zip",
+              "sha256": "3747e9a060e7717864f48e10a2e23e5f35fba0fb06023b53ac28baf5a1ec8778",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_windowsx86-64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-windowsx86-64static.zip",
+              "sha256": "d9820d64632400460d0a449f0741b267f7e10bf91bb1513169763554afdbb445",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_linuxarm64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-linuxarm64.zip",
+              "sha256": "45e0aa1a322f06e6880d5736f892468b5d83c57535224ff2d95dda6feb2a08f9",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_linuxarm64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-linuxarm64static.zip",
+              "sha256": "9da4103029a5d7ac294d0e4d74e9554ad4539f6a446f4ff7158b77c9fc2f37fe",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_linuxx86-64": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-linuxx86-64.zip",
+              "sha256": "895f5ba053baec29555485763d6128c2f9a502ed374d8ba857c5bad8e4689ea4",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_linuxx86-64static": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-linuxx86-64static.zip",
+              "sha256": "7dd4fbd5a3171ffd4a7a1369ebdd6739c0c3a6ba28ca8a33bf1c3f998bd31c65",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_linuxsystemcore": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-linuxsystemcore.zip",
+              "sha256": "941203cc4473e490bdcec00dbac13ac1fb4aab0037d013ca95af664a5880472f",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:shared.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_linuxsystemcorestatic": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-linuxsystemcorestatic.zip",
+              "sha256": "0d91d88f83fa930c85f085173bb6546c607612925202236be6fc424d092a0c34",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:static.BUILD.bazel"
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_osxuniversal": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-osxuniversal.zip",
+              "sha256": "7c5c9b4a9847fd42eba3aa48d60f4860cd2661ecb69aab5de7fee09a368ce072",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:shared.BUILD.bazel",
+              "patch_cmds": [
+                "install_name_tool -id @rpath/libREVLibWpi.dylib osx/universal/shared/libREVLibWpi.dylib"
+              ]
+            }
+          },
+          "bazelrio_com_revrobotics_frc_revlibwpibackenddriver_osxuniversalstatic": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://maven.revrobotics.com/com/revrobotics/frc/RevLibWpiBackendDriver/2027.0.0-alpha-9/RevLibWpiBackendDriver-2027.0.0-alpha-9-osxuniversalstatic.zip",
+              "sha256": "27da2c45b28b917bc146168d327628970c403b879f10f1f02cd56f511fadd60f",
+              "build_file": "@@bzlmodrio-revlib+//private/cpp/RevLibWpiBackendDriver:static.BUILD.bazel"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-revlib+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@bzlmodrio-revlib+//:maven_java_deps.bzl%setup_bzlmodrio_revlib_java_dependencies": {
+      "general": {
+        "bzlTransitiveDigest": "tZ1vEaYacixaDzJ8YKifPkgO+4xUKnWH6B3VmTyVQYI=",
+        "usagesDigest": "C/g12H4/EXPhrjVbkNz0XB8kWB4Ge7/8NYA5SfYS3fQ=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "com_revrobotics_frc_revlib_java": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:jvm.bzl%jvm_import_external",
+            "attributes": {
+              "generated_rule_name": "com_revrobotics_frc_revlib_java",
+              "artifact_urls": [
+                "https://maven.revrobotics.com/com/revrobotics/frc/REVLib-java/2027.0.0-alpha-9/REVLib-java-2027.0.0-alpha-9.jar"
+              ],
+              "srcjar_urls": [],
+              "canonical_id": "com.revrobotics.frc:REVLib-java:2027.0.0-alpha-9",
+              "rule_name": "java_import",
+              "tags": [
+                "maven_coordinates=com.revrobotics.frc:REVLib-java:2027.0.0-alpha-9"
+              ],
+              "artifact_sha256": "94da9292739be5327002888e1dc103da031ea22152c49e9febb8b15ca8f81e8b"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "bzlmodrio-revlib+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@pybind11_bazel+//:internal_configure.bzl%internal_configure_extension": {
+      "general": {
+        "bzlTransitiveDigest": "7zBsfo5dyMqKT23rXrvWqJMx0AugwL6NyirkmvzKcqU=",
+        "usagesDigest": "D1r3lfzMuUBFxgG8V6o0bQTLMk3GkaGOaPzw53wrwyw=",
+        "recordedFileInputs": {
+          "@@pybind11_bazel+//MODULE.bazel": "e6f4c20442eaa7c90d7190d8dc539d0ab422f95c65a57cc59562170c58ae3d34"
+        },
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "pybind11": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "build_file": "@@pybind11_bazel+//:pybind11-BUILD.bazel",
+              "strip_prefix": "pybind11-2.12.0",
+              "urls": [
+                "https://github.com/pybind/pybind11/archive/v2.12.0.zip"
+              ]
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "pybind11_bazel+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@rules_apple+//apple:apple.bzl%provisioning_profile_repository_extension": {
+      "general": {
+        "bzlTransitiveDigest": "EGiMNop0zkFmJjeyGsg8hfIezYBxM9h1yHmaKdnqoNY=",
+        "usagesDigest": "vsJl8Rw5NL+5Ag2wdUDoTeRF/5klkXO8545Iy7U1Q08=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "local_provisioning_profiles": {
+            "repoRuleId": "@@rules_apple+//apple/internal:local_provisioning_profiles.bzl%provisioning_profile_repository",
+            "attributes": {}
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "apple_support+",
+            "bazel_skylib",
+            "bazel_skylib+"
+          ],
+          [
+            "bazel_tools",
+            "rules_cc",
+            "rules_cc+"
+          ],
+          [
+            "rules_apple+",
+            "bazel_skylib",
+            "bazel_skylib+"
+          ],
+          [
+            "rules_apple+",
+            "bazel_tools",
+            "bazel_tools"
+          ],
+          [
+            "rules_apple+",
+            "build_bazel_apple_support",
+            "apple_support+"
+          ],
+          [
+            "rules_apple+",
+            "build_bazel_rules_swift",
+            "rules_swift+"
+          ],
+          [
+            "rules_cc+",
+            "bazel_tools",
+            "bazel_tools"
+          ],
+          [
+            "rules_cc+",
+            "cc_compatibility_proxy",
+            "rules_cc++compatibility_proxy+cc_compatibility_proxy"
+          ],
+          [
+            "rules_cc+",
+            "rules_cc",
+            "rules_cc+"
+          ],
+          [
+            "rules_cc++compatibility_proxy+cc_compatibility_proxy",
+            "rules_cc",
+            "rules_cc+"
+          ],
+          [
+            "rules_swift+",
+            "bazel_skylib",
+            "bazel_skylib+"
+          ],
+          [
+            "rules_swift+",
+            "bazel_tools",
+            "bazel_tools"
+          ],
+          [
+            "rules_swift+",
+            "build_bazel_apple_support",
+            "apple_support+"
+          ],
+          [
+            "rules_swift+",
+            "build_bazel_rules_swift",
+            "rules_swift+"
+          ],
+          [
+            "rules_swift+",
+            "build_bazel_rules_swift_local_config",
+            "rules_swift++non_module_deps+build_bazel_rules_swift_local_config"
+          ]
+        ]
+      }
+    },
+    "@@rules_apple+//apple:extensions.bzl%non_module_deps": {
+      "general": {
+        "bzlTransitiveDigest": "ul8vHGy74hBD66XzLuB09UmLKPv7O6yFI8pwN7jMWdc=",
+        "usagesDigest": "M3VqFpeTCo4qmrNKGZw0dxBHvTYDrfV3cscGzlSAhQ4=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "xctestrunner": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/google/xctestrunner/archive/b7698df3d435b6491b4b4c0f9fc7a63fbed5e3a6.tar.gz"
+              ],
+              "strip_prefix": "xctestrunner-b7698df3d435b6491b4b4c0f9fc7a63fbed5e3a6",
+              "sha256": "ae3a063c985a8633cb7eb566db21656f8db8eb9a0edb8c182312c7f0db53730d"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "rules_apple+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@rules_kotlin+//src/main/starlark/core/repositories:bzlmod_setup.bzl%rules_kotlin_extensions": {
+      "general": {
+        "bzlTransitiveDigest": "03Qju4tW0vE+0RBuZGuV2A4Hx6AiSkdNahYvworx2aM=",
+        "usagesDigest": "QI2z8ZUR+mqtbwsf2fLqYdJAkPOHdOV+tF2yVAUgRzw=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "com_github_jetbrains_kotlin_git": {
+            "repoRuleId": "@@rules_kotlin+//src/main/starlark/core/repositories:compiler.bzl%kotlin_compiler_git_repository",
+            "attributes": {
+              "urls": [
+                "https://github.com/JetBrains/kotlin/releases/download/v1.9.23/kotlin-compiler-1.9.23.zip"
+              ],
+              "sha256": "93137d3aab9afa9b27cb06a824c2324195c6b6f6179d8a8653f440f5bd58be88"
+            }
+          },
+          "com_github_jetbrains_kotlin": {
+            "repoRuleId": "@@rules_kotlin+//src/main/starlark/core/repositories:compiler.bzl%kotlin_capabilities_repository",
+            "attributes": {
+              "git_repository_name": "com_github_jetbrains_kotlin_git",
+              "compiler_version": "1.9.23"
+            }
+          },
+          "com_github_google_ksp": {
+            "repoRuleId": "@@rules_kotlin+//src/main/starlark/core/repositories:ksp.bzl%ksp_compiler_plugin_repository",
+            "attributes": {
+              "urls": [
+                "https://github.com/google/ksp/releases/download/1.9.23-1.0.20/artifacts.zip"
+              ],
+              "sha256": "ee0618755913ef7fd6511288a232e8fad24838b9af6ea73972a76e81053c8c2d",
+              "strip_version": "1.9.23-1.0.20"
+            }
+          },
+          "com_github_pinterest_ktlint": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
+            "attributes": {
+              "sha256": "01b2e0ef893383a50dbeb13970fe7fa3be36ca3e83259e01649945b09d736985",
+              "urls": [
+                "https://github.com/pinterest/ktlint/releases/download/1.3.0/ktlint"
+              ],
+              "executable": true
+            }
+          },
+          "rules_android": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "sha256": "cd06d15dd8bb59926e4d65f9003bfc20f9da4b2519985c27e190cddc8b7a7806",
+              "strip_prefix": "rules_android-0.1.1",
+              "urls": [
+                "https://github.com/bazelbuild/rules_android/archive/v0.1.1.zip"
+              ]
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "rules_kotlin+",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
+    "@@rules_python+//python/extensions:config.bzl%config": {
+      "general": {
+        "bzlTransitiveDigest": "1eE/aNv0So57EZMzcxgDSCFkzlydiaC4TpHowQfrcBk=",
+        "usagesDigest": "ZVSXMAGpD+xzVNPuvF1IoLBkty7TROO0+akMapt1pAg=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "rules_python_internal": {
+            "repoRuleId": "@@rules_python+//python/private:internal_config_repo.bzl%internal_config_repo",
+            "attributes": {
+              "transition_setting_generators": {},
+              "transition_settings": []
+            }
+          },
+          "pypi__build": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/e2/03/f3c8ba0a6b6e30d7d18c40faab90807c9bb5e9a1e3b2fe2008af624a9c97/build-1.2.1-py3-none-any.whl",
+              "sha256": "75e10f767a433d9a86e50d83f418e83efc18ede923ee5ff7df93b6cb0306c5d4",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__click": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/00/2e/d53fa4befbf2cfa713304affc7ca780ce4fc1fd8710527771b58311a3229/click-8.1.7-py3-none-any.whl",
+              "sha256": "ae74fb96c20a0277a1d615f1e4d73c8414f5a98db8b799a7931d1582f3390c28",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__colorama": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+              "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__importlib_metadata": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/2d/0a/679461c511447ffaf176567d5c496d1de27cbe34a87df6677d7171b2fbd4/importlib_metadata-7.1.0-py3-none-any.whl",
+              "sha256": "30962b96c0c223483ed6cc7280e7f0199feb01a0e40cfae4d4450fc6fab1f570",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__installer": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/e5/ca/1172b6638d52f2d6caa2dd262ec4c811ba59eee96d54a7701930726bce18/installer-0.7.0-py3-none-any.whl",
+              "sha256": "05d1933f0a5ba7d8d6296bb6d5018e7c94fa473ceb10cf198a92ccea19c27b53",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__more_itertools": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/50/e2/8e10e465ee3987bb7c9ab69efb91d867d93959095f4807db102d07995d94/more_itertools-10.2.0-py3-none-any.whl",
+              "sha256": "686b06abe565edfab151cb8fd385a05651e1fdf8f0a14191e4439283421f8684",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__packaging": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/49/df/1fceb2f8900f8639e278b056416d49134fb8d84c5942ffaa01ad34782422/packaging-24.0-py3-none-any.whl",
+              "sha256": "2ddfb553fdf02fb784c234c7ba6ccc288296ceabec964ad2eae3777778130bc5",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__pep517": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/25/6e/ca4a5434eb0e502210f591b97537d322546e4833dcb4d470a48c375c5540/pep517-0.13.1-py3-none-any.whl",
+              "sha256": "31b206f67165b3536dd577c5c3f1518e8fbaf38cbc57efff8369a392feff1721",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__pip": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/8a/6a/19e9fe04fca059ccf770861c7d5721ab4c2aebc539889e97c7977528a53b/pip-24.0-py3-none-any.whl",
+              "sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__pip_tools": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/0d/dc/38f4ce065e92c66f058ea7a368a9c5de4e702272b479c0992059f7693941/pip_tools-7.4.1-py3-none-any.whl",
+              "sha256": "4c690e5fbae2f21e87843e89c26191f0d9454f362d8acdbd695716493ec8b3a9",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__pyproject_hooks": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/ae/f3/431b9d5fe7d14af7a32340792ef43b8a714e7726f1d7b69cc4e8e7a3f1d7/pyproject_hooks-1.1.0-py3-none-any.whl",
+              "sha256": "7ceeefe9aec63a1064c18d939bdc3adf2d8aa1988a510afec15151578b232aa2",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__setuptools": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/90/99/158ad0609729111163fc1f674a5a42f2605371a4cf036d0441070e2f7455/setuptools-78.1.1-py3-none-any.whl",
+              "sha256": "c3a9c4211ff4c309edb8b8c4f1cbfa7ae324c4ba9f91ff254e3d305b9fd54561",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__tomli": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/97/75/10a9ebee3fd790d20926a90a2547f0bf78f371b2f13aa822c759680ca7b9/tomli-2.0.1-py3-none-any.whl",
+              "sha256": "939de3e7a6161af0c887ef91b7d41a53e7c5a1ca976325f429cb46ea9bc30ecc",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__wheel": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/7d/cd/d7460c9a869b16c3dd4e1e403cce337df165368c71d6af229a74699622ce/wheel-0.43.0-py3-none-any.whl",
+              "sha256": "55c570405f142630c6b9f72fe09d9b67cf1477fcf543ae5b8dcb1f5b7377da81",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          },
+          "pypi__zipp": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://files.pythonhosted.org/packages/da/55/a03fd7240714916507e1fcf7ae355bd9d9ed2e6db492595f1a67f61681be/zipp-3.18.2-py3-none-any.whl",
+              "sha256": "dce197b859eb796242b0622af1b8beb0a722d52aa2f57133ead08edd5bf5374e",
+              "type": "zip",
+              "build_file_content": "package(default_visibility = [\"//visibility:public\"])\n\nload(\"@rules_python//python:py_library.bzl\", \"py_library\")\n\npy_library(\n    name = \"lib\",\n    srcs = glob([\"**/*.py\"]),\n    data = glob([\"**/*\"], exclude=[\n        # These entries include those put into user-installed dependencies by\n        # data_exclude to avoid non-determinism.\n        \"**/*.py\",\n        \"**/*.pyc\",\n        \"**/*.pyc.*\",  # During pyc creation, temp files named *.pyc.NNN are created\n        \"**/*.dist-info/RECORD\",\n        \"BUILD\",\n        \"WORKSPACE\",\n    ]),\n    # This makes this directory a top-level in the python import\n    # search path for anything that depends on this.\n    imports = [\".\"],\n)\n"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "rules_python+",
+            "bazel_tools",
+            "bazel_tools"
+          ],
+          [
+            "rules_python+",
+            "pypi__build",
+            "rules_python++config+pypi__build"
+          ],
+          [
+            "rules_python+",
+            "pypi__click",
+            "rules_python++config+pypi__click"
+          ],
+          [
+            "rules_python+",
+            "pypi__colorama",
+            "rules_python++config+pypi__colorama"
+          ],
+          [
+            "rules_python+",
+            "pypi__importlib_metadata",
+            "rules_python++config+pypi__importlib_metadata"
+          ],
+          [
+            "rules_python+",
+            "pypi__installer",
+            "rules_python++config+pypi__installer"
+          ],
+          [
+            "rules_python+",
+            "pypi__more_itertools",
+            "rules_python++config+pypi__more_itertools"
+          ],
+          [
+            "rules_python+",
+            "pypi__packaging",
+            "rules_python++config+pypi__packaging"
+          ],
+          [
+            "rules_python+",
+            "pypi__pep517",
+            "rules_python++config+pypi__pep517"
+          ],
+          [
+            "rules_python+",
+            "pypi__pip",
+            "rules_python++config+pypi__pip"
+          ],
+          [
+            "rules_python+",
+            "pypi__pip_tools",
+            "rules_python++config+pypi__pip_tools"
+          ],
+          [
+            "rules_python+",
+            "pypi__pyproject_hooks",
+            "rules_python++config+pypi__pyproject_hooks"
+          ],
+          [
+            "rules_python+",
+            "pypi__setuptools",
+            "rules_python++config+pypi__setuptools"
+          ],
+          [
+            "rules_python+",
+            "pypi__tomli",
+            "rules_python++config+pypi__tomli"
+          ],
+          [
+            "rules_python+",
+            "pypi__wheel",
+            "rules_python++config+pypi__wheel"
+          ],
+          [
+            "rules_python+",
+            "pypi__zipp",
+            "rules_python++config+pypi__zipp"
+          ]
+        ]
+      }
+    },
+    "@@rules_python+//python/uv:uv.bzl%uv": {
+      "general": {
+        "bzlTransitiveDigest": "ijW9KS7qsIY+yBVvJ+Nr1mzwQox09j13DnE3iIwaeTM=",
+        "usagesDigest": "H8dQoNZcoqP+Mu0tHZTi4KHATzvNkM5ePuEqoQdklIU=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "uv": {
+            "repoRuleId": "@@rules_python+//python/uv/private:uv_toolchains_repo.bzl%uv_toolchains_repo",
+            "attributes": {
+              "toolchain_type": "'@@rules_python+//python/uv:uv_toolchain_type'",
+              "toolchain_names": [
+                "none"
+              ],
+              "toolchain_implementations": {
+                "none": "'@@rules_python+//python:none'"
+              },
+              "toolchain_compatible_with": {
+                "none": [
+                  "@platforms//:incompatible"
+                ]
+              },
+              "toolchain_target_settings": {}
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "rules_python+",
+            "bazel_tools",
+            "bazel_tools"
+          ],
+          [
+            "rules_python+",
+            "platforms",
+            "platforms"
+          ]
+        ]
+      }
+    },
+    "@@rules_swift+//swift:extensions.bzl%non_module_deps": {
+      "general": {
+        "bzlTransitiveDigest": "TdyDy4TBpjOHwrF4hSiQwGdsTAvssvyD6vUJBx+7nt4=",
+        "usagesDigest": "mhACFnrdMv9Wi0Mt67bxocJqviRkDSV+Ee5Mqdj5akA=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "com_github_apple_swift_protobuf": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-protobuf/archive/1.20.2.tar.gz"
+              ],
+              "sha256": "3fb50bd4d293337f202d917b6ada22f9548a0a0aed9d9a4d791e6fbd8a246ebb",
+              "strip_prefix": "swift-protobuf-1.20.2/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_protobuf/BUILD.overlay"
+            }
+          },
+          "com_github_grpc_grpc_swift": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/grpc/grpc-swift/archive/1.16.0.tar.gz"
+              ],
+              "sha256": "58b60431d0064969f9679411264b82e40a217ae6bd34e17096d92cc4e47556a5",
+              "strip_prefix": "grpc-swift-1.16.0/",
+              "build_file": "@@rules_swift+//third_party:com_github_grpc_grpc_swift/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_docc_symbolkit": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-docc-symbolkit/archive/refs/tags/swift-5.10-RELEASE.tar.gz"
+              ],
+              "sha256": "de1d4b6940468ddb53b89df7aa1a81323b9712775b0e33e8254fa0f6f7469a97",
+              "strip_prefix": "swift-docc-symbolkit-swift-5.10-RELEASE",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_docc_symbolkit/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_nio": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-nio/archive/2.42.0.tar.gz"
+              ],
+              "sha256": "e3304bc3fb53aea74a3e54bd005ede11f6dc357117d9b1db642d03aea87194a0",
+              "strip_prefix": "swift-nio-2.42.0/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_nio/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_nio_http2": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-nio-http2/archive/1.26.0.tar.gz"
+              ],
+              "sha256": "f0edfc9d6a7be1d587e5b403f2d04264bdfae59aac1d74f7d974a9022c6d2b25",
+              "strip_prefix": "swift-nio-http2-1.26.0/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_nio_http2/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_nio_transport_services": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-nio-transport-services/archive/1.15.0.tar.gz"
+              ],
+              "sha256": "f3498dafa633751a52b9b7f741f7ac30c42bcbeb3b9edca6d447e0da8e693262",
+              "strip_prefix": "swift-nio-transport-services-1.15.0/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_nio_transport_services/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_nio_extras": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-nio-extras/archive/1.4.0.tar.gz"
+              ],
+              "sha256": "4684b52951d9d9937bb3e8ccd6b5daedd777021ef2519ea2f18c4c922843b52b",
+              "strip_prefix": "swift-nio-extras-1.4.0/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_nio_extras/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_log": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-log/archive/1.4.4.tar.gz"
+              ],
+              "sha256": "48fe66426c784c0c20031f15dc17faf9f4c9037c192bfac2f643f65cb2321ba0",
+              "strip_prefix": "swift-log-1.4.4/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_log/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_nio_ssl": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-nio-ssl/archive/2.23.0.tar.gz"
+              ],
+              "sha256": "4787c63f61dd04d99e498adc3d1a628193387e41efddf8de19b8db04544d016d",
+              "strip_prefix": "swift-nio-ssl-2.23.0/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_nio_ssl/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_collections": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-collections/archive/1.0.4.tar.gz"
+              ],
+              "sha256": "d9e4c8a91c60fb9c92a04caccbb10ded42f4cb47b26a212bc6b39cc390a4b096",
+              "strip_prefix": "swift-collections-1.0.4/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_collections/BUILD.overlay"
+            }
+          },
+          "com_github_apple_swift_atomics": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "urls": [
+                "https://github.com/apple/swift-atomics/archive/1.1.0.tar.gz"
+              ],
+              "sha256": "1bee7f469f7e8dc49f11cfa4da07182fbc79eab000ec2c17bfdce468c5d276fb",
+              "strip_prefix": "swift-atomics-1.1.0/",
+              "build_file": "@@rules_swift+//third_party:com_github_apple_swift_atomics/BUILD.overlay"
+            }
+          },
+          "build_bazel_rules_swift_index_import": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "build_file": "@@rules_swift+//third_party:build_bazel_rules_swift_index_import/BUILD.overlay",
+              "canonical_id": "index-import-5.8",
+              "urls": [
+                "https://github.com/MobileNativeFoundation/index-import/releases/download/5.8.0.1/index-import.tar.gz"
+              ],
+              "sha256": "28c1ffa39d99e74ed70623899b207b41f79214c498c603915aef55972a851a15"
+            }
+          },
+          "build_bazel_rules_swift_local_config": {
+            "repoRuleId": "@@rules_swift+//swift/internal:swift_autoconfiguration.bzl%swift_autoconfiguration",
+            "attributes": {}
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "rules_swift+",
+            "bazel_tools",
+            "bazel_tools"
+          ],
+          [
+            "rules_swift+",
+            "build_bazel_rules_swift",
+            "rules_swift+"
+          ]
+        ]
+      }
+    },
+    "@@wpilib_toolchains+//:extensions.bzl%cfg": {
+      "general": {
+        "bzlTransitiveDigest": "5T579AHRwLc0A/i+Rdu35JYg72ihUReW8rstqjx6gUg=",
+        "usagesDigest": "FI0INzAWWe+VPymEOSMwSofZUyztypiKO1bc4M2y4jY=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "local_trixie64": {
+            "repoRuleId": "@@wpilib_toolchains+//toolchains:configure_cross_compiler.bzl%configure_cross_compiler",
+            "attributes": {
+              "bin_subfolder": "trixie/bin",
+              "bin_prefix": "aarch64-trixie-linux-gnu-",
+              "sysroot_subfolder": "trixie/aarch64-linux-gnu/sysroot",
+              "cxx_version": "14",
+              "target_cpu": "armv8a",
+              "target_system_name": "aarch64-linux-gnu",
+              "sysroot_include_folder": "aarch64-linux-gnu",
+              "repo_shortname": "trixie64"
+            }
+          },
+          "local_systemcore": {
+            "repoRuleId": "@@wpilib_toolchains+//toolchains:configure_cross_compiler.bzl%configure_cross_compiler",
+            "attributes": {
+              "extra_defines": [],
+              "bin_subfolder": "systemcore/bin",
+              "bin_prefix": "aarch64-systemcore2027-linux-gnu-",
+              "sysroot_subfolder": "systemcore/aarch64-linux-gnu/sysroot",
+              "cxx_version": "14",
+              "target_cpu": "armv8a",
+              "target_system_name": "aarch64-linux-gnu",
+              "sysroot_include_folder": "aarch64-linux-gnu",
+              "repo_shortname": "systemcore"
+            }
+          },
+          "local_systemcore_debug": {
+            "repoRuleId": "@@wpilib_toolchains+//toolchains:configure_cross_compiler.bzl%configure_cross_compiler",
+            "attributes": {
+              "extra_defines": [],
+              "bin_subfolder": "systemcore/bin",
+              "bin_prefix": "aarch64-systemcore2027-linux-gnu-",
+              "sysroot_subfolder": "systemcore/aarch64-linux-gnu/sysroot",
+              "cxx_version": "14",
+              "target_cpu": "armv8a",
+              "target_system_name": "aarch64-linux-gnu",
+              "sysroot_include_folder": "aarch64-linux-gnu",
+              "repo_shortname": "systemcore_debug"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": []
+      }
+    }
+  },
+  "facts": {}
+}

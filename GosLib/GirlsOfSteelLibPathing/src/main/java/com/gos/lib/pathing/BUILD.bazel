@@ -7,7 +7,8 @@ gos_java_library(
     deps = [
         "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib",
         "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib/properties",
-        "@bzlmodrio-allwpilib//libraries/java/wpilibNewCommands",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
+        "@bzlmodrio-allwpilib//libraries/java/tunables",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
         "@bzlmodrio-allwpilib//libraries/java/wpimath",
         "@bzlmodrio-choreolib//libraries/java/choreolib-java",

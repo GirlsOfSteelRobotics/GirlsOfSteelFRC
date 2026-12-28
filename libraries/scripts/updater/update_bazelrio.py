@@ -1,89 +1,53 @@
 import os
 import re
 import json
-import hashlib
-import subprocess
 from libraries.scripts.updater.update_vendor_deps import download_latest_vendordeps
 from libraries.scripts.updater.replace_gradlerio_files import get_gradlerio_version
 from libraries.scripts.git.git_python_wrappers import commit_all_changes
-from libraries.scripts.updater.utils import auto_retry_download
+
+# Maps the vendordep "name" field to the bzlmodRio module that provides it
+VENDORDEP_TO_MODULE = {
+    "ChoreoLib": "bzlmodrio-choreolib",
+    "CTRE-Phoenix (v5)": "bzlmodrio-phoenix",
+    "CTRE-Phoenix (v6)": "bzlmodrio-phoenix6",
+    "PathplannerLib": "bzlmodrio-pathplannerlib",
+    "photonlib": "bzlmodrio-photonlib",
+    "REVLib": "bzlmodrio-revlib",
+    "Studica": "bzlmodrio-studica",
+}
+
+MODULE_FILE = "MODULE.bazel"
 
 
-def get_java_dep_sha(vendor_dep, version):
-    java_dep = vendor_dep["javaDependencies"][0]
-    group_path = java_dep["groupId"].replace(".", "/")
-    artifact_id = java_dep["artifactId"]
-    url = "/".join(
-        [
-            vendor_dep["mavenUrls"][0],
-            group_path,
-            java_dep["artifactId"],
-            version,
-            f"{artifact_id}-{version}.jar",
-        ]
+def _replace_bazel_dep_version(contents, module_name, version):
+    return re.sub(
+        r'(bazel_dep\(name = "' + re.escape(module_name) + r'", version = )"[^"]*"',
+        r'\g<1>"' + version + '"',
+        contents,
     )
-    data = auto_retry_download(url)
-    sha = hashlib.sha256(data).hexdigest()
-    return sha
-
-
-def update_bazelrio_rule():
-    bazelrio_repo = "bzlmodRio/bzlmodRio"
-    bazelrio_branch = "refactor_dev"
-
-    data = auto_retry_download(
-        f"https://api.github.com/repos/{bazelrio_repo}/branches/{bazelrio_branch}"
-    )
-    bazelrio_commitish = json.loads(data.decode("utf-8"))["commit"]["sha"]
-
-    bazelrio_url = f"https://github.com/{bazelrio_repo}/archive/{bazelrio_commitish}.tar.gz"
-    data = auto_retry_download(bazelrio_url)
-    bazelrio_sha256 = hashlib.sha256(data).hexdigest()
-
-    with open("build_scripts/bazel/deps/download_external_archives.bzl", "r") as f:
-        contents = f.read()
-
-    contents = re.sub(
-        'BZLMODRIO_COMMITISH = ".*"', f'BZLMODRIO_COMMITISH = "{bazelrio_commitish}"', contents
-    )
-    contents = re.sub(
-        'BZLMODRIO_SHA256 = ".*"', f'BZLMODRIO_SHA256 = "{bazelrio_sha256}"', contents
-    )
-
-    with open("build_scripts/bazel/deps/download_external_archives.bzl", "w") as f:
-        f.write(contents)
 
 
 def update_bazelrio(auto_commit=True, ignore_cache=False):
-    update_bazelrio_rule()
-
     vendor_deps_files = download_latest_vendordeps(ignore_cache)
 
-    java_libraries_with_sha = []
+    with open(MODULE_FILE, "r") as f:
+        contents = f.read()
 
-    bazelrio_versions = ""
+    contents = _replace_bazel_dep_version(contents, "bzlmodrio-allwpilib", get_gradlerio_version())
+
     for vendor_file in vendor_deps_files:
-        if vendor_file.endswith("WPILibNewCommands.json"):
-            continue
         with open(vendor_file, "r") as f:
-            vendor_name = os.path.basename(vendor_file)[: -len(".json")].upper()
-            vendor_name = vendor_name.replace("-", "_")
-            vendor_name = vendor_name.replace(".", "_")
             vendor_dep = json.load(f)
-            version = vendor_dep["version"]
-            bazelrio_versions += f'{vendor_name}_VERSION = "{version}"\n'
 
-            if vendor_name in java_libraries_with_sha:
-                bazelrio_versions += (
-                    f'{vendor_name}_VERSION_SHA = "{get_java_dep_sha(vendor_dep, version)}"\n'
-                )
+        # Nightly builds are versioned "dev-v...", but bzlmodRio drops that prefix from the module version
+        version = vendor_dep["version"].removeprefix("dev-")
+        if vendor_dep["name"] == "SnobotSim":
+            contents = re.sub('SNOBOTSIM_VERSION = ".*"', f'SNOBOTSIM_VERSION = "{version}"', contents)
+        elif vendor_dep["name"] in VENDORDEP_TO_MODULE:
+            contents = _replace_bazel_dep_version(contents, VENDORDEP_TO_MODULE[vendor_dep["name"]], version)
 
-    bazelrio_versions += f'WPILIB_VERSION = "{get_gradlerio_version()}"\n'
-
-    with open("build_scripts/bazel/deps/versions.bzl", "w") as f:
-        f.write(bazelrio_versions)
-
-    subprocess.check_call(["bazel", "run", "@unpinned_maven//:pin"])
+    with open(MODULE_FILE, "w") as f:
+        f.write(contents)
 
     if auto_commit:
         commit_all_changes("Auto-Update: Updating bazelrio")

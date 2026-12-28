@@ -8,7 +8,7 @@ gos_java_library(
         "//GosLib/GirlsOfSteelLib/src/main/java/com/gos/lib",
         "//codelabs/pid/src/main/java/com/gos/codelabs/pid:Constants",
         "//codelabs/pid/src/main/java/com/gos/codelabs/pid/subsystems",
-        "@bzlmodrio-allwpilib//libraries/java/wpilibNewCommands",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
         "@bzlmodrio-allwpilib//libraries/java/wpimath",
         "@maven//:org_snobotv2_snobot_sim_java_base",
     ],

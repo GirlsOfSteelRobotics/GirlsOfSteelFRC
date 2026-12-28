@@ -66,7 +66,7 @@ public class PivotSide {
         pivotConfig.smartCurrentLimit(60);
         pivotConfig.inverted(inverted);
         pivotConfig.absoluteEncoder.inverted(inverted);
-        pivotConfig.absoluteEncoder.zeroCentered(true);
+        pivotConfig.absoluteEncoder.rangeOffset(0.0);
         pivotConfig.absoluteEncoder.zeroOffset(offset);
 
         m_armPidController = new RevProfiledSingleJointedArmController.Builder("Arm Pivot", false, m_pivotMotor, pivotConfig, ClosedLoopSlot.kSlot0)

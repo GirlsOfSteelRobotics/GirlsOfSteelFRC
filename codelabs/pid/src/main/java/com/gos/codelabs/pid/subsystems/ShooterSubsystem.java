@@ -7,11 +7,12 @@
 
 package com.gos.codelabs.pid.subsystems;
 
+import org.wpilib.hardware.bus.CANPort;
 import com.gos.codelabs.pid.Constants;
 import com.gos.codelabs.pid.Constants.FlywheelSimConstants;
 import com.gos.lib.properties.pid.PidProperty;
 import com.gos.lib.rev.properties.pid.RevPidPropertyBuilder;
-import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkLowLevel.ControlType;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
@@ -20,8 +21,8 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import edu.wpi.first.wpilibj.RobotBase;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.framework.RobotBase;
+import org.wpilib.command2.SubsystemBase;
 import org.snobotv2.module_wrappers.rev.RevEncoderSimWrapper;
 import org.snobotv2.module_wrappers.rev.RevMotorControllerSimWrapper;
 import org.snobotv2.sim_wrappers.FlywheelSimWrapper;
@@ -37,7 +38,7 @@ public class ShooterSubsystem extends SubsystemBase {
     private ISimWrapper m_simulator;
 
     public ShooterSubsystem() {
-        m_wheelMotor = new SparkMax(Constants.CAN_SPINNING_MOTOR, MotorType.kBrushless);
+        m_wheelMotor = new SparkMax(CANPort.CAN_S0, Constants.CAN_SPINNING_MOTOR, MotorType.kBrushless);
         SparkMaxConfig wheelConfig = new SparkMaxConfig();
         m_encoder = m_wheelMotor.getEncoder();
         m_pidController = m_wheelMotor.getClosedLoopController();
@@ -57,7 +58,7 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     public void setPercentOutput(double percentOutput) {
-        m_wheelMotor.set(percentOutput);
+        m_wheelMotor.setThrottle(percentOutput);
     }
 
     public void spinAtRpm(double rpm) {
@@ -66,7 +67,7 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     public double getRpm() {
-        return m_encoder.getVelocity();
+        return m_encoder.getVelocity().get();
     }
 
     public double getDesiredRpm() {
@@ -78,12 +79,12 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     public double getMotorSpeed() {
-        return m_wheelMotor.getAppliedOutput();
+        return m_wheelMotor.getAppliedOutput().get();
     }
 
     public void stop() {
         m_desiredRpm = -999;
-        m_wheelMotor.set(0);
+        m_wheelMotor.setThrottle(0);
     }
 
     @Override

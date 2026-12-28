@@ -1,10 +1,11 @@
 package com.gos.codelabs.pid.subsystems;
 
+import org.wpilib.hardware.bus.CANPort;
 import com.gos.codelabs.pid.Constants;
 import com.gos.codelabs.pid.Constants.DrivetrainConstants;
 import com.gos.lib.properties.pid.PidProperty;
 import com.gos.lib.rev.properties.pid.RevPidPropertyBuilder;
-import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkLowLevel.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkMax;
@@ -14,19 +15,19 @@ import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkClosedLoopController.ArbFFUnits;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.kinematics.DifferentialDriveOdometry;
-import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.ADXRS450_Gyro;
-import edu.wpi.first.wpilibj.RobotBase;
-import edu.wpi.first.wpilibj.drive.DifferentialDrive;
-import edu.wpi.first.wpilibj.smartdashboard.Field2d;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.kinematics.DifferentialDriveOdometry;
+import org.wpilib.math.util.Units;
+import org.wpilib.hardware.imu.OnboardIMU;
+import org.wpilib.framework.RobotBase;
+import org.wpilib.drive.DifferentialDrive;
+import org.wpilib.smartdashboard.Field2d;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.command2.SubsystemBase;
 import org.snobotv2.module_wrappers.rev.RevEncoderSimWrapper;
 import org.snobotv2.module_wrappers.rev.RevMotorControllerSimWrapper;
-import org.snobotv2.module_wrappers.wpi.ADXRS450GyroWrapper;
+import org.snobotv2.module_wrappers.wpi.OnboardIMUWrapper;
 import org.snobotv2.sim_wrappers.DifferentialDrivetrainSimWrapper;
 
 @SuppressWarnings("PMD.TooManyFields")
@@ -55,22 +56,22 @@ public class ChassisSubsystem extends SubsystemBase {
     private final DifferentialDriveOdometry m_odometry;
     private final Field2d m_field;
 
-    private final ADXRS450_Gyro m_gyro;
+    private final OnboardIMU m_gyro;
 
     private DifferentialDrivetrainSimWrapper m_simulator;
 
     @SuppressWarnings("PMD.CloseResource")
     public ChassisSubsystem() {
 
-        m_leftDriveA = new SparkMax(Constants.CAN_CHASSIS_LEFT_A, MotorType.kBrushless);
-        SparkMax leftDriveB = new SparkMax(Constants.CAN_CHASSIS_LEFT_B, MotorType.kBrushless);
+        m_leftDriveA = new SparkMax(CANPort.CAN_S0, Constants.CAN_CHASSIS_LEFT_A, MotorType.kBrushless);
+        SparkMax leftDriveB = new SparkMax(CANPort.CAN_S0, Constants.CAN_CHASSIS_LEFT_B, MotorType.kBrushless);
 
         SparkMaxConfig leftDriveAConfig = new SparkMaxConfig();
         SparkMaxConfig leftDriveBConfig = new SparkMaxConfig();
         leftDriveBConfig.follow(m_leftDriveA);
 
-        m_rightDriveA = new SparkMax(Constants.CAN_CHASSIS_RIGHT_A, MotorType.kBrushless);
-        SparkMax rightDriveB = new SparkMax(Constants.CAN_CHASSIS_RIGHT_B, MotorType.kBrushless);
+        m_rightDriveA = new SparkMax(CANPort.CAN_S0, Constants.CAN_CHASSIS_RIGHT_A, MotorType.kBrushless);
+        SparkMax rightDriveB = new SparkMax(CANPort.CAN_S0, Constants.CAN_CHASSIS_RIGHT_B, MotorType.kBrushless);
         SparkMaxConfig rightDriveAConfig = new SparkMaxConfig();
         SparkMaxConfig rightDriveBConfig = new SparkMaxConfig();
         rightDriveBConfig.follow(m_rightDriveA);
@@ -87,13 +88,12 @@ public class ChassisSubsystem extends SubsystemBase {
         m_leftPositionPidProperty = setupPositionPidConstants(m_leftDriveA, leftDriveAConfig);
         m_rightPositionPidProperty = setupPositionPidConstants(m_rightDriveA, rightDriveAConfig);
 
-        m_gyro = new ADXRS450_Gyro();
+        m_gyro = new OnboardIMU(OnboardIMU.MountOrientation.FLAT);
 
         m_differentialDrive = new DifferentialDrive(m_leftDriveA, m_rightDriveA);
 
         m_odometry = new DifferentialDriveOdometry(new Rotation2d(), 0, 0);
         m_field = new Field2d();
-        SmartDashboard.putData(m_field);
 
         if (RobotBase.isSimulation()) {
             m_simulator = new DifferentialDrivetrainSimWrapper(
@@ -102,7 +102,7 @@ public class ChassisSubsystem extends SubsystemBase {
                     new RevMotorControllerSimWrapper(m_rightDriveA, DrivetrainConstants.DRIVE_GEARBOX),
                     RevEncoderSimWrapper.create(m_leftDriveA),
                     RevEncoderSimWrapper.create(m_rightDriveA),
-                    new ADXRS450GyroWrapper(m_gyro));
+                    new OnboardIMUWrapper(m_gyro));
             m_simulator.setRightInverted(false);
         }
 
@@ -153,12 +153,13 @@ public class ChassisSubsystem extends SubsystemBase {
 
     @Override
     public void periodic() {
+        Telemetry.log("Field", m_field);
 
         m_odometry.update(
                 m_gyro.getRotation2d(),
                 getLeftDistance(),
                 getRightDistance());
-        m_field.setRobotPose(m_odometry.getPoseMeters());
+        m_field.setRobotPose(m_odometry.getPose());
 
         m_leftVelocityPidProperty.updateIfChanged();
         m_rightVelocityPidProperty.updateIfChanged();
@@ -167,12 +168,12 @@ public class ChassisSubsystem extends SubsystemBase {
         m_leftPositionPidProperty.updateIfChanged();
         m_rightPositionPidProperty.updateIfChanged();
 
-        SmartDashboard.putNumber("Left Drive", m_leftDriveA.get());
-        SmartDashboard.putNumber("Right Drive", m_rightDriveA.get());
-        SmartDashboard.putNumber("Left Distance", getLeftDistance());
-        SmartDashboard.putNumber("Right Distance", getRightDistance());
-        SmartDashboard.putNumber("Left Velocity", getLeftVelocity());
-        SmartDashboard.putNumber("Right Velocity", getRightVelocity());
+        Telemetry.log("Left Drive", m_leftDriveA.getThrottle());
+        Telemetry.log("Right Drive", m_rightDriveA.getThrottle());
+        Telemetry.log("Left Distance", getLeftDistance());
+        Telemetry.log("Right Distance", getRightDistance());
+        Telemetry.log("Left Velocity", getLeftVelocity());
+        Telemetry.log("Right Velocity", getRightVelocity());
     }
 
     @Override
@@ -181,23 +182,23 @@ public class ChassisSubsystem extends SubsystemBase {
     }
 
     public double getHeading() {
-        return m_gyro.getAngle();
+        return m_gyro.getRotation2d().getDegrees();
     }
 
     public double getLeftDistance() {
-        return m_leftEncoder.getPosition();
+        return m_leftEncoder.getPosition().get();
     }
 
     public double getRightDistance() {
-        return m_rightEncoder.getPosition();
+        return m_rightEncoder.getPosition().get();
     }
 
     public double getLeftVelocity() {
-        return m_leftEncoder.getVelocity();
+        return m_leftEncoder.getVelocity().get();
     }
 
     public double getRightVelocity() {
-        return m_rightEncoder.getVelocity();
+        return m_rightEncoder.getVelocity().get();
     }
 
     public double getAverageDistance() {
@@ -214,8 +215,8 @@ public class ChassisSubsystem extends SubsystemBase {
         m_rightPid.setSetpoint(rightDistance, ControlType.kPosition, PID_SLOT_POSITION);
         m_differentialDrive.feed();
 
-        SmartDashboard.putNumber("Left Position Goal", leftDistance);
-        SmartDashboard.putNumber("Right Position Goal", rightDistance);
+        Telemetry.log("Left Position Goal", leftDistance);
+        Telemetry.log("Right Position Goal", rightDistance);
     }
 
     public void driveDistanceSmartMotionControl(double leftDistance, double rightDistance) {
@@ -223,8 +224,8 @@ public class ChassisSubsystem extends SubsystemBase {
         m_rightPid.setSetpoint(rightDistance, ControlType.kMAXMotionPositionControl, PID_SLOT_SMART_MOTION);
         m_differentialDrive.feed();
 
-        SmartDashboard.putNumber("Left SM Goal", leftDistance);
-        SmartDashboard.putNumber("Right SM Goal", rightDistance);
+        Telemetry.log("Left SM Goal", leftDistance);
+        Telemetry.log("Right SM Goal", rightDistance);
     }
 
     public void driveWithVelocity(double leftVelocity, double rightVelocity) {
@@ -247,18 +248,18 @@ public class ChassisSubsystem extends SubsystemBase {
         m_rightPid.setSetpoint(rightVelocity, ControlType.kVelocity, PID_SLOT_VELOCITY, arbRight, arbUnit);
         m_differentialDrive.feed();
 
-        SmartDashboard.putNumber("Left Velocity Goal", leftVelocity);
-        SmartDashboard.putNumber("Right Velocity Goal", rightVelocity);
+        Telemetry.log("Left Velocity Goal", leftVelocity);
+        Telemetry.log("Right Velocity Goal", rightVelocity);
     }
 
     public Pose2d getPose() {
-        return m_odometry.getPoseMeters();
+        return m_odometry.getPose();
     }
 
     public void resetOdometry(Pose2d pose) {
         m_leftEncoder.setPosition(0);
         m_rightEncoder.setPosition(0);
-        m_odometry.resetPosition(m_gyro.getRotation2d(), m_leftEncoder.getPosition(), m_rightEncoder.getPosition(), pose);
+        m_odometry.resetPosition(m_gyro.getRotation2d(), m_leftEncoder.getPosition().get(), m_rightEncoder.getPosition().get(), pose);
         m_simulator.resetOdometry(pose);
     }
 }

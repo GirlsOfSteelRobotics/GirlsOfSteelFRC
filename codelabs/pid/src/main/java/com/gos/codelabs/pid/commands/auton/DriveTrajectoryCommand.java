@@ -2,20 +2,22 @@ package com.gos.codelabs.pid.commands.auton;
 
 import com.gos.codelabs.pid.Constants;
 import com.gos.codelabs.pid.subsystems.ChassisSubsystem;
-import edu.wpi.first.math.controller.RamseteController;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.kinematics.DifferentialDriveWheelSpeeds;
-import edu.wpi.first.math.trajectory.Trajectory;
-import edu.wpi.first.wpilibj2.command.Command;
-import org.snobotv2.coordinate_gui.commands.BaseRamseteCoordinateGuiCommand;
+import org.wpilib.math.controller.LTVUnicycleController;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.kinematics.DifferentialDriveWheelVelocities;
+import org.wpilib.math.trajectory.DrivetrainSplineTrajectory;
+import org.wpilib.command2.Command;
+import org.snobotv2.coordinate_gui.commands.BaseLtvCoordinateGuiCommand;
 
 import java.util.function.Supplier;
 
-public class DriveTrajectoryCommand extends BaseRamseteCoordinateGuiCommand {
+public class DriveTrajectoryCommand extends BaseLtvCoordinateGuiCommand {
+
+    private static final double LOOP_PERIOD = 0.02;
 
     private final ChassisSubsystem m_chassis;
 
-    public static Command createWithVelocity(ChassisSubsystem drivetrain, Supplier<Trajectory> trajectorySupplier, boolean resetPosition) {
+    public static Command createWithVelocity(ChassisSubsystem drivetrain, Supplier<DrivetrainSplineTrajectory> trajectorySupplier, boolean resetPosition) {
 
         DriveTrajectoryCommand runThenStop = new DriveTrajectoryCommand(trajectorySupplier, drivetrain);
         if (resetPosition) {
@@ -26,16 +28,9 @@ public class DriveTrajectoryCommand extends BaseRamseteCoordinateGuiCommand {
         return runThenStop;
     }
 
-    public static class AutoConstants {
-        public static final double RAMSETE_B = 2;
-        public static final double RAMSETE_ZETA = 0.7;
-    }
-
-
-    @SuppressWarnings("removal")
-    public DriveTrajectoryCommand(Supplier<Trajectory> trajectorySupplier, ChassisSubsystem chassis) {
+    public DriveTrajectoryCommand(Supplier<DrivetrainSplineTrajectory> trajectorySupplier, ChassisSubsystem chassis) {
         super(trajectorySupplier.get(),
-                new RamseteController(AutoConstants.RAMSETE_B, AutoConstants.RAMSETE_ZETA),
+                new LTVUnicycleController(LOOP_PERIOD),
                 Constants.DrivetrainConstants.DRIVE_KINEMATICS,
                 chassis);
 
@@ -43,7 +38,7 @@ public class DriveTrajectoryCommand extends BaseRamseteCoordinateGuiCommand {
     }
 
     public Pose2d getInitialPose() {
-        return m_trajectory.getInitialPose();
+        return m_trajectory.start().pose;
     }
 
     @Override
@@ -57,8 +52,8 @@ public class DriveTrajectoryCommand extends BaseRamseteCoordinateGuiCommand {
     }
 
     @Override
-    protected DifferentialDriveWheelSpeeds getCurrentWheelSpeeds() {
-        return new DifferentialDriveWheelSpeeds(m_chassis.getLeftVelocity(), m_chassis.getRightVelocity());
+    protected DifferentialDriveWheelVelocities getCurrentWheelVelocities() {
+        return new DifferentialDriveWheelVelocities(m_chassis.getLeftVelocity(), m_chassis.getRightVelocity());
     }
 
     @Override

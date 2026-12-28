@@ -4,14 +4,14 @@ import com.gos.codelabs.pid.Constants;
 import com.gos.codelabs.pid.commands.auton.DriveTrajectoryCommand;
 import com.gos.codelabs.pid.subsystems.ChassisSubsystem;
 import com.gos.lib.properties.GosDoubleProperty;
-import edu.wpi.first.math.controller.SimpleMotorFeedforward;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.trajectory.TrajectoryConfig;
-import edu.wpi.first.math.trajectory.TrajectoryGenerator;
-import edu.wpi.first.math.trajectory.constraint.DifferentialDriveVoltageConstraint;
-import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj2.command.Command;
+import org.wpilib.math.controller.SimpleMotorFeedforward;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.trajectory.TrajectoryConfig;
+import org.wpilib.math.trajectory.DrivetrainSplineTrajectoryGenerator;
+import org.wpilib.math.trajectory.constraint.DifferentialDriveVoltageConstraint;
+import org.wpilib.math.util.Units;
+import org.wpilib.command2.Command;
 
 import java.util.List;
 
@@ -34,7 +34,7 @@ public final class TrajectoryFactory {
 
             TrajectoryConfig config = getTrajectoryConfig();
 
-            return TrajectoryGenerator.generateTrajectory(
+            return DrivetrainSplineTrajectoryGenerator.generate(
                     new Pose2d(Units.inchesToMeters(10), Units.inchesToMeters(0), Rotation2d.fromDegrees(90)),
                     List.of(),
                     new Pose2d(Units.inchesToMeters(10), Units.inchesToMeters(12 * 27), Rotation2d.fromDegrees(90)),
@@ -47,7 +47,7 @@ public final class TrajectoryFactory {
         return DriveTrajectoryCommand.createWithVelocity(chassis, () -> {
             TrajectoryConfig config = getTrajectoryConfig();
 
-            return TrajectoryGenerator.generateTrajectory(
+            return DrivetrainSplineTrajectoryGenerator.generate(
                     new Pose2d(2, 2, new Rotation2d()),
                     List.of(),
                     new Pose2d(6, 4, new Rotation2d()),
@@ -61,7 +61,7 @@ public final class TrajectoryFactory {
         return DriveTrajectoryCommand.createWithVelocity(chassis, () -> {
             TrajectoryConfig config = getTrajectoryConfig();
 
-            return TrajectoryGenerator.generateTrajectory(
+            return DrivetrainSplineTrajectoryGenerator.generate(
                     new Pose2d(Units.inchesToMeters(0), Units.inchesToMeters(40), new Rotation2d()),
                     List.of(),
                     new Pose2d(Units.inchesToMeters(240), Units.inchesToMeters(40), new Rotation2d()),
@@ -74,7 +74,7 @@ public final class TrajectoryFactory {
             TrajectoryConfig config = getTrajectoryConfig();
             config.setReversed(true);
 
-            return TrajectoryGenerator.generateTrajectory(
+            return DrivetrainSplineTrajectoryGenerator.generate(
                     new Pose2d(Units.inchesToMeters(240), Units.inchesToMeters(20), new Rotation2d()),
                     List.of(),
                     new Pose2d(Units.inchesToMeters(0), Units.inchesToMeters(20), new Rotation2d()),

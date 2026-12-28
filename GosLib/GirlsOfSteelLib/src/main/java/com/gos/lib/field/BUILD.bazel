@@ -5,8 +5,9 @@ gos_java_library(
     srcs = glob(["*.java"]),
     visibility = ["//visibility:public"],
     deps = [
-        "//GosLib/GirlsOfSteelLib/src/main/java/edu/wpi/first/wpilibj/smartdashboard",
         "@bzlmodrio-allwpilib//libraries/java/apriltag",
+        "@bzlmodrio-allwpilib//libraries/java/fields",
+        "@bzlmodrio-allwpilib//libraries/java/telemetry",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
         "@bzlmodrio-allwpilib//libraries/java/wpimath",
     ],

@@ -5,7 +5,9 @@ gos_java_robot(
     srcs = glob(["src/main/java/**/*.java"]),
     main_class = "com.gos.codelabs.gitflow.Main",
     deps = [
-        "@bzlmodrio-allwpilib//libraries/java/wpilibNewCommands",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
+        "@bzlmodrio-allwpilib//libraries/java/drivers",
+        "@bzlmodrio-allwpilib//libraries/java/telemetry",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
     ],
 )

@@ -3,16 +3,13 @@ plugins {
     id 'application'
 }
 
-sourceCompatibility = JavaVersion.VERSION_11
-targetCompatibility = JavaVersion.VERSION_11
-
-apply plugin : "java"
-ext {
-    javaMainClass = "com.gos.codelabs.basic_java.RunCalculator"
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
 }
 
 application {
-    mainClassName = javaMainClass
+    mainClass = "com.gos.codelabs.basic_java.RunCalculator"
 }
 
 repositories {
@@ -20,9 +17,8 @@ repositories {
 }
 
 dependencies {
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
-    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.8.2'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {
@@ -31,6 +27,7 @@ test {
         showStandardStreams = true
     }
 }
+
 run {
     standardInput = System.in
 }

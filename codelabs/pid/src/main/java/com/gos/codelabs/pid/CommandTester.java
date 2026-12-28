@@ -17,26 +17,27 @@ import com.gos.codelabs.pid.subsystems.ChassisSubsystem;
 import com.gos.codelabs.pid.subsystems.ElevatorSubsystem;
 import com.gos.codelabs.pid.subsystems.PunchSubsystem;
 import com.gos.codelabs.pid.subsystems.ShooterSubsystem;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Command;
+import com.gos.lib.tunables.CommandTab;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.util.Units;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.command2.Command;
 
 public class CommandTester {
+
+    private final CommandTab m_tab = new CommandTab("Command Tester");
 
     public CommandTester(RobotContainer robotContainer) {
 
         // Alias for readability
-        ChassisSubsystem chassis = robotContainer.getChassis();
         ElevatorSubsystem elevator = robotContainer.getElevator();
         ShooterSubsystem shooter = robotContainer.getShooter();
         PunchSubsystem punch = robotContainer.getPunch();
 
-        ////////////////////////////////
+        // =============================
         // Teleop
-        ////////////////////////////////
+        // =============================
 
         // Elevator
         addCommand("Lift To Position Low", new ElevatorToPositionCommand(elevator, ElevatorSubsystem.Positions.LOW));
@@ -51,11 +52,12 @@ public class CommandTester {
         addCommand("Shooter RPM 1500", new ShooterRpmCommand(shooter, 1500));
         addCommand("Shooter RPM 2000", new ShooterRpmCommand(shooter, 2000));
 
-        ////////////////////////////////
+        // =============================
         // Autonomous
-        ////////////////////////////////
+        // =============================
 
         // Tuning
+        ChassisSubsystem chassis = robotContainer.getChassis();
         addCommand("Tuning.ChassisTurningComp", new FindChassisTurningCompensationCommand(chassis));
         addCommand("Tuning.ChassisVelocity", new TuneChassisVelocityCommand(chassis));
         addCommand("Tuning.ElevatorGravityComp", new FindElevatorGravityCompensationCommand(elevator));
@@ -83,8 +85,8 @@ public class CommandTester {
     }
 
     private void addCommand(String name, Command command) {
-        Command namedCommand =  command.andThen(() -> SmartDashboard.putBoolean("Auton Running", false));
+        Command namedCommand =  command.andThen(() -> Telemetry.log("Auton Running", false));
         namedCommand.setName(name);
-        Shuffleboard.getTab("Command Tester").add(name, namedCommand);
+        m_tab.add(namedCommand);
     }
 }

@@ -1,4 +1,29 @@
+load("//build_scripts/bazel:java_rules.bzl", "gos_java_library", "gos_junit5_test")
+
 alias(
     name = "basic_simulator",
     actual = "//codelabs/basic_simulator/src/main/java/com/gos/codelabs/basic_simulator",
+)
+
+# The tests are compiled as part of //..., but they are expected to fail until the codelab is completed.
+gos_java_library(
+    name = "test_lib",
+    testonly = True,
+    srcs = glob(["src/test/java/**/*.java"]),
+    deps = [
+        "//codelabs/basic_simulator/src/main/java/com/gos/codelabs/basic_simulator:basic_simulator_lib",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
+        "@bzlmodrio-allwpilib//libraries/java/hal",
+        "@bzlmodrio-allwpilib//libraries/java/wpilibj",
+        "@bzlmodrio-allwpilib//libraries/java/wpimath",
+        "@maven//:org_junit_jupiter_junit_jupiter_api",
+    ],
+)
+
+# Run explicitly with `bazel test //codelabs/basic_simulator:test` to check your codelab progress.
+gos_junit5_test(
+    name = "test",
+    srcs = [],
+    tags = ["manual"],
+    runtime_deps = [":test_lib"],
 )
